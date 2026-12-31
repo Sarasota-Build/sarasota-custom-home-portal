@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarasota Building Lots &amp; Lee Wetherington Custom Homes</title>
+  <meta name="description" content="Explore 17 verified vacant building lots in Sarasota, FL with an interactive GPS map, combined aerial photos and 4K drone videos, all 25 Lee Wetherington Homes floor plans, and a live combined cost calculator." />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f1efe9;
+      --ink: #13222e;
+      --ink-muted: #52626e;
+      --border: #dfdacf;
+      --border-strong: #c7c0b0;
+      --accent: #0f3d56;
+      --accent-hover: #0a2d40;
+      --accent-ink: #ffffff;
+      --teal: #1d6f80;
+      --sand: #a37b45;
+      --sand-soft: #efe6d7;
+      --golf: #2d6a4f;
+      --acreage: #8a5a2b;
+      --infill: #3d5a73;
+      --coastal: #0f6f8a;
+      --warn-bg: #f6efe2;
+      --warn-ink: #6a4a1b;
+      --shadow-sm: 0 1px 2px rgba(19, 34, 46, 0.05);
+      --shadow-md: 0 10px 30px rgba(19, 34, 46, 0.07);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1240px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c161e;
+      --surface: #12202b;
+      --surface-alt: #182936;
+      --ink: #edf2f5;
+      --ink-muted: #9eb0bd;
+      --border: #253947;
+      --border-strong: #375163;
+      --accent: #4aa3ba;
+      --accent-hover: #62b6cc;
+      --accent-ink: #08151d;
+      --teal: #5cb5cb;
+      --sand: #d2ad75;
+      --sand-soft: #2a241b;
+      --golf: #5eb089;
+      --acreage: #d49d64;
+      --infill: #84a7c4;
+      --coastal: #53b8d4;
+      --warn-bg: #262118;
+      --warn-ink: #e5c690;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+      padding: 0.5rem 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.42rem 0.7rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .theme-btn {
+      flex-shrink: 0;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 0 2.75rem;
+    }
+    .hero-horizon {
+      position: absolute;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin: 0 0 0.75rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+    .hero p.lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 56ch;
+      margin: 0 0 1.6rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+    .btn-sm {
+      padding: 0.45rem 0.78rem;
+      font-size: 0.78rem;
+    }
+
+    .metrics-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .metric-cell {
+      background: var(--surface);
+      padding: 1.2rem 1.25rem;
+    }
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+    .metric-note {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+      opacity: 0.85;
+    }
+
+    /* Section Architecture */
+    section.band {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.band-alt {
+      background: var(--surface);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.35rem;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 62ch;
+    }
+
+    /* Controls & Filter Chips */
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--border-strong); }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+    .input, .select {
+      padding: 0.56rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+    .input:focus, .select:focus {
+      outline: 2px solid color-mix(in srgb, var(--teal) 35%, transparent);
+      border-color: var(--teal);
+    }
+    .search-grow { flex: 1 1 240px; min-width: 0; }
+
+    /* Interactive Map Layout */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .map-canvas {
+      position: relative;
+      background: var(--surface-alt);
+      user-select: none;
+    }
+    #sarasota-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: pan-x pan-y;
+    }
+    .map-tooltip {
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.7rem;
+      box-shadow: var(--shadow-md);
+      font-size: 0.78rem;
+      max-width: 240px;
+      display: none;
+    }
+    .pin-group { cursor: pointer; }
+    .pin-group:focus { outline: none; }
+
+    .quick-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .quick-item {
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .quick-item:hover { border-color: var(--border-strong); }
+    .quick-item.active {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .quick-top { display: flex; align-items: center; gap: 0.35rem; font-weight: 600; }
+    .quick-id {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .quick-price {
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      margin-top: 0.15rem;
+    }
+
+    /* Map Detail Panel */
+    .detail-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .badge-soft {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0.45rem 0 0.2rem;
+      line-height: 1.2;
+    }
+    .detail-sub { font-size: 0.82rem; color: var(--ink-muted); margin: 0; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+    .spec-item {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .spec-k { font-size: 0.72rem; color: var(--ink-muted); }
+    .spec-v { font-size: 0.86rem; font-weight: 600; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .cost-bar-wrap {
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .cost-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      margin: 0.55rem 0;
+    }
+    .link-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.72rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--teal);
+      transition: border-color 0.15s;
+    }
+    .link-row:hover { border-color: var(--teal); text-decoration: none; }
+
+    /* Aerial Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 1.15rem;
+    }
+    .lot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .lot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .lot-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .lot-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-meta { font-size: 0.8rem; color: var(--ink-muted); margin: 0; }
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+    .card-links {
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      font-size: 0.79rem;
+    }
+
+    /* Drone Video Reel */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+    .video-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .video-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+    }
+    .video-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sand);
+    }
+    .video-title { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+    .video-meta { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Interactive Calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .field { margin-bottom: 1.1rem; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+    }
+    .field .select, .field .input { width: 100%; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .calc-total {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin: 0.35rem 0;
+    }
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+    }
+    .ledger td {
+      padding: 0.62rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ledger td:last-child { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .ledger tr.total-row td {
+      font-weight: 700;
+      border-bottom: none;
+      border-top: 2px solid var(--ink);
+      padding-top: 0.8rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 680px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 0.78rem 0.9rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tr:hover td { background: color-mix(in srgb, var(--surface-alt) 50%, transparent); }
+    .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Info Grid for LWH Guide */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin: 0 0 0.65rem;
+    }
+    .info-card p, .info-card li {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.35rem;
+    }
+    .info-card ul { margin: 0; padding-left: 1.1rem; }
+
+    .callout {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      font-size: 0.83rem;
+      margin-top: 1.5rem;
+      line-height: 1.55;
+    }
+
+    footer.site-footer {
+      padding: 2.5rem 0 3rem;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid, .map-layout, .calc-layout { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .spec-grid, .check-grid { grid-template-columns: 1fr; }
+      .hero { padding: 2.25rem 0 2rem; }
+      section.band { padding: 2.4rem 0; }
+      .metrics-panel { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">S</span>
+        <span>
+          Sarasota Lots &amp; LWH
+          <span class="brand-sub">Building Guide · FL 2026</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#map">Lots Map</a>
+        <a href="#aerials">Aerials &amp; Videos</a>
+        <a href="#calculator">Cost Calculator</a>
+        <a href="#plans">25 Floor Plans</a>
+        <a href="#lwh">LWH Guide</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <svg class="hero-horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,70 C240,110 480,25 720,62 C960,98 1200,32 1440,68 L1440,120 L0,120 Z" fill="var(--surface-alt)"></path>
+        <path d="M0,92 C320,58 640,115 960,84 C1180,62 1320,90 1440,86 L1440,120 L0,120 Z" fill="var(--bg)"></path>
+      </svg>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Sarasota, Florida · Land &amp; Custom Homes</p>
+          <h1>Build Your Sarasota Home From Ground Up.</h1>
+          <p class="lead">
+            Every verified vacant building lot in Sarasota paired with satellite aerials, 4K drone flyovers, Sarasota County GIS parcel boundaries, and all 25 <strong>Lee Wetherington Homes</strong> custom floor plans with live combined pricing.
+          </p>
+          <div class="cta-row">
+            <a href="#map" class="btn btn-primary">Explore Interactive Map</a>
+            <a href="#calculator" class="btn btn-secondary">Combined Cost Calculator</a>
+            <a href="#aerials" class="btn btn-secondary">Aerials &amp; Drone Videos</a>
+          </div>
+        </div>
+        <div class="metrics-panel" aria-label="Key market metrics">
+          <div class="metric-cell">
+            <div class="metric-val">17 Lots</div>
+            <div class="metric-label">Verified MLS &amp; LWH</div>
+            <div class="metric-note">14 exact GPS · 3 address-pinned</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">$65K–$4.9M</div>
+            <div class="metric-label">Land Price Range</div>
+            <div class="metric-note">LWH-ready parcels from $260K</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">25 Plans</div>
+            <div class="metric-label">LWH Custom Library</div>
+            <div class="metric-note">2,380 – 4,078 sq ft living</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">220+</div>
+            <div class="metric-label">Aerial &amp; Lot Photos</div>
+            <div class="metric-note">+12 curated 4K drone videos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Interactive Lots Map -->
+    <section id="map" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Sarasota Lots Map</h2>
+            <p>True-scale equirectangular projection of 14 GPS-verified lots. Click any numbered pin to inspect combined LWH pricing, satellite aerials, Street View, photos, and tours.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="toggle-label-mode" type="button" class="btn btn-secondary btn-sm">Pins: Lot Price</button>
+            <button id="reset-zoom" type="button" class="btn btn-secondary btn-sm">Reset View</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="map-filter-bar" style="margin-bottom:1rem;"></div>
+
+        <div class="map-layout">
+          <div class="panel">
+            <div class="panel-bar">
+              <div class="legend">
+                <span><i class="dot" style="background:var(--accent)"></i>Official LWH</span>
+                <span><i class="dot" style="background:var(--golf)"></i>Founders Club</span>
+                <span><i class="dot" style="background:var(--acreage)"></i>Acreage</span>
+                <span><i class="dot" style="background:var(--infill)"></i>City / Infill</span>
+                <span><i class="dot" style="background:var(--coastal)"></i>Siesta Key</span>
+              </div>
+              <div style="display:flex; gap:0.3rem;">
+                <button id="zoom-in" type="button" class="btn btn-secondary btn-sm" aria-label="Zoom in" style="padding:0.25rem 0.6rem;">+</button>
+                <button id="zoom-out" type="button" class="btn btn-secondary btn-sm" aria-label="Zoom out" style="padding:0.25rem 0.6rem;">−</button>
+              </div>
+            </div>
+            <div class="map-canvas">
+              <svg id="sarasota-map" viewBox="0 0 840 500" role="img" aria-label="Interactive GPS map of 14 Sarasota building lots"></svg>
+              <div id="map-tooltip" class="map-tooltip"></div>
+            </div>
+            <div class="quick-list" id="map-quick-list"></div>
+          </div>
+
+          <aside class="panel" id="map-detail-panel"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Combined Aerial Photos & Videos Hub -->
+    <section id="aerials" class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Combined Aerial Photos &amp; Drone Videos</h2>
+            <p>All 17 verified Sarasota lots—including the 3 address-pinned listings—with one-click Google Satellite, 3D Earth flyovers, MLS photo sets, 360° tours, and GIS parcel overlays.</p>
+          </div>
+          <a href="https://experience.arcgis.com/experience/86f63894cd9a45e2a6394df227d08e6e" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Official SCPA Parcel Map ↗
+          </a>
+        </div>
+
+        <div class="toolbar">
+          <input id="aerial-search" class="input search-grow" type="search" placeholder="Search address, neighborhood, ZIP (e.g. 34240), or MLS #..." />
+          <select id="aerial-media-filter" class="select" aria-label="Filter by media availability">
+            <option value="all">Media: All Lots (17)</option>
+            <option value="tour">Has Direct Video / 360° Tour</option>
+            <option value="15plus">15+ Listing Photos</option>
+            <option value="gps">Exact GPS Satellite Pin</option>
+          </select>
+          <select id="aerial-sort" class="select" aria-label="Sort lots">
+            <option value="default">Sort: Featured Order</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="photos-desc">Most Photos First</option>
+          </select>
+        </div>
+
+        <div class="chip-row" id="aerial-filter-bar" style="margin-bottom:1.1rem;"></div>
+        <div id="aerial-count" style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:0.9rem;"></div>
+        <div id="aerial-cards-grid" class="cards-grid"></div>
+
+        <!-- Drone & Model Video Reel -->
+        <div style="margin-top:2.75rem;">
+          <h3 style="font-family:var(--font-serif); font-size:1.35rem; margin:0 0 0.35rem;">4K Drone Flyover &amp; Model Walkthrough Reel</h3>
+          <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 1.1rem;">Verified, playable YouTube aerial tours of Sarasota, Siesta Key, Gracewater, The Founders Club, and Lee Wetherington Homes models.</p>
+          <div id="video-reel-grid" class="video-grid"></div>
+        </div>
+
+        <!-- County GIS Strip -->
+        <div style="margin-top:2.5rem;">
+          <h3 style="font-family:var(--font-serif); font-size:1.15rem; margin:0 0 0.85rem;">Sarasota County Aerial GIS &amp; Flood Zone Tools</h3>
+          <div class="video-grid">
+            <a class="video-tile" href="https://experience.arcgis.com/experience/86f63894cd9a45e2a6394df227d08e6e" target="_blank" rel="noopener noreferrer">
+              <span class="video-tag">Official County GIS</span>
+              <span class="video-title">SCPA Parcel Aerial Map ↗</span>
+              <span class="video-meta">Tax parcel boundaries &amp; orthoimagery</span>
+            </a>
+            <a class="video-tile" href="https://www.sarasotapropertyappraiser.gov/search/" target="_blank" rel="noopener noreferrer">
+              <span class="video-tag">Property Records</span>
+              <span class="video-title">Property Appraiser Search ↗</span>
+              <span class="video-meta">Owner, deed, parcel ID &amp; taxes</span>
+            </a>
+            <a class="video-tile" href="https://data-sarco.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">
+              <span class="video-tag">FEMA / Enterprise</span>
+              <span class="video-title">Flood Zone &amp; Hazard Locator ↗</span>
+              <span class="video-meta">Check Zone X vs. Zone AE requirements</span>
+            </a>
+            <a class="video-tile" href="https://experience.smartsiteplan.com/discover/fl/sarasota" target="_blank" rel="noopener noreferrer">
+              <span class="video-tag">Utilities Overlay</span>
+              <span class="video-title">Smart Site Plan GIS ↗</span>
+              <span class="video-meta">Water, sewer, wetlands &amp; zoning lines</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Lot + LWH Build Cost Calculator -->
+    <section id="calculator" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Combined Lot + LWH Cost Calculator</h2>
+            <p>Pair any Sarasota building lot with any of the 25 Lee Wetherington Homes floor plans and adjust your finish tier ($/sq ft) and site allowances.</p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-box">
+            <div class="field">
+              <label for="calc-lot"><span>1. Select Sarasota Lot</span><span id="calc-lot-meta" style="color:var(--ink-muted); font-weight:500;"></span></label>
+              <select id="calc-lot" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-plan"><span>2. Select LWH Floor Plan (25 Plans)</span><span id="calc-plan-meta" style="color:var(--ink-muted); font-weight:500;"></span></label>
+              <select id="calc-plan" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="calc-rate"><span>3. Vertical Build Rate (Living Sq Ft)</span><span id="calc-rate-val" class="mono">$650 / sq ft</span></label>
+              <input id="calc-rate" type="range" min="500" max="1100" step="25" value="650" />
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--ink-muted); margin-top:2px;">
+                <span>$500/sf (Inland base)</span>
+                <span>$750/sf (Luxury/Coastal base)</span>
+                <span>$1,100/sf (Ultra-custom)</span>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label><span>4. Optional Site &amp; Feature Allowances</span></label>
+              <div class="check-grid">
+                <label class="check-label"><input type="checkbox" id="opt-pool" /> Pool &amp; Lanai (+$125K)</label>
+                <label class="check-label"><input type="checkbox" id="opt-well" /> Well &amp; Septic (+$45K)</label>
+                <label class="check-label"><input type="checkbox" id="opt-demo" /> Teardown Demo (+$35K)</label>
+                <label class="check-label"><input type="checkbox" id="opt-site" /> Pilings / Site Prep (+$95K)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div style="font-size:0.76rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--sand);">Estimated Total Project Investment</div>
+            <div id="calc-grand-total" class="calc-total">—</div>
+            <div id="calc-allin-psf" style="font-size:0.84rem; color:var(--ink-muted);"></div>
+
+            <div class="cost-bar" style="margin:1rem 0 0.4rem;">
+              <div id="calc-bar-lot" style="background:var(--accent)"></div>
+              <div id="calc-bar-build" style="background:var(--teal)"></div>
+              <div id="calc-bar-opt" style="background:var(--sand)"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:1rem; font-size:0.75rem; color:var(--ink-muted);">
+              <span><i class="dot" style="background:var(--accent); margin-right:4px;"></i>Land</span>
+              <span><i class="dot" style="background:var(--teal); margin-right:4px;"></i>Vertical Build</span>
+              <span><i class="dot" style="background:var(--sand); margin-right:4px;"></i>Site / Pool Options</span>
+            </div>
+
+            <table class="ledger">
+              <tbody>
+                <tr><td>Selected Lot Price</td><td id="led-lot">—</td></tr>
+                <tr><td id="led-build-lbl">LWH Vertical Build</td><td id="led-build">—</td></tr>
+                <tr><td>Optional Allowances</td><td id="led-opt">—</td></tr>
+                <tr class="total-row"><td>Estimated All-In Total</td><td id="led-total">—</td></tr>
+                <tr><td style="color:var(--ink-muted); font-size:0.8rem;">Est. Upfront Deposits (per lwhomes.com)</td><td style="color:var(--ink-muted); font-size:0.8rem;" id="led-deposit">~$200,000</td></tr>
+              </tbody>
+            </table>
+            <p id="calc-warning" style="font-size:0.79rem; color:var(--warn-ink); background:var(--warn-bg); padding:0.65rem 0.85rem; border-radius:8px; margin:0.9rem 0 0; display:none;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. All 25 Custom Floor Plans -->
+    <section id="plans" class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>All 25 Lee Wetherington Custom Floor Plans</h2>
+            <p>Complete library from <a href="https://lwhomes.com/custom-homes/" target="_blank" rel="noopener noreferrer">lwhomes.com/custom-homes/</a>. Click “Use in Calculator” on any plan to pair it with a Sarasota lot.</p>
+          </div>
+          <select id="plan-filter" class="select" aria-label="Filter floor plans">
+            <option value="all">All 25 Plans</option>
+            <option value="pdf">With Official PDF Brochure (10)</option>
+            <option value="under3100">Under 3,100 sq ft</option>
+            <option value="3100-3700">3,100 – 3,700 sq ft</option>
+            <option value="over3700">3,700+ sq ft / Estate</option>
+            <option value="2story">2-Story Plans</option>
+            <option value="model">Open Models</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Floor Plan, Features &amp; Brochures</th>
+                <th>Beds / Baths</th>
+                <th>Footprint (W × D)</th>
+                <th class="num">Living SF</th>
+                <th class="num">Total SF</th>
+                <th class="num">Est. Build ($500–$750/sf)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="plans-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Complete LWH Reference Guide -->
+    <section id="lwh" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Lee Wetherington Homes Guide</h2>
+            <p>Verified builder credentials, sales contacts, active turnkey leaseback models, and all 10 active communities from <a href="https://lwhomes.com/" target="_blank" rel="noopener noreferrer">lwhomes.com</a>.</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Company &amp; Credentials</h3>
+            <ul>
+              <li><strong>License:</strong> FL Contractor <code>#CGC018525</code></li>
+              <li><strong>Legacy:</strong> Founded 1976 (first Gulf Gate home; 1974 / license 1981 also cited). 4,000+ homes built, 400+ Parade of Homes awards.</li>
+              <li><strong>Historic Name:</strong> <em>Wetherington Signature Homes</em> is now <strong>On Your Homesite</strong>.</li>
+              <li><strong>Standards:</strong> Fixed upfront pricing, weekly trade payments, concrete-and-steel coastal builds.</li>
+              <li><strong>Awards:</strong> 2023 Best in Show (<em>Solstice</em>), 2024 Best Overall (<em>Haven</em>), 2026 Seaglass Awards (<em>Sand Dollar</em>).</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Contacts &amp; Model Hours</h3>
+            <ul>
+              <li><strong>HQ:</strong> 7590 Fruitville Rd Suite 200, Sarasota, FL 34240</li>
+              <li><strong>Main:</strong> (941) 922-3480 · <code>Info@LWHomes.com</code></li>
+              <li><strong>Alyson Byrne:</strong> (941) 567-8144 <em>(Gracewater, Soleta, Sanctuary Cove, The Islands — note one FAQ typo lists 587-8144)</em></li>
+              <li><strong>Debra Thomas:</strong> (904) 962-3568 <em>(Hi Hat Ranch, Westlake, Everly)</em></li>
+              <li><strong>Hours:</strong> Mon 12–5:30 PM · Tue–Sat 10 AM–5:30 PM · Sun 12–5 PM</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Pricing, Deposits &amp; Turnkey Models</h3>
+            <ul>
+              <li><strong>Vertical Rate:</strong> $500 to $1,000+ / sq ft (excl. land).</li>
+              <li><strong>Deposits:</strong> ~$100K home + ~$100K land (up to ~10%); escrow or construction-to-perm loan.</li>
+              <li><strong>Market Comps:</strong> Wild Blue $719–$766/sf incl. lot; LWR resale avg $609.87/sf.</li>
+              <li><strong>Sand Dollar Model:</strong> 800 Blue Shell Loop — <strong>$3,349,900</strong> (<code>#A4702160</code>, 18-mo leaseback).</li>
+              <li><strong>Solstice III Model:</strong> 11710 Blissby St — <strong>$3,499,000</strong> (<code>#A4696741</code>, leaseback).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin:0 0 0.8rem;">All 10 Active LWH Communities</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Community</th>
+                <th>Area</th>
+                <th>Lot Details &amp; Pricing</th>
+                <th>Sales Contact</th>
+              </tr>
+            </thead>
+            <tbody id="communities-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Due Diligence &amp; Verified Discrepancies:</strong> Prices, availability, HOA fees, setbacks, and flood zones change frequently.
+          <strong>9255 Swaying Branch Rd (<code>#A4555642</code>)</strong> is labeled “Lot 1” on one builder site vs. <strong>Lot 14</strong> on MLS/LandSearch/Zillow, and HOA is listed as <strong>$341/mo</strong> on MLS vs. <strong>$2,300/qtr</strong> (~$767/mo) in the LWH Hi Hat Ranch FAQ.
+          Cross-listed teardowns include <code>1703 8th St</code> (<code>#A4716312</code> / <code>#A4716864</code>), <code>734 Canal Rd</code> (<code>#A4714936</code> / <code>#A4714935</code>), and <code>1408 S Shade Ave</code> (<code>#A4715360</code> / <code>#A4715048</code>).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Sarasota Lots &amp; Lee Wetherington Homes Guide</strong> · Compiled Dec 2026 from public MLS records, Sarasota County GIS &amp; lwhomes.com</div>
+      <div style="display:flex; gap:1.1rem; flex-wrap:wrap;">
+        <a href="https://lwhomes.com/" target="_blank" rel="noopener noreferrer">lwhomes.com ↗</a>
+        <a href="https://lwhomes.com/custom-homes/" target="_blank" rel="noopener noreferrer">Floor Plans ↗</a>
+        <a href="https://lwhomes.com/listings/" target="_blank" rel="noopener noreferrer">Open Models ↗</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LOTS = [
+      {
+        id: 1, name: "Gracewater — Isla Emma Ct", short: "Gracewater", neighborhood: "Gracewater at Sarasota",
+        address: "Isla Emma Ct (ref: 711 Maldives Trl), Sarasota, FL 34234", zip: "34234",
+        category: "official", categoryLabel: "Official LWH", colorVar: "--accent",
+        lat: 27.3731, lon: -82.5167, elev: "Inland / Lakes", price: 320000,
+        size: "70 ft+ wide (12 lots)", dims: "70 ft+ wide · Pool-capable", zoning: "Gated PUD", flood: "Verify lot",
+        hoa: "$185/mo (maint.-assisted)", taxes: "New parcel", mls: "Direct LWH",
+        defaultPlan: "Sand Dollar", photoCount: 15, hasDirectTour: true, coastal: false,
+        fit: "Direct LWH Offering",
+        note: "Direct Lee Wetherington offering ~3 mi from Downtown Sarasota. Contact Alyson Byrne: (941) 567-8144.",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "Gracewater Official Gallery", url: "https://gracewatersrq.com/gallery/" },
+          { label: "LWH Gracewater Page", url: "https://lwhomes.com/communities/gracewater-at-sarasota/" }
+        ],
+        videos: [
+          { label: "Gracewater Jan 2026 Update (YouTube)", url: "https://www.youtube.com/watch?v=k9rnMO0JJCA" },
+          { label: "Gracewater Site Map & Models (Jul 2026)", url: "https://www.youtube.com/watch?v=7RkMWJ4_Af0" },
+          { label: "Sand Dollar Model Tour (YouTube)", url: "https://www.youtube.com/watch?v=39YF842ACOU" }
+        ]
+      },
+      {
+        id: 2, name: "9255 Swaying Branch Rd (Lot 14)", short: "Hi Hat Ranch", neighborhood: "The Forest at Hi Hat Ranch",
+        address: "9255 Swaying Branch Rd, Sarasota, FL 34241", zip: "34241",
+        category: "official", categoryLabel: "Official LWH", colorVar: "--accent",
+        lat: 27.2547, lon: -82.3693, elev: "26 ft", price: 599000,
+        size: "3.81 ac (165,906 sf)", dims: "Wooded estate w/ pond view", zoning: "OUE", flood: "Verify / Inland",
+        hoa: "$341/mo MLS* ($2,300/qtr FAQ)", taxes: "$1,859 (2021 ref.)", mls: "A4555642",
+        defaultPlan: "Haven", photoCount: 23, hasDirectTour: true, coastal: false,
+        fit: "Approved Builder",
+        note: "Inside 270-ac gated forest preserve (54 estates, LWH Approved Builder). Well & septic needed. Verify Lot 1 vs 14 & HOA.",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "LandSearch (23 photos)", url: "https://www.landsearch.com/properties/9255-swaying-branch-rd-sarasota-fl-34241/2696272" },
+          { label: "Zillow Listing Photos", url: "https://www.zillow.com/homedetails/9255-Swaying-Branch-Rd-14-Sarasota-FL-34241/2105304895_zpid/" },
+          { label: "Redfin Listing", url: "https://www.redfin.com/FL/Sarasota/9255-Swaying-Branch-Rd-34241/home/175410944" }
+        ],
+        videos: [
+          { label: "360° Photo Tour (Pix360)", url: "https://pix360.com/phototour3/36549/" },
+          { label: "Hi Hat Ranch Overview (YouTube)", url: "https://www.youtube.com/watch?v=rfMeBOFW9Ac" }
+        ]
+      },
+      {
+        id: 3, name: "560 Cassata Rd (Lot 10)", short: "Cassata L10", neighborhood: "Casa Di Compagni",
+        address: "560 Cassata Rd, Sarasota, FL 34240", zip: "34240",
+        category: "acreage", categoryLabel: "Acreage", colorVar: "--acreage",
+        lat: 27.3295, lon: -82.2912, elev: "52 ft", price: 799000,
+        size: "5.01 ac (218,401 sf)", dims: "674 × 322 × 674 × 315 ft", zoning: "OUE1", flood: "Zone X",
+        hoa: "$125/mo ($1,500/yr)", taxes: "$4,157 (2026)", mls: "A4714331",
+        defaultPlan: "Solstice", photoCount: 20, hasDirectTour: true, coastal: false,
+        fit: "Strong LWH Match",
+        note: "High-and-dry cleared pad w/ permits & plans inside 16-lot gated equestrian enclave. Well/septic required.",
+        labelDx: -14, labelDy: 14, labelAnchor: "end",
+        photos: [
+          { label: "Zillow (20 photos)", url: "https://www.zillow.com/homedetails/560-Cassata-Rd-Sarasota-FL-34240/466948887_zpid/" },
+          { label: "LandSearch (20 photos)", url: "https://www.landsearch.com/properties/560-cassata-rd-sarasota-fl-34240/5716962" }
+        ],
+        videos: [
+          { label: "MLS Virtual Tour (PropertyPanorama)", url: "https://www.propertypanorama.com/instaview/stellar/A4714331" }
+        ]
+      },
+      {
+        id: 4, name: "3101 Founders Club Dr (V-2)", short: "3101 Founders", neighborhood: "The Founders Club",
+        address: "3101 Founders Club Dr, Sarasota, FL 34240", zip: "34240",
+        category: "golf", categoryLabel: "Founders Club", colorVar: "--golf",
+        lat: 27.3342, lon: -82.3894, elev: "34 ft", price: 1350000,
+        size: "0.77 ac (33,681 sf)", dims: "135 × 200 × 188 × 208 ft", zoning: "OUE1", flood: "Zone X",
+        hoa: "$655/mo ($3,930 semi-ann.)", taxes: "$6,145 (2025)", mls: "N6146743",
+        defaultPlan: "Haven", photoCount: 24, hasDirectTour: true, coastal: false,
+        fit: "Strong LWH Match",
+        note: "Preserve views on 3 sides inside The Founders Club (historic LWH approved community). Public water/sewer/reclaimed.",
+        labelDx: 14, labelDy: -8, labelAnchor: "start",
+        photos: [
+          { label: "Zillow (24 photos)", url: "https://www.zillow.com/homedetails/3101-Founders-Club-Dr-V-2-Sarasota-FL-34240/2053304878_zpid/" },
+          { label: "LandSearch (24 photos)", url: "https://www.landsearch.com/properties/3101-founders-club-dr-sarasota-fl-34240/5722122" },
+          { label: "Wagner Realty Listing", url: "https://www.wagnerrealty.com/p/3101-Founders-Club-Drive-Sarasota-FL-34240/dmgid_191110768" }
+        ],
+        videos: [
+          { label: "Property Video (Google Drive)", url: "https://drive.google.com/file/d/121EU9ZCy30zLuwvGYiz7FhRu9EYFThr9/view?usp=sharing" },
+          { label: "Nearby 3171 Founders Video (YouTube)", url: "https://www.youtube.com/watch?v=PiNYIReqDUs" }
+        ]
+      },
+      {
+        id: 5, name: "8266 Roseburn Ct (E-7)", short: "8266 Roseburn", neighborhood: "The Founders Club",
+        address: "8266 Roseburn Ct, Sarasota, FL 34240", zip: "34240",
+        category: "golf", categoryLabel: "Founders Club", colorVar: "--golf",
+        lat: 27.3330, lon: -82.3995, elev: "33 ft", price: 1350000,
+        size: "0.99 ac (43,039 sf)", dims: "166 × 188 × 291 × 186 ft", zoning: "OUE2", flood: "Zone X",
+        hoa: "$655/mo ($3,930 semi-ann.)", taxes: "$9,957 (2025)", mls: "N6146748",
+        defaultPlan: "Hemingway", photoCount: 25, hasDirectTour: true, coastal: false,
+        fit: "Strong LWH Match",
+        note: "Nearly 1-acre cul-de-sac lot with SW golf course views. Underground utilities, public water/sewer.",
+        labelDx: -14, labelDy: 14, labelAnchor: "end",
+        photos: [
+          { label: "Zillow (25 photos)", url: "https://www.zillow.com/homedetails/8266-Roseburn-Ct-E-7-Sarasota-FL-34240/441230856_zpid/" },
+          { label: "LandSearch (25 photos)", url: "https://www.landsearch.com/properties/8266-roseburn-ct-sarasota-fl-34240/5723999" },
+          { label: "skHomeGroup Listing", url: "https://www.sksellsflorida.com/property-search/detail/240/N6146748/8266-roseburn-ct-sarasota-fl-34240/" }
+        ],
+        videos: [
+          { label: "Property Video (Google Drive)", url: "https://drive.google.com/file/d/1_ttE_GLah3ykzcZkgCHTyQ_aNWkgzCz5/view?usp=sharing" },
+          { label: "Turnberry by LWH Tour (YouTube)", url: "https://www.youtube.com/watch?v=P3g5dsdau5o" }
+        ]
+      },
+      {
+        id: 6, name: "2155 Oriole Dr (Lot 27)", short: "Oriole Dr", neighborhood: "McClellan Park",
+        address: "2155 Oriole Dr, Sarasota, FL 34239", zip: "34239",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: 27.3136, lon: -82.5375, elev: "8 ft", price: 1549000,
+        size: "0.33 ac (14,208 sf)", dims: "120 × 120 ft", zoning: "RSF1", flood: "Verify / Inland",
+        hoa: "None ($0)", taxes: "$15,103 (2025)", mls: "A4715357",
+        defaultPlan: "Mainstay II – 2 Story", photoCount: 11, hasDirectTour: true, coastal: false,
+        fit: "Strong LWH Match",
+        note: "Vacant West of Trail homesite (no demo) walkable to Southside Village & Sarasota Memorial Hospital.",
+        labelDx: -14, labelDy: 6, labelAnchor: "end",
+        photos: [
+          { label: "LandSearch (11 photos)", url: "https://www.landsearch.com/properties/2155-oriole-dr-sarasota-fl-34239/5719323" },
+          { label: "Zillow (6 photos)", url: "https://www.zillow.com/homedetails/2155-Oriole-Dr-27-Sarasota-FL-34239/441145930_zpid/" },
+          { label: "Redfin Listing", url: "https://www.redfin.com/FL/Sarasota/2155-Oriole-Dr-34239/home/47833784" }
+        ],
+        videos: [
+          { label: "MLS Virtual Tour (PropertyPanorama)", url: "https://www.propertypanorama.com/instaview/stellar/A4715357" },
+          { label: "Sarasota 4K Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=pWh6rbYwswA" }
+        ]
+      },
+      {
+        id: 7, name: "734 Canal Rd (Lot 31)", short: "Canal Rd", neighborhood: "Siesta Isles",
+        address: "734 Canal Rd, Sarasota, FL 34242", zip: "34242",
+        category: "coastal", categoryLabel: "Siesta Key", colorVar: "--coastal",
+        lat: 27.2704, lon: -82.5545, elev: "5 ft", price: 949000,
+        size: "0.28 ac (12,229 sf)", dims: "75 × 140 × 120 × 117 ft", zoning: "RSF2", flood: "Zone AE",
+        hoa: "$200/yr optional", taxes: "$8,857 (2026)", mls: "A4714936",
+        defaultPlan: "Sapphire – 2 Story", photoCount: 25, hasDirectTour: false, coastal: true,
+        fit: "Coastal Teardown",
+        note: "0.2 mi to Siesta Beach Access 11 & 0.8 mi to Village. Add demo cost; also cross-listed w/ proposed build (#A4714935).",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "Zillow (25 photos)", url: "https://www.zillow.com/homedetails/734-Canal-Rd-LOT-31-Sarasota-FL-34242/450573303_zpid/" },
+          { label: "LandSearch (25 photos)", url: "https://www.landsearch.com/properties/734-canal-rd-sarasota-fl-34242/5720837" },
+          { label: "Redfin Listing", url: "https://www.redfin.com/FL/Sarasota/734-Canal-Rd-34242/home/47656680" }
+        ],
+        videos: [
+          { label: "Siesta Key Beach 4K Drone (YouTube)", url: "https://www.youtube.com/watch?v=mMEjcZ5OjuM" },
+          { label: "Benge Redding Tour Page", url: "https://bengeredding.com/listing-detail/1193024704/734-CANAL-RD-Sarasota-FL" }
+        ]
+      },
+      {
+        id: 8, name: "1122 Crescent St (Lot 6)", short: "Crescent St", neighborhood: "Point of Rocks, Siesta Key",
+        address: "1122 Crescent St, Sarasota, FL 34242", zip: "34242",
+        category: "coastal", categoryLabel: "Siesta Key", colorVar: "--coastal",
+        lat: 27.2461, lon: -82.5321, elev: "Lagoon", price: 4900000,
+        size: "0.53 ac (23,206 sf)", dims: "158 ft lagoon waterfront", zoning: "RMF1", flood: "Zone AE",
+        hoa: "None ($0)", taxes: "$20,680 (2025)", mls: "A4715512",
+        defaultPlan: "Passerelle – 2 Story", photoCount: 7, hasDirectTour: false, coastal: true,
+        fit: "Coastal Luxury Match",
+        note: "158 ft lagoon waterfront at Point of Rocks Terrace, 4-min walk to Public Beach Access 13.",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "LandSearch (7 photos & renderings)", url: "https://www.landsearch.com/properties/1122-crescent-st-sarasota-fl-34242/5721846" },
+          { label: "Palm Paradise Listing", url: "https://www.palmparadiserealty.com/property-search/detail/240/A4715512/1122-crescent-st-sarasota-fl-34242/" }
+        ],
+        videos: [
+          { label: "Point of Rocks Area Video (YouTube)", url: "https://www.youtube.com/watch?v=DpuFD2VxynI" },
+          { label: "Aerial of Sarasota & Keys 4K", url: "https://www.youtube.com/watch?v=upe8vMcV0_A" }
+        ]
+      },
+      {
+        id: 9, name: "Cassata Rd (Lot 16)", short: "Cassata L16", neighborhood: "Casa Di Compagni",
+        address: "Cassata Rd, Lot 16, Sarasota, FL 34240", zip: "34240",
+        category: "acreage", categoryLabel: "Acreage", colorVar: "--acreage",
+        lat: 27.3344, lon: -82.2918, elev: "52 ft", price: 500000,
+        size: "4.79 ac", dims: "Estate equestrian tract", zoning: "OUE", flood: "Verify / High",
+        hoa: "Casa Di Compagni", taxes: "$3,533 (2025)", mls: "A4706423",
+        defaultPlan: "Solstice", photoCount: 23, hasDirectTour: false, coastal: false,
+        fit: "Strong LWH Match",
+        note: "Price cut $25K Nov 2026. Lower-priced neighbor to 560 Cassata Rd (#3); septic/well required.",
+        labelDx: -14, labelDy: -8, labelAnchor: "end",
+        photos: [
+          { label: "LandSearch (23 photos)", url: "https://www.landsearch.com/properties/cassata-rd-sarasota-fl-34240/5570944" }
+        ],
+        videos: [
+          { label: "East Sarasota 4-Ac Build Overview", url: "https://www.youtube.com/watch?v=S_P1LRWLVuQ" }
+        ]
+      },
+      {
+        id: 10, name: "Groveland Ave (Lots 21 & 22)", short: "Groveland", neighborhood: "Grove Park",
+        address: "Groveland Ave, Sarasota, FL 34231", zip: "34231",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: 27.2987, lon: -82.5090, elev: "21 ft", price: 260000,
+        size: "0.36 ac (15,598 sf)", dims: "109 × 144 ft", zoning: "RSF3", flood: "Zone X",
+        hoa: "None ($0)", taxes: "$2,733 (2025)", mls: "A4716379",
+        defaultPlan: "Azure", photoCount: 5, hasDirectTour: false, coastal: false,
+        fit: "Compact LWH Match",
+        note: "Lowest-cost LWH-sized non-HOA parcel in Sarasota proper. Public water/sewer; split possible.",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "LandSearch (5 photos)", url: "https://www.landsearch.com/properties/groveland-ave-sarasota-fl-34231/5741048" }
+        ],
+        videos: [
+          { label: "Sarasota 4K Drone Tour (Feb 2025)", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" }
+        ]
+      },
+      {
+        id: 11, name: "2330 Dixie Ave", short: "Dixie Ave", neighborhood: "Newtown",
+        address: "2330 Dixie Ave, Sarasota, FL 34234", zip: "34234",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: 27.3581, lon: -82.5321, elev: "28 ft", price: 590000,
+        size: "0.39 ac (16,800 sf)", dims: "168 × 100 ft", zoning: "RSF4", flood: "Zone X",
+        hoa: "None ($0)", taxes: "$1,053 (2025)", mls: "A4714591",
+        defaultPlan: "Galleon", photoCount: 1, hasDirectTour: false, coastal: false,
+        fit: "Infill / Multi-Unit",
+        note: "Cleared parcel w/ conceptual 5-unit apt plans; wide 168 ft frontage also supports single-family custom build.",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "LandSearch (1 photo)", url: "https://www.landsearch.com/properties/2330-dixie-ave-sarasota-fl-34234/5707110" }
+        ],
+        videos: [
+          { label: "Sarasota & UTC Aerial Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" }
+        ]
+      },
+      {
+        id: 12, name: "2530 Loma Linda St", short: "Loma Linda", neighborhood: "Rustic Lodge",
+        address: "2530 Loma Linda St, Sarasota, FL 34239", zip: "34239",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: 27.3219, lon: -82.5193, elev: "28 ft", price: 350000,
+        size: "0.12 ac (5,325 sf)", dims: "50 × 107 ft", zoning: "RSF4", flood: "Zone X",
+        hoa: "None ($0)", taxes: "$4,768 (2025)", mls: "A4714227",
+        defaultPlan: "Azure", photoCount: 15, hasDirectTour: false, coastal: false,
+        fit: "Verify Narrow Lot",
+        note: "Teardown (~1925 house). Narrow 50 ft width; standard 3-car single-story LWH plans won't fit.",
+        labelDx: 14, labelDy: 4, labelAnchor: "start",
+        photos: [
+          { label: "LandSearch (15 photos)", url: "https://www.landsearch.com/properties/2530-loma-linda-st-sarasota-fl-34239/5706217" }
+        ],
+        videos: [
+          { label: "Sarasota 4K Drone Tour (Feb 2025)", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" }
+        ]
+      },
+      {
+        id: 13, name: "1703 8th St", short: "8th St DTN", neighborhood: "Gillespie Park",
+        address: "1703 8th St, Sarasota, FL 34236", zip: "34236",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: 27.3433, lon: -82.5363, elev: "18 ft", price: 600000,
+        size: "0.18 ac (8,000 sf)", dims: "80 × 100 ft", zoning: "DTN (3-story)", flood: "Zone X",
+        hoa: "None ($0)", taxes: "$5,596 (2026)", mls: "A4716312",
+        defaultPlan: "Cobalt", photoCount: 16, hasDirectTour: false, coastal: false,
+        fit: "Downtown / Duplex",
+        note: "1950 duplex cross-listed #A4716864; 4 adjacent lots available. DTN zoning allows 3-story build.",
+        labelDx: -14, labelDy: 2, labelAnchor: "end",
+        photos: [
+          { label: "LandSearch (16 photos)", url: "https://www.landsearch.com/properties/1703-8th-st-sarasota-fl-34236/5739279" }
+        ],
+        videos: [
+          { label: "Downtown Sunrise Drone 4K (YouTube)", url: "https://www.youtube.com/watch?v=52Se-sNp0Lg" }
+        ]
+      },
+      {
+        id: 14, name: "4806 Winged Foot Ave", short: "Tri-Par 55+", neighborhood: "Tri-Par Estates (55+)",
+        address: "4806 Winged Foot Ave, Sarasota, FL 34234", zip: "34234",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: 27.3758, lon: -82.5413, elev: "16 ft", price: 65000,
+        size: "0.08 ac (3,620 sf)", dims: "Cleared pad", zoning: "RMH (55+)", flood: "Verify",
+        hoa: "Tri-Par Estates", taxes: "$2,548 (2025)", mls: "N6146346",
+        defaultPlan: "Azure", photoCount: 18, hasDirectTour: false, coastal: false,
+        fit: "Not LWH-Sized (55+)",
+        note: "55+ manufactured-home probate lot included for full Sarasota inventory; not eligible for LWH homes.",
+        labelDx: -14, labelDy: 4, labelAnchor: "end",
+        photos: [
+          { label: "LandSearch (18 photos)", url: "https://www.landsearch.com/properties/4806-winged-foot-ave-sarasota-fl-34234/5651093" }
+        ],
+        videos: [
+          { label: "Sarasota & UTC Aerial Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" }
+        ]
+      },
+      {
+        id: 15, name: "1277 43rd St", short: "43rd St", neighborhood: "Sunnybrook",
+        address: "1277 43rd St, Sarasota, FL 34234", zip: "34234",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: null, lon: null, elev: "Inland", price: 199900,
+        size: "0.28 ac (12,279 sf)", dims: "139 × 90 ft", zoning: "RSF2", flood: "Zone AE",
+        hoa: "None ($0)", taxes: "$1,283 (2026)", mls: "A4715772",
+        defaultPlan: "Azure", photoCount: 0, hasDirectTour: false, coastal: false,
+        fit: "Compact / Verify AE",
+        note: "Cleared dead-end corner lot w/ municipal water/sewer & no HOA (address-pinned; exact GPS omitted from SVG).",
+        photos: [
+          { label: "Coldwell Banker Listing", url: "https://www.coldwellbankerhomes.com/fl/sarasota/1277-43rd-st/pid_75059650/" },
+          { label: "Homes.com Gallery", url: "https://www.homes.com/property/1277-43rd-st-sarasota-fl/jrplxzjtv6cvk/" }
+        ],
+        videos: [
+          { label: "Sarasota & UTC Aerial Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" }
+        ]
+      },
+      {
+        id: 16, name: "1408 S Shade Ave", short: "S Shade Ave", neighborhood: "Loma Linda Park",
+        address: "1408 S Shade Ave, Sarasota, FL 34239", zip: "34239",
+        category: "infill", categoryLabel: "City / Infill", colorVar: "--infill",
+        lat: null, lon: null, elev: "Inland", price: 375000,
+        size: "0.19 ac (8,094 sf)", dims: "76 × 106.5 ft", zoning: "RSF4", flood: "Zone X",
+        hoa: "None ($0)", taxes: "$4,754 (2026)", mls: "A4715360",
+        defaultPlan: "Cobalt", photoCount: 0, hasDirectTour: false, coastal: false,
+        fit: "Infill Teardown",
+        note: "1951 SFR teardown (also #A4715048) near Arlington Park. Verify setbacks for 3-car plan & add demo.",
+        photos: [
+          { label: "David Liberatore Listing", url: "https://www.davidliberatore.com/property-search/detail/240/A4715360/1408-s-shade-ave-sarasota-fl-34239/" }
+        ],
+        videos: [
+          { label: "Sarasota 4K Drone Tour (Feb 2025)", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" }
+        ]
+      },
+      {
+        id: 17, name: "8328 Midnight Pass Rd", short: "Midnight Pass", neighborhood: "Heron Lagoon, Siesta Key",
+        address: "8328 Midnight Pass Rd, Sarasota, FL 34242", zip: "34242",
+        category: "coastal", categoryLabel: "Siesta Key", colorVar: "--coastal",
+        lat: null, lon: null, elev: "Lagoon", price: 675000,
+        size: "0.29 ac (12,795 sf)", dims: "50 × 270 ft", zoning: "RSF2", flood: "Zone AE",
+        hoa: "Verify", taxes: "$7,282 (2025)", mls: "A4710652",
+        defaultPlan: "Azure", photoCount: 0, hasDirectTour: false, coastal: true,
+        fit: "Narrow Coastal Lot",
+        note: "Waterfront lagoon redevelopment w/ 2 hurricane-damaged structures. Narrow 50 ft width requires custom design.",
+        photos: [
+          { label: "The Butler Team Listing", url: "https://www.thebutlerteam.com/property-search/detail/240/A4710652/8328-midnight-pass-rd-sarasota-fl-34242/" },
+          { label: "Stellar MLS Details", url: "https://www.stellarmls.com/home-details/8328-midnight-pass-rd-sarasota-fl-34242/9pYpyTxJQhs" }
+        ],
+        videos: [
+          { label: "Siesta Key Beach Drone Video (YouTube)", url: "https://www.youtube.com/watch?v=LrN1jqQFrvU" },
+          { label: "Aerial of Sarasota & Keys 4K", url: "https://www.youtube.com/watch?v=upe8vMcV0_A" }
+        ]
+      }
+    ];
+
+    const PLANS = [
+      { n: 1, name: "Azure", bedBath: "3 / 3 · 3-car", living: 2380, total: 3429, footprint: "48'0\" × 90'0\"", features: "Den, Tech, Outdoor Living 255 sf, Gar 21'0\"×32'4\"", pdf: "https://lwhomes.com/wp-content/uploads/2023/03/Azure-Custom-Home-Design-Floorplan.pdf", twoStory: false, model: false },
+      { n: 2, name: "Cobalt", bedBath: "3 / 4 · 3-car", living: 2694, total: 3946, footprint: "50'0\" × 116'8\"", features: "Den, Pool Bath, Outdoor 433 sf, Gar 21'8\"×29'6\"", pdf: "https://lwhomes.com/wp-content/uploads/2023/03/Cobalt-model-home-floorpan.pdf", twoStory: false, model: false },
+      { n: 3, name: "Cyan", bedBath: "3 / 3.5 · 3-car", living: 2727, total: 4014, sfNote: "web: 3,964", footprint: "49'8\" × ~87'0\"", features: "Den, Pool Bath, Out. Liv 273 + Din 196 sf, Gar 21'8\"×30'4\"", pdf: "https://lwhomes.com/wp-content/uploads/2023/03/Cyan-Custom-Home-Design-Floorplan.pdf", twoStory: false, model: false },
+      { n: 4, name: "Galleon", bedBath: "4 / 3 · 3-car", living: 2800, total: 3691, sfNote: "old blog: 3 bd", features: "Den, Bonus Room, Outdoor Dining, Open Island", url: "https://lwhomes.com/custom-homes/galleon/", twoStory: false, model: false },
+      { n: 5, name: "Coral", bedBath: "3 / 4 · 3-car", living: 2896, total: 4197, features: "Bonus Room, Outdoor Dining", url: "https://lwhomes.com/custom-homes/coral/", twoStory: false, model: false },
+      { n: 6, name: "Spinnaker", bedBath: "3 / 4 · 3-car", living: 3000, total: 4587, features: "Den, Outdoor Living", url: "https://lwhomes.com/custom-homes/spinnaker/", twoStory: false, model: false },
+      { n: 7, name: "Caravel", bedBath: "3 / 4 · 3-car", living: 3067, total: 4615, footprint: "63'8\" × 112'8\"", features: "Den, Bonus, Veranda 299 + Out. 466 sf, Pool Bath, Gar 21'8\"×30'8\"", pdf: "https://lwhomes.com/wp-content/uploads/2023/05/Caravel-Floorplan_.pdf", twoStory: false, model: false },
+      { n: 8, name: "Barquentine", bedBath: "4 / 4 · 3-car", living: 3104, total: 4593, features: "Den", url: "https://lwhomes.com/custom-homes/barquentine/", twoStory: false, model: false },
+      { n: 9, name: "Coquina", bedBath: "3 / 3.5 · 3-car", living: 3107, total: 4338, features: "Den, Bonus Room, Outdoor Living", url: "https://lwhomes.com/custom-homes/coquina/", twoStory: false, model: false },
+      { n: 10, name: "Sapphire", bedBath: "3 / 3.5 · 3-car", living: 3132, total: 4281, footprint: "49'8\" × 113'8\"", features: "Study, Bonus, Pool Bath, Out. 381 sf · 6 Parade Awards (2024)", url: "https://lwhomes.com/model-homes/sapphire/", pdf: "https://lwhomes.com/wp-content/uploads/2023/03/Saphire-model-home-floorpan.pdf", twoStory: false, model: false },
+      { n: 11, name: "Mainstay II", bedBath: "3 / 3.5 · 3-car", living: 3200, total: 4685, sfNote: "alt pg: 4,683", features: "Den, 1-Story Lakehouse Cove heritage layout", url: "https://lwhomes.com/custom-homes/mainstay-ii-one-story/", twoStory: false, model: false },
+      { n: 12, name: "Nautica II", bedBath: "3 / 4 · 3-car", living: 3242, total: 4807, features: "Den, Bonus Room", url: "https://lwhomes.com/custom-homes/nautica-ii/", twoStory: false, model: false },
+      { n: 13, name: "Sand Dollar", bedBath: "3 / 4 · 3-car", living: 3289, total: 4755, sfNote: "FAQ: 3,275", footprint: "52'8\" × 121'0\"", features: "Bonus 13'1\"×17'6\", Gallery, Tech, Out. 695 sf · 2026 Seaglass Awards", url: "https://lwhomes.com/listings/800-blue-shell-loop/", pdf: "https://lwhomes.com/wp-content/uploads/2024/05/LWH-24103-Sand-Dollar-4-pager-FIN-FOR-WEB.pdf", twoStory: false, model: true },
+      { n: 14, name: "Starfish", bedBath: "3 / 4 · 3-car", living: 3337, total: 4481, features: "Bonus Room, Outdoor Dining, Study", url: "https://lwhomes.com/custom-homes/starfish/", twoStory: false, model: false },
+      { n: 15, name: "Turnberry III", bedBath: "3 / 4 · 3-car", living: 3350, total: 4702, features: "Bonus Room, Den, Outdoor Dining", url: "https://lwhomes.com/custom-homes/turnberry-iii/", twoStory: false, model: false },
+      { n: 16, name: "Passerelle", bedBath: "3 / 5 · 3-car", living: 3360, total: 4623, features: "Single-story layout; see 2-Story PDF below", url: "https://lwhomes.com/custom-homes/", twoStory: false, model: false },
+      { n: 17, name: "Solstice", bedBath: "3 / 4 · 3-car", living: 3500, total: 5322, sfNote: "PDF: 3,480/5,260", footprint: "74'8\" × 103'4\"", features: "Den, Bonus, Wine/Bourbon Rm, Firepit Lanai · 2023 Best in Show Aurora", url: "https://lwhomes.com/custom-homes/solstice/", pdf: "https://lwhomes.com/wp-content/uploads/2023/06/LWH-23106-Solstice-4-pager-for-web.pdf", twoStory: false, model: false },
+      { n: 18, name: "Solstice III", bedBath: "3 / 4 · 3-car", living: 3600, total: 5383, footprint: "78'8\" × 103'0\"", features: "Den, Bonus 14'8\"×16'5\", Out.+Lanai 670 + Din 256 sf, Gar 23'0\"×32'5\"", url: "https://lwhomes.com/listings/11710-blissby-street/", pdf: "https://lwhomes.com/wp-content/uploads/2026/05/LWH-26020-Solstice-III-4-Pager-FIN-WEB.pdf", twoStory: false, model: true },
+      { n: 19, name: "Windsong III", bedBath: "3 / 4 · 3-car", living: 3638, total: 5568, features: "Study (West Indies heritage model line)", url: "https://lwhomes.com/custom-homes/windsong/", twoStory: false, model: false },
+      { n: 20, name: "Haven", bedBath: "4 / 4.5 · 3-car", living: 3723, total: 5506, footprint: "85 ft lot min.", features: "Den, Bonus Room · 2024 Parade Best Overall (6 awards)", url: "https://lwhomes.com/custom-homes/", twoStory: false, model: false },
+      { n: 21, name: "Sapphire – 2 Story", bedBath: "4 / 4.5 · 3-car", living: 3875, total: 5210, features: "Study, Upstairs Retreat, Bonus Room", url: "https://lwhomes.com/custom-homes/sapphire-2-story/", twoStory: true, model: false },
+      { n: 22, name: "Turnberry II", bedBath: "3 / 4 · 3-car", living: 4000, total: 5545, footprint: "69'0\" × 115'4\"", features: "Den, Bonus, Florida Basement 74 sf, Garden · 2023 Seaglass Kitchen", url: "https://lwhomes.com/custom-homes/turnberry-ii/", pdf: "https://lwhomes.com/wp-content/uploads/2023/04/Turnberry-II-4000-optimized.pdf", twoStory: false, model: false },
+      { n: 23, name: "Mainstay II – 2 Story", bedBath: "4 / 4.5 · 3-car", living: 4002, total: 5620, features: "2-Story expansion; featured at Westlake", url: "https://lwhomes.com/custom-homes/", twoStory: true, model: false },
+      { n: 24, name: "Passerelle – 2 Story", bedBath: "4 / 5.5 · 3-car", living: 4070, total: 5333, footprint: "63'4\" × 100'0\"", features: "1st: 3,388 / 2nd: 682 · Study, Media Rm, Retreat, Out. 471 sf", pdf: "https://lwhomes.com/wp-content/uploads/2023/11/Model-Home-Floorplan-Passerelle-2-Story.pdf", twoStory: true, model: false },
+      { n: 25, name: "Hemingway", bedBath: "4 / 4+2 half · 2+1 gar.", living: 4078, total: 6167, features: "Den, Bonus Room, Outdoor Living · Coming Soon Westlake", url: "https://lwhomes.com/custom-homes/hemingway/", twoStory: false, model: false }
+    ];
+
+    const COMMUNITIES = [
+      { name: "Gracewater at Sarasota", url: "https://lwhomes.com/communities/gracewater-at-sarasota/", area: "Sarasota (34234)", info: "12 LWH lots on Isla Emma Ct, 70 ft+ wide, $320,000 lot only, HOA $185/mo. Pura Vida Club & 13 lakes.", contact: "Alyson Byrne" },
+      { name: "The Forest at Hi Hat Ranch", url: "https://lwhomes.com/communities/the-forest-at-hi-hat-ranch/", area: "Sarasota (34241)", info: "270 ac gated, 54 wooded 3–6 ac estates. Lots high $400s–$700s; HOA $2,300/qtr FAQ ($341/mo MLS).", contact: "Debra Thomas" },
+      { name: "Shellstone at Waterside", url: "https://lwhomes.com/communities/shellstone/", area: "LWR / Sarasota (34240)", info: "Maint.-free HOA, Lake Merganser, kayak launch. Sand Dollar model open at 800 Blue Shell Loop.", contact: "Main Office" },
+      { name: "Wild Blue at Waterside", url: "https://lwhomes.com/communities/wild-blue/", area: "LWR / Sarasota (34240)", info: "Lakefront & preserve homesites on Kingfisher Lake. Starting $1.5M+ (external tracker).", contact: "Main Office" },
+      { name: "The 93 at Soleta", url: "https://lwhomes.com/communities/soleta/", area: "Myakka City (34251)", info: "530–537 ac along Myakka River, 93 half- & 1-ac lots, Nick Price golf course. From $2,089,500 est.", contact: "Alyson Byrne" },
+      { name: "Everly at Wellen Park", url: "https://lwhomes.com/communities/wellen-park/", area: "Venice (34293)", info: "Estate homesites; Solstice III furnished model open at 11710 Blissby St.", contact: "Debra Thomas" },
+      { name: "Westlake at Wellen Park", url: "https://lwhomes.com/communities/westlake/", area: "Venice (34293)", info: "Walkable to Downtown Wellen. Featured: Solstice III, Hemingway, Mainstay II – 2 Story.", contact: "Debra Thomas" },
+      { name: "The Islands on the Manatee River", url: "https://lwhomes.com/communities/the-islands-on-the-manatee-river/", area: "Parrish", info: "Gated 1.5-acre riverfront & harbor homesites, Gulf access, River Lodge.", contact: "Alyson Byrne" },
+      { name: "Sanctuary Cove", url: "https://lwhomes.com/communities/sanctuary-cove/", area: "Parrish", info: "Mouth of Manatee River, backyard boat docks, clubhouse, pool & kayak launch.", contact: "Alyson Byrne" },
+      { name: "On Your Homesite", url: "https://lwhomes.com/where-we-build/", area: "Sarasota & Manatee", info: "Custom builds on private parcels (formerly Wetherington Signature Homes); historic Founders Club builder.", contact: "Main Office" }
+    ];
+
+    const VIDEO_REEL = [
+      { tag: "Sarasota 4K Drone", title: "Sarasota, Florida 2026 in the Winter", meta: "Feb 2026 · Coastal & city aerials", url: "https://www.youtube.com/watch?v=pWh6rbYwswA" },
+      { tag: "Sarasota 4K Drone", title: "Cinematic Aerial Views (UTC & Downtown)", meta: "Feb 2026 · DJI Mavic 4 Pro", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" },
+      { tag: "Sarasota 4K Drone", title: "Sarasota, Florida — [4K] Drone Tour", meta: "Feb 2025 · Full downtown flyover", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" },
+      { tag: "Bayfront Drone", title: "Sunrise Over Sarasota Bay (4K Air 3S)", meta: "Nov 2024 · Marina & bayfront", url: "https://www.youtube.com/watch?v=52Se-sNp0Lg" },
+      { tag: "Siesta Key Drone", title: "#1 Beach in the USA — 4K Drone Video", meta: "Siesta Beach aerial sweep", url: "https://www.youtube.com/watch?v=mMEjcZ5OjuM" },
+      { tag: "Keys 4K Drone", title: "Aerial of Sarasota & Surrounding Keys", meta: "Siesta, Lido & St. Armands", url: "https://www.youtube.com/watch?v=upe8vMcV0_A" },
+      { tag: "Gracewater", title: "Gracewater Sarasota: Jan 2026 Update", meta: "Site progress, lakes & amenities", url: "https://www.youtube.com/watch?v=k9rnMO0JJCA" },
+      { tag: "Gracewater", title: "Site Map, Models & Future Amenities", meta: "Jul 2026 · Community walkthrough", url: "https://www.youtube.com/watch?v=7RkMWJ4_Af0" },
+      { tag: "Founders Club", title: "Turnberry by LWH in Founders Club", meta: "Backyard golf views & layout", url: "https://www.youtube.com/watch?v=P3g5dsdau5o" },
+      { tag: "LWH Model", title: "Sand Dollar Model — Shellstone", meta: "3,289 sf · Full interior & pool tour", url: "https://www.youtube.com/watch?v=39YF842ACOU" },
+      { tag: "LWH Model", title: "Solstice III — Everly at Wellen Park", meta: "Nov 2026 · Debra Thomas tour", url: "https://www.youtube.com/watch?v=uJTDWc6XWNI" },
+      { tag: "LWH Model", title: "Sapphire Model by LWH at Wild Blue", meta: "Waterside luxury model tour", url: "https://www.youtube.com/watch?v=ekJnXdmeXhg" }
+    ];
+
+    const CATS_MAP = [
+      { id: "all", label: "All Mapped (14)" },
+      { id: "official", label: "Official LWH (2)" },
+      { id: "golf", label: "Founders Club (2)" },
+      { id: "acreage", label: "Acreage (2)" },
+      { id: "infill", label: "City / Infill (6)" },
+      { id: "coastal", label: "Siesta Key (2)" }
+    ];
+
+    const CATS_AERIAL = [
+      { id: "all", label: "All Lots (17)" },
+      { id: "official", label: "Official LWH (2)" },
+      { id: "golf", label: "Founders Club (2)" },
+      { id: "acreage", label: "Acreage (2)" },
+      { id: "infill", label: "City / Infill (8)" },
+      { id: "coastal", label: "Siesta Key (3)" }
+    ];
+
+    const fmtMoney = n => "$" + Math.round(n).toLocaleString("en-US");
+    const fmtShort = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(n % 1e5 === 0 ? 1 : 2) + "M" : "$" + Math.round(n / 1e3) + "K";
+    const satUrl = l => (l.lat !== null ? `https://www.google.com/maps/@${l.lat},${l.lon},180m/data=!3m1!1e3` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`);
+    const earthUrl = l => `https://earth.google.com/web/search/${encodeURIComponent(l.lat !== null ? l.lat + "," + l.lon : l.address)}`;
+    const streetUrl = l => (l.lat !== null ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${l.lat},${l.lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`);
+
+    // Theme toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      document.documentElement.dataset.theme = dark ? "light" : "dark";
+      themeBtn.textContent = dark ? "Dark Mode" : "Light Mode";
+      renderMap();
+    });
+
+    // --- Map Projection & State ---
+    const MAPPED_LOTS = LOTS.filter(l => l.lat !== null && l.lon !== null);
+    const LON_MIN = -82.60, LON_MAX = -82.26, LAT_MIN = 27.22, LAT_MAX = 27.40;
+    const MAP_W = 840, MAP_H = 500;
+    const proj = (lat, lon) => [((lon - LON_MIN) / (LON_MAX - LON_MIN)) * MAP_W, ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * MAP_H];
+    const polyPts = coords => coords.map(([la, lo]) => proj(la, lo).map(v => v.toFixed(1)).join(",")).join(" ");
+
+    const mapState = { filter: "all", selectedId: 1, labelMode: "lot", zoom: 1, panX: 0, panY: 0 };
+    const svg = document.getElementById("sarasota-map");
+    const tooltip = document.getElementById("map-tooltip");
+    const svgEl = (tag, attrs = {}) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    };
+
+    function getLotRange(lot) {
+      if (lot.id === 14) return null;
+      const plan = PLANS.find(p => p.name === lot.defaultPlan) || PLANS[0];
+      const loRate = lot.coastal ? 750 : 500;
+      const hiRate = lot.coastal ? 1000 : 750;
+      return { plan, lo: lot.price + plan.living * loRate, hi: lot.price + plan.living * hiRate, loRate, hiRate };
+    }
+
+    function renderMapFilters() {
+      const el = document.getElementById("map-filter-bar");
+      el.innerHTML = CATS_MAP.map(c => `<button type="button" class="chip ${mapState.filter === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`).join("");
+      el.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        mapState.filter = btn.dataset.cat;
+        const vis = mapState.filter === "all" ? MAPPED_LOTS : MAPPED_LOTS.filter(l => l.category === mapState.filter);
+        if (!vis.some(l => l.id === mapState.selectedId)) mapState.selectedId = vis[0].id;
+        renderMapSection();
+      }));
+    }
+
+    function renderMap() {
+      svg.innerHTML = "";
+      const vw = MAP_W / mapState.zoom, vh = MAP_H / mapState.zoom;
+      const vx = Math.max(0, Math.min(MAP_W - vw, (MAP_W - vw) / 2 + mapState.panX));
+      const vy = Math.max(0, Math.min(MAP_H - vh, (MAP_H - vh) / 2 + mapState.panY));
+      svg.setAttribute("viewBox", `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+
+      const css = getComputedStyle(document.documentElement);
+      const col = v => css.getPropertyValue(v).trim() || "#0f3d56";
+
+      svg.appendChild(svgEl("rect", { x: 0, y: 0, width: MAP_W, height: MAP_H, fill: col("--surface-alt") }));
+
+      // Grid lines
+      for (let lat = 27.25; lat <= 27.40; lat += 0.05) {
+        const [, y] = proj(lat, LON_MIN);
+        svg.appendChild(svgEl("line", { x1: 0, y1: y, x2: MAP_W, y2: y, stroke: col("--border"), "stroke-width": 0.7, "stroke-dasharray": "4,4", opacity: 0.6 }));
+      }
+      for (let lon = -82.55; lon <= -82.30; lon += 0.05) {
+        const [x] = proj(LAT_MAX, lon);
+        svg.appendChild(svgEl("line", { x1: x, y1: 0, x2: x, y2: MAP_H, stroke: col("--border"), "stroke-width": 0.7, "stroke-dasharray": "4,4", opacity: 0.6 }));
+      }
+
+      // Gulf & Sarasota Bay
+      svg.appendChild(svgEl("polygon", {
+        points: polyPts([[27.405, -82.61], [27.405, -82.565], [27.365, -82.552], [27.335, -82.548], [27.315, -82.544], [27.285, -82.539], [27.265, -82.533], [27.235, -82.521], [27.215, -82.512], [27.215, -82.61]]),
+        fill: col("--coastal"), opacity: 0.2
+      }));
+
+      // Siesta Key & Lido Key
+      svg.appendChild(svgEl("polygon", {
+        points: polyPts([[27.291, -82.567], [27.282, -82.566], [27.272, -82.560], [27.261, -82.548], [27.248, -82.536], [27.236, -82.526], [27.239, -82.522], [27.253, -82.529], [27.266, -82.538], [27.277, -82.548], [27.286, -82.555], [27.292, -82.561]]),
+        fill: col("--surface"), stroke: col("--coastal"), "stroke-width": 1.2
+      }));
+      svg.appendChild(svgEl("polygon", {
+        points: polyPts([[27.326, -82.589], [27.314, -82.583], [27.302, -82.573], [27.305, -82.568], [27.317, -82.575], [27.328, -82.582]]),
+        fill: col("--surface"), stroke: col("--coastal"), "stroke-width": 1
+      }));
+      svg.appendChild(svgEl("polyline", {
+        points: polyPts([[27.40, -82.562], [27.365, -82.551], [27.338, -82.547], [27.316, -82.543], [27.286, -82.538], [27.264, -82.532], [27.235, -82.520], [27.22, -82.513]]),
+        fill: "none", stroke: col("--coastal"), "stroke-width": 1.4, opacity: 0.7
+      }));
+
+      // Roads
+      [
+        { pts: [[27.40, -82.463], [27.35, -82.456], [27.30, -82.448], [27.26, -82.435], [27.22, -82.425]], w: 3, c: col("--sand"), op: 0.65, d: "" },
+        { pts: [[27.338, -82.535], [27.338, -82.452], [27.337, -82.385], [27.334, -82.285]], w: 1.5, c: col("--ink-muted"), op: 0.42, d: "" },
+        { pts: [[27.266, -82.534], [27.267, -82.440], [27.266, -82.370], [27.266, -82.285]], w: 1.5, c: col("--ink-muted"), op: 0.42, d: "" },
+        { pts: [[27.40, -82.556], [27.336, -82.539], [27.30, -82.531], [27.25, -82.502], [27.22, -82.487]], w: 1.3, c: col("--ink-muted"), op: 0.45, d: "3,3" }
+      ].forEach(r => svg.appendChild(svgEl("polyline", { points: polyPts(r.pts), fill: "none", stroke: r.c, "stroke-width": r.w, "stroke-dasharray": r.d, opacity: r.op })));
+
+      // Map labels
+      [
+        { t: "GULF OF MEXICO", la: 27.253, lo: -82.579, it: true, w: "500" },
+        { t: "SARASOTA BAY", la: 27.345, lo: -82.573, it: true, w: "500" },
+        { t: "I-75", la: 27.376, lo: -82.452, it: false, w: "700" },
+        { t: "Fruitville Rd", la: 27.344, lo: -82.345, it: false, w: "500" },
+        { t: "Clark Rd (SR-72)", la: 27.272, lo: -82.332, it: false, w: "500" },
+        { t: "Siesta Key", la: 27.284, lo: -82.580, it: false, w: "600" },
+        { t: "Downtown", la: 27.334, lo: -82.517, it: false, w: "600" }
+      ].forEach(l => {
+        const [x, y] = proj(l.la, l.lo);
+        const t = svgEl("text", { x, y, fill: col("--ink-muted"), "font-size": 12, "font-style": l.it ? "italic" : "normal", "font-weight": l.w, "text-anchor": "middle", opacity: 0.78 });
+        t.textContent = l.t;
+        svg.appendChild(t);
+      });
+
+      // Scale bar (5 miles ≈ 201.5 px)
+      svg.appendChild(svgEl("rect", { x: 14, y: 454, width: 226, height: 30, rx: 6, fill: col("--surface"), stroke: col("--border"), opacity: 0.92 }));
+      svg.appendChild(svgEl("line", { x1: 26, y1: 474, x2: 227.5, y2: 474, stroke: col("--ink"), "stroke-width": 2 }));
+      const sbt = svgEl("text", { x: 126, y: 468, fill: col("--ink"), "font-size": 12, "font-weight": "600", "text-anchor": "middle" });
+      sbt.textContent = "5 miles (true scale)";
+      svg.appendChild(sbt);
+
+      // Pins
+      const vis = mapState.filter === "all" ? MAPPED_LOTS : MAPPED_LOTS.filter(l => l.category === mapState.filter);
+      const ordered = [...vis].sort((a, b) => (a.id === mapState.selectedId ? 1 : b.id === mapState.selectedId ? -1 : 0));
+
+      ordered.forEach(lot => {
+        const [x, y] = proj(lot.lat, lot.lon);
+        const sel = lot.id === mapState.selectedId;
+        const color = col(lot.colorVar);
+        const g = svgEl("g", { class: "pin-group", tabindex: "0", role: "button", "aria-label": `${lot.name} ${fmtMoney(lot.price)}` });
+        if (sel) g.appendChild(svgEl("circle", { cx: x, cy: y, r: 18, fill: color, opacity: 0.25 }));
+        g.appendChild(svgEl("circle", { cx: x, cy: y, r: sel ? 12.5 : 9.8, fill: color, stroke: col("--surface"), "stroke-width": sel ? 2.8 : 2 }));
+        const num = svgEl("text", { x, y: y + 4.2, fill: "#ffffff", "font-size": 12, "font-weight": "700", "text-anchor": "middle" });
+        num.textContent = String(lot.id);
+        g.appendChild(num);
+
+        if (mapState.labelMode !== "minimal" || sel) {
+          const r = getLotRange(lot);
+          const priceTxt = mapState.labelMode === "lot" ? fmtShort(lot.price) : (r ? `${fmtShort(r.lo)}–${fmtShort(r.hi)}` : "N/A");
+          const label = mapState.labelMode === "minimal" ? `${lot.short} · ${fmtShort(lot.price)}` : `${lot.short} · ${priceTxt}`;
+          const lx = x + lot.labelDx, ly = y + lot.labelDy;
+          const w = Math.max(54, label.length * 6.3 + 12);
+          g.appendChild(svgEl("rect", {
+            x: lot.labelAnchor === "end" ? lx - w + 4 : lx - 5, y: ly - 12.5, width: w, height: 18, rx: 5,
+            fill: col("--surface"), stroke: sel ? color : col("--border"), "stroke-width": sel ? 1.5 : 0.8, opacity: 0.95
+          }));
+          const tx = svgEl("text", { x: lx, y: ly, fill: col("--ink"), "font-size": 12, "font-weight": sel ? "700" : "500", "text-anchor": lot.labelAnchor });
+          tx.textContent = label;
+          g.appendChild(tx);
+        }
+
+        const selectLot = () => { mapState.selectedId = lot.id; renderMapSection(); };
+        g.addEventListener("click", selectLot);
+        g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectLot(); } });
+        g.addEventListener("mouseenter", e => {
+          tooltip.innerHTML = `<strong>#${lot.id} ${lot.name}</strong><div style="color:var(--ink-muted)">${lot.size} · ${fmtMoney(lot.price)}</div><div class="mono">${lot.lat.toFixed(4)}, ${lot.lon.toFixed(4)}</div>`;
+          tooltip.style.display = "block";
+          moveTip(e);
+        });
+        g.addEventListener("mousemove", moveTip);
+        g.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+        svg.appendChild(g);
+      });
+    }
+
+    function moveTip(e) {
+      const rect = svg.parentElement.getBoundingClientRect();
+      let left = e.clientX - rect.left + 12, top = e.clientY - rect.top - 10;
+      if (left + 245 > rect.width) left = e.clientX - rect.left - 248;
+      if (top < 6) top = 6;
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
+    }
+
+    function renderMapQuickList() {
+      const el = document.getElementById("map-quick-list");
+      const vis = mapState.filter === "all" ? MAPPED_LOTS : MAPPED_LOTS.filter(l => l.category === mapState.filter);
+      el.innerHTML = vis.map(l => `
+        <button type="button" class="quick-item ${l.id === mapState.selectedId ? "active" : ""}" data-id="${l.id}">
+          <div class="quick-top"><span class="quick-id" style="background:var(${l.colorVar})">${l.id}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.short}</span></div>
+          <div class="quick-price">${fmtShort(l.price)}</div>
+        </button>
+      `).join("");
+      el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        mapState.selectedId = Number(b.dataset.id);
+        renderMapSection();
+      }));
+    }
+
+    function renderMapDetail() {
+      const lot = MAPPED_LOTS.find(l => l.id === mapState.selectedId) || MAPPED_LOTS[0];
+      const r = getLotRange(lot);
+      const panel = document.getElementById("map-detail-panel");
+      let costHtml = "";
+      if (r) {
+        const lotPct = (lot.price / r.hi) * 100;
+        const basePct = ((r.plan.living * r.loRate) / r.hi) * 100;
+        const topPct = 100 - lotPct - basePct;
+        costHtml = `
+          <div class="cost-bar-wrap">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+              <span>Combined Est. (${r.plan.name})</span>
+              <span class="mono" style="color:var(--ink-muted)">$${r.loRate}–$${r.hiRate}/sf</span>
+            </div>
+            <div class="cost-bar">
+              <div style="width:${lotPct.toFixed(1)}%; background:var(--accent)"></div>
+              <div style="width:${basePct.toFixed(1)}%; background:var(--teal)"></div>
+              <div style="width:${Math.max(0, topPct).toFixed(1)}%; background:var(--sand)"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem;" class="mono">
+              <span style="color:var(--ink-muted)">Lot: ${fmtShort(lot.price)}</span>
+              <strong>All-In: ${fmtMoney(r.lo)} – ${fmtMoney(r.hi)}</strong>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:0.65rem; width:100%;" onclick="loadIntoCalc(${lot.id}, '${lot.defaultPlan.replace(/'/g, "\\'")}')">
+              Customize in Cost Calculator ↓
+            </button>
+          </div>
+        `;
+      } else {
+        costHtml = `<div class="cost-bar-wrap" style="font-size:0.82rem; color:var(--ink-muted);"><strong>LWH Custom Home:</strong> Not eligible (3,620 sf RMH 55+ lot). Shown for full Sarasota market inventory.</div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="detail-body">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem;">
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                <span class="badge" style="background:var(${lot.colorVar})">#${lot.id} · ${lot.categoryLabel}</span>
+                <span class="badge badge-soft">${lot.fit}</span>
+              </div>
+              <span class="mono" style="font-size:0.76rem; color:var(--ink-muted)">${lot.mls}</span>
+            </div>
+            <h3 class="detail-title">${lot.name}</h3>
+            <p class="detail-sub">${lot.address}</p>
+            <p class="detail-sub mono" style="margin-top:2px;">GPS: ${lot.lat.toFixed(4)}° N, ${Math.abs(lot.lon).toFixed(4)}° W · Elev. ${lot.elev}</p>
+          </div>
+
+          <div class="btn-grid-3">
+            <a class="btn btn-primary btn-sm" href="${satUrl(lot)}" target="_blank" rel="noopener noreferrer">Satellite ↗</a>
+            <a class="btn btn-secondary btn-sm" href="${earthUrl(lot)}" target="_blank" rel="noopener noreferrer">3D Earth ↗</a>
+            <a class="btn btn-secondary btn-sm" href="${streetUrl(lot)}" target="_blank" rel="noopener noreferrer">Street ↗</a>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-item"><div class="spec-k">Lot Price</div><div class="spec-v">${fmtMoney(lot.price)}</div></div>
+            <div class="spec-item"><div class="spec-k">Size</div><div class="spec-v">${lot.size}</div></div>
+            <div class="spec-item"><div class="spec-k">Dimensions</div><div class="spec-v">${lot.dims}</div></div>
+            <div class="spec-item"><div class="spec-k">Zoning / Flood</div><div class="spec-v">${lot.zoning} · ${lot.flood}</div></div>
+            <div class="spec-item"><div class="spec-k">HOA / Fees</div><div class="spec-v">${lot.hoa}</div></div>
+            <div class="spec-item"><div class="spec-k">Annual Taxes</div><div class="spec-v">${lot.taxes}</div></div>
+          </div>
+
+          ${costHtml}
+          <p style="font-size:0.83rem; color:var(--ink-muted); margin:0;">${lot.note}</p>
+
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.4rem;">Photos &amp; Aerial Galleries</div>
+            <div class="link-list">
+              ${lot.photos.map(p => `<a class="link-row" href="${p.url}" target="_blank" rel="noopener noreferrer"><span>${p.label}</span><span>↗</span></a>`).join("")}
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.4rem;">Videos &amp; Virtual Tours</div>
+            <div class="link-list">
+              ${lot.videos.map(v => `<a class="link-row" href="${v.url}" target="_blank" rel="noopener noreferrer"><span>▶ ${v.label}</span><span>↗</span></a>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMapSection() {
+      renderMapFilters();
+      renderMap();
+      renderMapQuickList();
+      renderMapDetail();
+    }
+
+    document.getElementById("toggle-label-mode").addEventListener("click", e => {
+      if (mapState.labelMode === "lot") { mapState.labelMode = "total"; e.target.textContent = "Pins: All-In Est."; }
+      else if (mapState.labelMode === "total") { mapState.labelMode = "minimal"; e.target.textContent = "Pins: Minimal"; }
+      else { mapState.labelMode = "lot"; e.target.textContent = "Pins: Lot Price"; }
+      renderMap();
+    });
+    document.getElementById("zoom-in").addEventListener("click", () => { mapState.zoom = Math.min(3.5, +(mapState.zoom * 1.35).toFixed(2)); renderMap(); });
+    document.getElementById("zoom-out").addEventListener("click", () => { mapState.zoom = Math.max(1, +(mapState.zoom / 1.35).toFixed(2)); if (mapState.zoom === 1) { mapState.panX = 0; mapState.panY = 0; } renderMap(); });
+    document.getElementById("reset-zoom").addEventListener("click", () => { mapState.zoom = 1; mapState.panX = 0; mapState.panY = 0; renderMap(); });
+
+    let dragging = false, sx = 0, sy = 0;
+    svg.addEventListener("pointerdown", e => { if (e.target.closest(".pin-group") || mapState.zoom === 1) return; dragging = true; sx = e.clientX; sy = e.clientY; });
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const r = svg.getBoundingClientRect();
+      mapState.panX -= (e.clientX - sx) * ((MAP_W / mapState.zoom) / r.width);
+      mapState.panY -= (e.clientY - sy) * ((MAP_H / mapState.zoom) / r.height);
+      sx = e.clientX; sy = e.clientY;
+      renderMap();
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    // --- Aerial Gallery ---
+    const aerialState = { cat: "all", q: "", media: "all", sort: "default" };
+    function renderAerials() {
+      const fbar = document.getElementById("aerial-filter-bar");
+      fbar.innerHTML = CATS_AERIAL.map(c => `<button type="button" class="chip ${aerialState.cat === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`).join("");
+      fbar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { aerialState.cat = b.dataset.cat; renderAerials(); }));
+
+      const q = aerialState.q.trim().toLowerCase();
+      let list = LOTS.filter(l => {
+        if (aerialState.cat !== "all" && l.category !== aerialState.cat) return false;
+        if (aerialState.media === "tour" && !l.hasDirectTour) return false;
+        if (aerialState.media === "15plus" && l.photoCount < 15) return false;
+        if (aerialState.media === "gps" && l.lat === null) return false;
+        if (q && !`${l.name} ${l.neighborhood} ${l.address} ${l.zip} ${l.mls} ${l.note}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (aerialState.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (aerialState.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+      if (aerialState.sort === "photos-desc") list = [...list].sort((a, b) => b.photoCount - a.photoCount);
+
+      document.getElementById("aerial-count").textContent = `Showing ${list.length} of ${LOTS.length} Sarasota lots`;
+      const grid = document.getElementById("aerial-cards-grid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; padding:2rem; text-align:center; color:var(--ink-muted); border:1px solid var(--border); border-radius:var(--radius); background:var(--surface);">No lots match this filter. Try clearing the search term.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(l => `
+        <article class="lot-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge" style="background:var(${l.colorVar})">#${l.id} · ${l.categoryLabel}</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--ink-muted)">${l.mls}</span>
+          </div>
+          <div>
+            <h3>${l.name}</h3>
+            <p class="card-meta">${l.neighborhood} · ${l.zip}</p>
+            <div style="margin-top:0.3rem;">
+              <span class="lot-price">${fmtMoney(l.price)}</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted)"> · ${l.size}</span>
+            </div>
+          </div>
+          <p class="card-meta" style="line-height:1.45;">${l.note}</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="${satUrl(l)}" target="_blank" rel="noopener noreferrer">Satellite ↗</a>
+            <a class="btn btn-secondary btn-sm" href="${earthUrl(l)}" target="_blank" rel="noopener noreferrer">3D Earth ↗</a>
+            <a class="btn btn-secondary btn-sm" href="${streetUrl(l)}" target="_blank" rel="noopener noreferrer">${l.lat !== null ? "Street ↗" : "Map ↗"}</a>
+          </div>
+          <div class="card-links">
+            ${l.photos.map(p => `<a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.label} ↗</a>`).join("")}
+            ${l.videos.map(v => `<a href="${v.url}" target="_blank" rel="noopener noreferrer">▶ ${v.label} ↗</a>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("aerial-search").addEventListener("input", e => { aerialState.q = e.target.value; renderAerials(); });
+    document.getElementById("aerial-media-filter").addEventListener("change", e => { aerialState.media = e.target.value; renderAerials(); });
+    document.getElementById("aerial-sort").addEventListener("change", e => { aerialState.sort = e.target.value; renderAerials(); });
+
+    // --- Video Reel ---
+    document.getElementById("video-reel-grid").innerHTML = VIDEO_REEL.map(v => `
+      <a class="video-tile" href="${v.url}" target="_blank" rel="noopener noreferrer">
+        <span class="video-tag">${v.tag}</span>
+        <span class="video-title">▶ ${v.title}</span>
+        <span class="video-meta">${v.meta}</span>
+      </a>
+    `).join("");
+
+    // --- Calculator ---
+    const cLot = document.getElementById("calc-lot");
+    const cPlan = document.getElementById("calc-plan");
+    const cRate = document.getElementById("calc-rate");
+    const optPool = document.getElementById("opt-pool");
+    const optWell = document.getElementById("opt-well");
+    const optDemo = document.getElementById("opt-demo");
+    const optSite = document.getElementById("opt-site");
+
+    cLot.innerHTML = LOTS.map(l => `<option value="${l.id}">#${l.id} ${l.name} — ${fmtMoney(l.price)}</option>`).join("");
+    cPlan.innerHTML = PLANS.map(p => `<option value="${p.name}">${p.name} — ${p.living.toLocaleString()} sf living (${p.bedBath})</option>`).join("");
+    cPlan.value = "Sand Dollar";
+
+    function updateCalc() {
+      const lot = LOTS.find(l => l.id === Number(cLot.value)) || LOTS[0];
+      const plan = PLANS.find(p => p.name === cPlan.value) || PLANS[0];
+      const rate = Number(cRate.value);
+      const buildCost = plan.living * rate;
+      const optCost = (optPool.checked ? 125000 : 0) + (optWell.checked ? 45000 : 0) + (optDemo.checked ? 35000 : 0) + (optSite.checked ? 95000 : 0);
+      const total = lot.price + buildCost + optCost;
+
+      document.getElementById("calc-lot-meta").textContent = `${lot.zoning} · ${lot.flood}`;
+      document.getElementById("calc-plan-meta").textContent = `${plan.total.toLocaleString()} sf total`;
+      document.getElementById("calc-rate-val").textContent = `$${rate.toLocaleString()} / sq ft`;
+      document.getElementById("calc-grand-total").textContent = fmtMoney(total);
+      document.getElementById("calc-allin-psf").textContent = `All-in equivalent: $${Math.round(total / plan.living).toLocaleString()} / living sq ft (incl. land & selected options)`;
+
+      document.getElementById("led-lot").textContent = fmtMoney(lot.price);
+      document.getElementById("led-build-lbl").textContent = `LWH ${plan.name} (${plan.living.toLocaleString()} sf × $${rate})`;
+      document.getElementById("led-build").textContent = fmtMoney(buildCost);
+      document.getElementById("led-opt").textContent = fmtMoney(optCost);
+      document.getElementById("led-total").textContent = fmtMoney(total);
+
+      const estDep = Math.max(200000, Math.round(buildCost * 0.1));
+      document.getElementById("led-deposit").textContent = `~$100K land + ~$${Math.round(estDep / 1000)}K home ref.`;
+
+      document.getElementById("calc-bar-lot").style.width = `${(lot.price / total) * 100}%`;
+      document.getElementById("calc-bar-build").style.width = `${(buildCost / total) * 100}%`;
+      document.getElementById("calc-bar-opt").style.width = `${(optCost / total) * 100}%`;
+
+      const warn = document.getElementById("calc-warning");
+      const notes = [];
+      if (lot.id === 14) notes.push("4806 Winged Foot Ave is a 3,620 sf RMH 55+ lot — not eligible for LWH homes.");
+      if (lot.coastal && rate < 750) notes.push("Coastal Siesta Key Zone AE builds typically start around $750–$1,000/sf (elevated coastal engineering).");
+      if (lot.dims.includes("50 ×")) notes.push("50 ft lot width: verify custom narrow/2-story footprint feasibility before budgeting standard 3-car plans.");
+      if (plan.name === "Haven" && lot.id === 1) notes.push("Haven requires an 85 ft homesite; Gracewater lots start at 70 ft wide — verify lot width.");
+      if (notes.length) { warn.style.display = "block"; warn.textContent = "Heads up: " + notes.join(" "); }
+      else { warn.style.display = "none"; }
+    }
+
+    window.loadIntoCalc = (lotId, planName) => {
+      cLot.value = String(lotId);
+      const lot = LOTS.find(l => l.id === lotId);
+      if (PLANS.some(p => p.name === planName)) cPlan.value = planName;
+      if (lot && lot.coastal && Number(cRate.value) < 750) cRate.value = "800";
+      if (lot && !lot.coastal && Number(cRate.value) > 750) cRate.value = "650";
+      optDemo.checked = [7, 12, 13, 16, 17].includes(lotId);
+      optWell.checked = [2, 3, 9].includes(lotId);
+      updateCalc();
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    };
+
+    [cLot, cPlan, cRate, optPool, optWell, optDemo, optSite].forEach(el => el.addEventListener("input", updateCalc));
+    cLot.addEventListener("change", () => {
+      const lot = LOTS.find(l => l.id === Number(cLot.value));
+      if (lot) {
+        cRate.value = lot.coastal ? "800" : "650";
+        optDemo.checked = [7, 12, 13, 16, 17].includes(lot.id);
+        optWell.checked = [2, 3, 9].includes(lot.id);
+      }
+      updateCalc();
+    });
+
+    // --- Plans Table ---
+    function renderPlans() {
+      const f = document.getElementById("plan-filter").value;
+      const list = PLANS.filter(p => {
+        if (f === "under3100") return p.living < 3100;
+        if (f === "3100-3700") return p.living >= 3100 && p.living <= 3700;
+        if (f === "over3700") return p.living > 3700;
+        if (f === "2story") return p.twoStory;
+        if (f === "model") return p.model;
+        if (f === "pdf") return Boolean(p.pdf);
+        return true;
+      });
+      document.getElementById("plans-tbody").innerHTML = list.map(p => `
+        <tr>
+          <td class="mono">${p.n}</td>
+          <td>
+            <strong>${p.name}</strong>${p.model ? ` <span class="badge badge-soft" style="margin-left:4px;">Model Open</span>` : ""}${p.name === "Haven" ? ` <span class="badge badge-soft" style="margin-left:4px;">85 ft lot</span>` : ""}
+            ${p.features ? `<div style="font-size:0.76rem;color:var(--ink-muted);margin-top:2px;max-width:290px;">${p.features}</div>` : ""}
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;font-size:0.75rem;margin-top:3px;">
+              ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer">Plan Page ↗</a>` : ""}
+              ${p.pdf ? `<a href="${p.pdf}" target="_blank" rel="noopener noreferrer">PDF Brochure ↗</a>` : ""}
+            </div>
+          </td>
+          <td>${p.bedBath}</td>
+          <td class="mono">${p.footprint || "—"}</td>
+          <td class="num">${p.living.toLocaleString()}</td>
+          <td class="num">${p.total.toLocaleString()}${p.sfNote ? `<div style="font-size:0.7rem;color:var(--ink-muted);">${p.sfNote}</div>` : ""}</td>
+          <td class="num">${fmtMoney(p.living * 500)} – ${fmtMoney(p.living * 750)}</td>
+          <td><button type="button" class="btn btn-secondary btn-sm" onclick="window.loadIntoCalc(Number(document.getElementById('calc-lot').value), '${p.name.replace(/'/g, "\\'")}')">Use Plan</button></td>
+        </tr>
+      `).join("");
+    }
+    document.getElementById("plan-filter").addEventListener("change", renderPlans);
+
+    // --- Communities Table ---
+    document.getElementById("communities-tbody").innerHTML = COMMUNITIES.map(c => `
+      <tr>
+        <td><a href="${c.url}" target="_blank" rel="noopener noreferrer"><strong>${c.name}</strong> ↗</a></td>
+        <td>${c.area}</td>
+        <td>${c.info}</td>
+        <td style="white-space:nowrap;">${c.contact}</td>
+      </tr>
+    `).join("");
+
+    // Init
+    renderMapSection();
+    renderAerials();
+    updateCalc();
+    renderPlans();
+  </script>
+</body>
+</html>

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarasota, FL Building Lots — Combined Aerial Photos &amp; Videos Hub</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+          Sarasota, FL Lots — Combined Aerial Photos &amp; Videos
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          All 17 verified lots in one gallery: satellite imagery, 3D Earth flyovers, MLS photo sets, 360° tours &amp; 4K drone videos
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+        <a href="https://experience.arcgis.com/experience/86f63894cd9a45e2a6394df227d08e6e" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-lg font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition">
+          SCPA GIS Aerial Map ↗
+        </a>
+        <a href="https://data-sarco.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-lg font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition">
+          Flood Zone GIS ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Summary KPI Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">Total Lots Indexed</div>
+        <div class="text-base sm:text-lg font-semibold text-[var(--foreground)] tabular-nums mt-0.5">17 Lots</div>
+        <div class="text-[var(--muted-foreground)]">14 exact GPS · 3 address-pinned</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">MLS Photo Sets Linked</div>
+        <div class="text-base sm:text-lg font-semibold text-[var(--foreground)] tabular-nums mt-0.5">220+ Photos</div>
+        <div class="text-[var(--muted-foreground)]">Aerial, survey &amp; lot shots</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">Direct Lot Tours / Videos</div>
+        <div class="text-base sm:text-lg font-semibold text-[var(--foreground)] tabular-nums mt-0.5">5 Lots</div>
+        <div class="text-[var(--muted-foreground)]">Pix360, PropertyPanorama &amp; Drive</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">Curated 4K Drone Videos</div>
+        <div class="text-base sm:text-lg font-semibold text-[var(--foreground)] tabular-nums mt-0.5">12 Videos</div>
+        <div class="text-[var(--muted-foreground)]">City, keys, communities &amp; models</div>
+      </div>
+    </div>
+
+    <!-- Search + Category Filters -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="search-input" type="search" placeholder="Search address, ZIP (e.g. 34240), MLS #, or neighborhood..."
+               class="flex-1 min-w-0 px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        <select id="media-filter"
+                class="px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+          <option value="all">Media: All Lots</option>
+          <option value="direct-tour">Direct Lot Video / 360° Tour</option>
+          <option value="15plus">Photo Gallery (15+ Photos)</option>
+          <option value="gps">Exact GPS Satellite Pin</option>
+        </select>
+        <select id="sort-select"
+                class="px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+          <option value="order">Sort: Default Order</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="photos-desc">Most Photos First</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="filter-bar"></div>
+    </section>
+
+    <!-- Results Count -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-0.5">
+      <span id="results-count">Showing 17 of 17 Sarasota lots</span>
+      <span>Note: External photos &amp; drone videos open directly on source hosts (browser preview CSP blocks third-party embeds).</span>
+    </div>
+
+    <!-- All 17 Lot Aerial Media Cards -->
+    <section id="lots-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+
+    <!-- Combined 4K Drone & Community Video Reel -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="border-b border-[var(--card-border)] pb-2">
+        <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Combined Sarasota Aerial Drone &amp; LWH Model Video Reel</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Verified, playable YouTube drone flyovers, community updates &amp; Lee Wetherington model tours</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs" id="video-reel-grid"></div>
+    </section>
+
+    <!-- Official Aerial Parcel & Survey Tools -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="border-b border-[var(--card-border)] pb-2">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">Sarasota County Aerial GIS &amp; Parcel Boundary Tools</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Use these free government &amp; public GIS viewers to inspect exact parcel lines, aerial orthoimagery, setbacks &amp; FEMA flood zones</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <a href="https://experience.arcgis.com/experience/86f63894cd9a45e2a6394df227d08e6e" target="_blank" rel="noopener noreferrer"
+           class="block p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">SCPA Parcel Aerial Map ↗</div>
+          <div class="text-[var(--muted-foreground)]">Official Sarasota County Property Appraiser aerial &amp; tax parcel lines</div>
+        </a>
+        <a href="https://www.sarasotapropertyappraiser.gov/search/" target="_blank" rel="noopener noreferrer"
+           class="block p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Property Appraiser Search ↗</div>
+          <div class="text-[var(--muted-foreground)]">Look up owner, deed, parcel ID &amp; aerial map link by address</div>
+        </a>
+        <a href="https://maps.spectacle.tools/fl/sarasota" target="_blank" rel="noopener noreferrer"
+           class="block p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Spectacle Parcel Viewer ↗</div>
+          <div class="text-[var(--muted-foreground)]">Fast public aerial map covering 307,173 Sarasota County parcels</div>
+        </a>
+        <a href="https://experience.smartsiteplan.com/discover/fl/sarasota" target="_blank" rel="noopener noreferrer"
+           class="block p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Smart Site Plan Utilities GIS ↗</div>
+          <div class="text-[var(--muted-foreground)]">Overlay sewer, water, wetlands, flood zones &amp; zoning districts</div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] px-1 pb-2">
+      Due diligence: Aerial satellite imagery and MLS listing photos may reflect different flyover dates. Always confirm current lot clearing, tree canopies, drainage, FEMA flood zone, and builder availability with the listing agent and Lee Wetherington Homes.
+    </footer>
+
+  </div>
+
+  <script>
+    const LOTS = [
+      {
+        id: 1,
+        name: "Gracewater — Isla Emma Ct",
+        neighborhood: "Gracewater at Sarasota",
+        address: "Isla Emma Ct (ref: 711 Maldives Trl), Sarasota, FL 34234",
+        zip: "34234",
+        category: "official",
+        categoryLabel: "Official LWH",
+        colorVar: "--chart-1",
+        price: 320000,
+        size: "70 ft+ wide (12 lots)",
+        mls: "Direct LWH",
+        lat: 27.3731,
+        lon: -82.5167,
+        photoCount: 15,
+        photoLabel: "Official community gallery & site renders",
+        hasDirectTour: true,
+        aerialNote: "New gated community ~3 mi from Downtown; lakes, Pura Vida Club & Isla Emma Ct cul-de-sac.",
+        photos: [
+          { label: "Gracewater Photo & Video Gallery", url: "https://gracewatersrq.com/gallery/" },
+          { label: "LWH Gracewater Page", url: "https://lwhomes.com/communities/gracewater-at-sarasota/" }
+        ],
+        videos: [
+          { label: "Gracewater Jan 2026 Aerial/Site Update (YouTube)", url: "https://www.youtube.com/watch?v=k9rnMO0JJCA" },
+          { label: "Gracewater Site Map & Model Tour (Jul 2026)", url: "https://www.youtube.com/watch?v=7RkMWJ4_Af0" },
+          { label: "Sand Dollar Model Walkthrough (YouTube)", url: "https://www.youtube.com/watch?v=39YF842ACOU" }
+        ]
+      },
+      {
+        id: 2,
+        name: "9255 Swaying Branch Rd (Lot 14)",
+        neighborhood: "The Forest at Hi Hat Ranch",
+        address: "9255 Swaying Branch Rd, Sarasota, FL 34241",
+        zip: "34241",
+        category: "official",
+        categoryLabel: "Official LWH",
+        colorVar: "--chart-1",
+        price: 599000,
+        size: "3.81 ac (165,906 sf)",
+        mls: "A4555642",
+        lat: 27.2547,
+        lon: -82.3693,
+        photoCount: 23,
+        photoLabel: "23 photos (incl. wooded aerials & pond view)",
+        hasDirectTour: true,
+        aerialNote: "3.81-acre wooded estate tract w/ pond view inside 270-ac gated preserve. Confirm Lot 1 vs 14.",
+        photos: [
+          { label: "LandSearch (23 photos)", url: "https://www.landsearch.com/properties/9255-swaying-branch-rd-sarasota-fl-34241/2696272" },
+          { label: "Zillow Listing Photos", url: "https://www.zillow.com/homedetails/9255-Swaying-Branch-Rd-14-Sarasota-FL-34241/2105304895_zpid/" },
+          { label: "Redfin Aerial & Photos", url: "https://www.redfin.com/FL/Sarasota/9255-Swaying-Branch-Rd-34241/home/175410944" }
+        ],
+        videos: [
+          { label: "360° Interactive Photo Tour (Pix360)", url: "https://pix360.com/phototour3/36549/" },
+          { label: "The Forest at Hi Hat Ranch Overview (YouTube)", url: "https://www.youtube.com/watch?v=rfMeBOFW9Ac" }
+        ]
+      },
+      {
+        id: 3,
+        name: "560 Cassata Rd (Lot 10)",
+        neighborhood: "Casa Di Compagni",
+        address: "560 Cassata Rd, Sarasota, FL 34240",
+        zip: "34240",
+        category: "acreage",
+        categoryLabel: "Acreage",
+        colorVar: "--chart-3",
+        price: 799000,
+        size: "5.01 ac (674×322×674×315)",
+        mls: "A4714331",
+        lat: 27.3295,
+        lon: -82.2912,
+        photoCount: 20,
+        photoLabel: "20 photos (cleared pad, boundaries & aerials)",
+        hasDirectTour: true,
+        aerialNote: "High & dry (52 ft elev., Zone X), cleared pad w/ permits & plans inside gated equestrian enclave.",
+        photos: [
+          { label: "Zillow (20 photos)", url: "https://www.zillow.com/homedetails/560-Cassata-Rd-Sarasota-FL-34240/466948887_zpid/" },
+          { label: "LandSearch (20 photos)", url: "https://www.landsearch.com/properties/560-cassata-rd-sarasota-fl-34240/5716962" }
+        ],
+        videos: [
+          { label: "MLS Virtual Tour (PropertyPanorama)", url: "https://www.propertypanorama.com/instaview/stellar/A4714331" }
+        ]
+      },
+      {
+        id: 4,
+        name: "3101 Founders Club Dr (Lot V-2)",
+        neighborhood: "The Founders Club",
+        address: "3101 Founders Club Dr, Sarasota, FL 34240",
+        zip: "34240",
+        category: "golf",
+        categoryLabel: "Founders Club",
+        colorVar: "--chart-2",
+        price: 1350000,
+        size: "0.77 ac (33,681 sf)",
+        mls: "N6146743",
+        lat: 27.3342,
+        lon: -82.3894,
+        photoCount: 24,
+        photoLabel: "24 photos (preserve & aerial boundary views)",
+        hasDirectTour: true,
+        aerialNote: "Preserve views on 3 sides inside 700-ac private gated golf community. Zone X, public utilities.",
+        photos: [
+          { label: "Zillow (24 photos)", url: "https://www.zillow.com/homedetails/3101-Founders-Club-Dr-V-2-Sarasota-FL-34240/2053304878_zpid/" },
+          { label: "LandSearch (24 photos)", url: "https://www.landsearch.com/properties/3101-founders-club-dr-sarasota-fl-34240/5722122" },
+          { label: "Wagner Realty Listing", url: "https://www.wagnerrealty.com/p/3101-Founders-Club-Drive-Sarasota-FL-34240/dmgid_191110768" }
+        ],
+        videos: [
+          { label: "Direct Property Video / Tour (Google Drive)", url: "https://drive.google.com/file/d/121EU9ZCy30zLuwvGYiz7FhRu9EYFThr9/view?usp=sharing" },
+          { label: "Nearby 3171 Founders Club Video (Dec 2025)", url: "https://www.youtube.com/watch?v=PiNYIReqDUs" },
+          { label: "Founders Club Official Channel", url: "https://www.youtube.com/@TheFoundersClubSarasota/videos" }
+        ]
+      },
+      {
+        id: 5,
+        name: "8266 Roseburn Ct (Lot E-7)",
+        neighborhood: "The Founders Club",
+        address: "8266 Roseburn Ct, Sarasota, FL 34240",
+        zip: "34240",
+        category: "golf",
+        categoryLabel: "Founders Club",
+        colorVar: "--chart-2",
+        price: 1350000,
+        size: "0.99 ac (43,039 sf)",
+        mls: "N6146748",
+        lat: 27.3330,
+        lon: -82.3995,
+        photoCount: 25,
+        photoLabel: "25 photos (cul-de-sac & SW golf course aerials)",
+        hasDirectTour: true,
+        aerialNote: "Nearly 1-acre cul-de-sac lot overlooking fairways & lakes. Historic LWH approved community.",
+        photos: [
+          { label: "Zillow (25 photos)", url: "https://www.zillow.com/homedetails/8266-Roseburn-Ct-E-7-Sarasota-FL-34240/441230856_zpid/" },
+          { label: "LandSearch (25 photos)", url: "https://www.landsearch.com/properties/8266-roseburn-ct-sarasota-fl-34240/5723999" },
+          { label: "skHomeGroup Listing", url: "https://www.sksellsflorida.com/property-search/detail/240/N6146748/8266-roseburn-ct-sarasota-fl-34240/" }
+        ],
+        videos: [
+          { label: "Direct Property Video / Tour (Google Drive)", url: "https://drive.google.com/file/d/1_ttE_GLah3ykzcZkgCHTyQ_aNWkgzCz5/view?usp=sharing" },
+          { label: "Turnberry by LWH in Founders Club (YouTube)", url: "https://www.youtube.com/watch?v=P3g5dsdau5o" }
+        ]
+      },
+      {
+        id: 6,
+        name: "2155 Oriole Dr (Lot 27)",
+        neighborhood: "McClellan Park (West of Trail)",
+        address: "2155 Oriole Dr, Sarasota, FL 34239",
+        zip: "34239",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 1549000,
+        size: "0.33 ac (120×120 ft)",
+        mls: "A4715357",
+        lat: 27.3136,
+        lon: -82.5375,
+        photoCount: 11,
+        photoLabel: "11 photos (vacant tree-lined lot, no demo)",
+        hasDirectTour: true,
+        aerialNote: "Prime West of Trail blank canvas walkable to Southside Village & Sarasota Memorial Hospital.",
+        photos: [
+          { label: "LandSearch (11 photos)", url: "https://www.landsearch.com/properties/2155-oriole-dr-sarasota-fl-34239/5719323" },
+          { label: "Zillow (6 photos)", url: "https://www.zillow.com/homedetails/2155-Oriole-Dr-27-Sarasota-FL-34239/441145930_zpid/" },
+          { label: "Redfin Photos", url: "https://www.redfin.com/FL/Sarasota/2155-Oriole-Dr-34239/home/47833784" }
+        ],
+        videos: [
+          { label: "MLS Virtual Tour (PropertyPanorama)", url: "https://www.propertypanorama.com/instaview/stellar/A4715357" },
+          { label: "Sarasota 4K Drone Overview (Feb 2026)", url: "https://www.youtube.com/watch?v=pWh6rbYwswA" }
+        ]
+      },
+      {
+        id: 7,
+        name: "734 Canal Rd (Lot 31)",
+        neighborhood: "Siesta Isles / Siesta Key",
+        address: "734 Canal Rd, Sarasota, FL 34242",
+        zip: "34242",
+        category: "coastal",
+        categoryLabel: "Siesta Key",
+        colorVar: "--chart-5",
+        price: 949000,
+        size: "0.28 ac (12,229 sf)",
+        mls: "A4714936",
+        lat: 27.2704,
+        lon: -82.5545,
+        photoCount: 25,
+        photoLabel: "25 photos (island aerials & teardown lot)",
+        hasDirectTour: false,
+        aerialNote: "0.2 mi to Siesta Beach Access 11 & 0.8 mi to Village. Teardown / proposed build #A4714935.",
+        photos: [
+          { label: "Zillow (25 photos)", url: "https://www.zillow.com/homedetails/734-Canal-Rd-LOT-31-Sarasota-FL-34242/450573303_zpid/" },
+          { label: "LandSearch (25 photos)", url: "https://www.landsearch.com/properties/734-canal-rd-sarasota-fl-34242/5720837" },
+          { label: "Redfin Listing", url: "https://www.redfin.com/FL/Sarasota/734-Canal-Rd-34242/home/47656680" }
+        ],
+        videos: [
+          { label: "Siesta Key Beach 4K Aerial Drone (YouTube)", url: "https://www.youtube.com/watch?v=mMEjcZ5OjuM" },
+          { label: "Tour Listing Page (Benge Redding)", url: "https://bengeredding.com/listing-detail/1193024704/734-CANAL-RD-Sarasota-FL" }
+        ]
+      },
+      {
+        id: 8,
+        name: "1122 Crescent St (Lot 6)",
+        neighborhood: "Point of Rocks, Siesta Key",
+        address: "1122 Crescent St, Sarasota, FL 34242",
+        zip: "34242",
+        category: "coastal",
+        categoryLabel: "Siesta Key",
+        colorVar: "--chart-5",
+        price: 4900000,
+        size: "0.53 ac (158 ft lagoon)",
+        mls: "A4715512",
+        lat: 27.2461,
+        lon: -82.5321,
+        photoCount: 7,
+        photoLabel: "7 photos & architectural concept renderings",
+        hasDirectTour: false,
+        aerialNote: "158 ft lagoon waterfront at Point of Rocks Terrace, 4-min walk to Public Beach Access 13.",
+        photos: [
+          { label: "LandSearch (7 photos & renderings)", url: "https://www.landsearch.com/properties/1122-crescent-st-sarasota-fl-34242/5721846" },
+          { label: "Palm Paradise Listing", url: "https://www.palmparadiserealty.com/property-search/detail/240/A4715512/1122-crescent-st-sarasota-fl-34242/" }
+        ],
+        videos: [
+          { label: "Point of Rocks Siesta Key Area Video (YouTube)", url: "https://www.youtube.com/watch?v=DpuFD2VxynI" },
+          { label: "Aerial of Sarasota & Keys 4K (YouTube)", url: "https://www.youtube.com/watch?v=upe8vMcV0_A" }
+        ]
+      },
+      {
+        id: 9,
+        name: "Cassata Rd (Lot 16)",
+        neighborhood: "Casa Di Compagni",
+        address: "Cassata Rd, Lot 16, Sarasota, FL 34240",
+        zip: "34240",
+        category: "acreage",
+        categoryLabel: "Acreage",
+        colorVar: "--chart-3",
+        price: 500000,
+        size: "4.79 ac",
+        mls: "A4706423",
+        lat: 27.3344,
+        lon: -82.2918,
+        photoCount: 23,
+        photoLabel: "23 photos (acreage aerials & treeline)",
+        hasDirectTour: false,
+        aerialNote: "4.79-ac gated equestrian tract just north of 560 Cassata Rd (#3). Cut $25K in Nov 2026.",
+        photos: [
+          { label: "LandSearch (23 photos)", url: "https://www.landsearch.com/properties/cassata-rd-sarasota-fl-34240/5570944" }
+        ],
+        videos: [
+          { label: "East Sarasota 4-Ac Build Overview (Oct 2026)", url: "https://www.youtube.com/watch?v=S_P1LRWLVuQ" }
+        ]
+      },
+      {
+        id: 10,
+        name: "Groveland Ave (Lots 21 & 22)",
+        neighborhood: "Grove Park",
+        address: "Groveland Ave, Sarasota, FL 34231",
+        zip: "34231",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 260000,
+        size: "0.36 ac (109×144 ft)",
+        mls: "A4716379",
+        lat: 27.2987,
+        lon: -82.5090,
+        photoCount: 5,
+        photoLabel: "5 parcel & street-frontage photos",
+        hasDirectTour: false,
+        aerialNote: "Zone X, no HOA, public water/sewer. Two combined lots — build large or split (~72×109 ft).",
+        photos: [
+          { label: "LandSearch (5 photos)", url: "https://www.landsearch.com/properties/groveland-ave-sarasota-fl-34231/5741048" }
+        ],
+        videos: [
+          { label: "Sarasota 4K Drone Tour (Feb 2025)", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" }
+        ]
+      },
+      {
+        id: 11,
+        name: "2330 Dixie Ave",
+        neighborhood: "Newtown",
+        address: "2330 Dixie Ave, Sarasota, FL 34234",
+        zip: "34234",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 590000,
+        size: "0.39 ac (168×100 ft)",
+        mls: "A4714591",
+        lat: 27.3581,
+        lon: -82.5321,
+        photoCount: 1,
+        photoLabel: "1 parcel image (use Satellite Aerial above)",
+        hasDirectTour: false,
+        aerialNote: "Cleared RSF4 Zone X parcel w/ conceptual 5-unit apt plans; wide 168 ft frontage.",
+        photos: [
+          { label: "LandSearch (1 photo)", url: "https://www.landsearch.com/properties/2330-dixie-ave-sarasota-fl-34234/5707110" }
+        ],
+        videos: [
+          { label: "Sarasota & UTC Aerial Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" }
+        ]
+      },
+      {
+        id: 12,
+        name: "2530 Loma Linda St",
+        neighborhood: "Rustic Lodge",
+        address: "2530 Loma Linda St, Sarasota, FL 34239",
+        zip: "34239",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 350000,
+        size: "0.12 ac (50×107 ft)",
+        mls: "A4714227",
+        lat: 27.3219,
+        lon: -82.5193,
+        photoCount: 15,
+        photoLabel: "15 photos (existing ~1925 house & lot)",
+        hasDirectTour: false,
+        aerialNote: "Narrow urban teardown (RSF4, Zone X, no HOA). Inspect canopy & alley/street frontage via satellite.",
+        photos: [
+          { label: "LandSearch (15 photos)", url: "https://www.landsearch.com/properties/2530-loma-linda-st-sarasota-fl-34239/5706217" }
+        ],
+        videos: [
+          { label: "Sarasota 4K Drone Tour (Feb 2025)", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" }
+        ]
+      },
+      {
+        id: 13,
+        name: "1703 8th St",
+        neighborhood: "Gillespie Park / Downtown",
+        address: "1703 8th St, Sarasota, FL 34236",
+        zip: "34236",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 600000,
+        size: "0.18 ac (80×100 ft)",
+        mls: "A4716312",
+        lat: 27.3433,
+        lon: -82.5363,
+        photoCount: 16,
+        photoLabel: "16 photos (duplex & downtown aerial context)",
+        hasDirectTour: false,
+        aerialNote: "DTN 3-story zoning; 1950 duplex (#A4716864). 4 adjacent lots available for larger assemblage.",
+        photos: [
+          { label: "LandSearch (16 photos)", url: "https://www.landsearch.com/properties/1703-8th-st-sarasota-fl-34236/5739279" }
+        ],
+        videos: [
+          { label: "Downtown Sarasota Sunrise Drone 4K (YouTube)", url: "https://www.youtube.com/watch?v=52Se-sNp0Lg" }
+        ]
+      },
+      {
+        id: 14,
+        name: "4806 Winged Foot Ave",
+        neighborhood: "Tri-Par Estates (55+)",
+        address: "4806 Winged Foot Ave, Sarasota, FL 34234",
+        zip: "34234",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 65000,
+        size: "0.08 ac (3,620 sf)",
+        mls: "N6146346",
+        lat: 27.3758,
+        lon: -82.5413,
+        photoCount: 18,
+        photoLabel: "18 photos (cleared pad & community views)",
+        hasDirectTour: false,
+        aerialNote: "RMH 55+ probate parcel inside Tri-Par Estates (not suitable for LWH custom home).",
+        photos: [
+          { label: "LandSearch (18 photos)", url: "https://www.landsearch.com/properties/4806-winged-foot-ave-sarasota-fl-34234/5651093" }
+        ],
+        videos: [
+          { label: "Sarasota & UTC Aerial Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" }
+        ]
+      },
+      {
+        id: 15,
+        name: "1277 43rd St",
+        neighborhood: "Sunnybrook",
+        address: "1277 43rd St, Sarasota, FL 34234",
+        zip: "34234",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 199900,
+        size: "0.28 ac (139×90 ft)",
+        mls: "A4715772",
+        lat: null,
+        lon: null,
+        photoCount: 0,
+        photoLabel: "MLS listing photo sets (Coldwell Banker / Homes.com)",
+        hasDirectTour: false,
+        aerialNote: "Cleared dead-end corner lot, Zone AE, RSF2, no HOA, municipal water & sewer.",
+        photos: [
+          { label: "Coldwell Banker Listing", url: "https://www.coldwellbankerhomes.com/fl/sarasota/1277-43rd-st/pid_75059650/" },
+          { label: "Homes.com Gallery", url: "https://www.homes.com/property/1277-43rd-st-sarasota-fl/jrplxzjtv6cvk/" },
+          { label: "Homes of Sarasota Listing", url: "https://www.homesofsarasota.com/property-search/detail/240/A4715772/1277-43rd-st-sarasota-fl-34234/" }
+        ],
+        videos: [
+          { label: "Sarasota & UTC Aerial Drone (Feb 2026)", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" }
+        ]
+      },
+      {
+        id: 16,
+        name: "1408 S Shade Ave",
+        neighborhood: "Loma Linda Park",
+        address: "1408 S Shade Ave, Sarasota, FL 34239",
+        zip: "34239",
+        category: "infill",
+        categoryLabel: "City / Infill",
+        colorVar: "--chart-4",
+        price: 375000,
+        size: "0.19 ac (76×106.5 ft)",
+        mls: "A4715360",
+        lat: null,
+        lon: null,
+        photoCount: 0,
+        photoLabel: "Listing photos (also SFR MLS #A4715048)",
+        hasDirectTour: false,
+        aerialNote: "RSF4 Zone X infill teardown (~1951 home) near Arlington Park. No HOA.",
+        photos: [
+          { label: "David Liberatore MLS Listing", url: "https://www.davidliberatore.com/property-search/detail/240/A4715360/1408-s-shade-ave-sarasota-fl-34239/" }
+        ],
+        videos: [
+          { label: "Sarasota 4K Drone Tour (Feb 2025)", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" }
+        ]
+      },
+      {
+        id: 17,
+        name: "8328 Midnight Pass Rd",
+        neighborhood: "Heron Lagoon, Siesta Key",
+        address: "8328 Midnight Pass Rd, Sarasota, FL 34242",
+        zip: "34242",
+        category: "coastal",
+        categoryLabel: "Siesta Key",
+        colorVar: "--chart-5",
+        price: 675000,
+        size: "0.29 ac (50×270 ft)",
+        mls: "A4710652",
+        lat: null,
+        lon: null,
+        photoCount: 0,
+        photoLabel: "Stellar MLS / PinPoint listing gallery",
+        hasDirectTour: false,
+        aerialNote: "Waterfront lagoon redevelopment lot (2 hurricane-damaged structures, Zone AE, RSF2).",
+        photos: [
+          { label: "The Butler Team Listing", url: "https://www.thebutlerteam.com/property-search/detail/240/A4710652/8328-midnight-pass-rd-sarasota-fl-34242/" },
+          { label: "PinPoint Realty Listing", url: "https://www.pinpointrealtygroup.com/property-search/detail/240/A4710652/8328-midnight-pass-rd-sarasota-fl-34242/" },
+          { label: "Stellar MLS Page", url: "https://www.stellarmls.com/home-details/8328-midnight-pass-rd-sarasota-fl-34242/9pYpyTxJQhs" }
+        ],
+        videos: [
+          { label: "Siesta Key Beach Drone Video (YouTube)", url: "https://www.youtube.com/watch?v=LrN1jqQFrvU" },
+          { label: "Aerial of Sarasota & Surrounding Keys 4K", url: "https://www.youtube.com/watch?v=upe8vMcV0_A" }
+        ]
+      }
+    ];
+
+    const VIDEO_REEL = [
+      { tag: "Sarasota 4K Drone", title: "Sarasota, Florida 2026 in the Winter", meta: "Feb 2026 · Coastal & city aerials", url: "https://www.youtube.com/watch?v=pWh6rbYwswA" },
+      { tag: "Sarasota 4K Drone", title: "Cinematic Aerial Views (UTC & Downtown)", meta: "Feb 2026 · DJI Mavic 4 Pro", url: "https://www.youtube.com/watch?v=nwaicnbCndQ" },
+      { tag: "Sarasota 4K Drone", title: "Sarasota, Florida — [4K] Drone Tour", meta: "Feb 2025 · Full downtown flyover", url: "https://www.youtube.com/watch?v=owZ5Sr2C6l4" },
+      { tag: "Bayfront Drone", title: "Sunrise Over Sarasota Bay (4K Air 3S)", meta: "Nov 2024 · Marina & bayfront", url: "https://www.youtube.com/watch?v=52Se-sNp0Lg" },
+      { tag: "Siesta Key Drone", title: "#1 Beach in the USA — 4K Drone Video", meta: "Siesta Beach aerial sweep", url: "https://www.youtube.com/watch?v=mMEjcZ5OjuM" },
+      { tag: "Keys 4K Drone", title: "Aerial of Sarasota & Surrounding Keys", meta: "Siesta, Lido & St. Armands", url: "https://www.youtube.com/watch?v=upe8vMcV0_A" },
+      { tag: "Gracewater", title: "Gracewater Sarasota: Jan 2026 Update", meta: "Site progress, lakes & amenities", url: "https://www.youtube.com/watch?v=k9rnMO0JJCA" },
+      { tag: "Gracewater", title: "Site Map, Models & Future Amenities", meta: "Jul 2026 · Full community walkthrough", url: "https://www.youtube.com/watch?v=7RkMWJ4_Af0" },
+      { tag: "Founders Club", title: "Turnberry by LWH in Founders Club", meta: "Model showcase & backyard golf views", url: "https://www.youtube.com/watch?v=P3g5dsdau5o" },
+      { tag: "LWH Model", title: "Sand Dollar Model — Shellstone Waterside", meta: "3,289 sf · Full interior/pool tour", url: "https://www.youtube.com/watch?v=39YF842ACOU" },
+      { tag: "LWH Model", title: "Solstice III — Everly at Wellen Park", meta: "Nov 2026 · Debra Thomas tour", url: "https://www.youtube.com/watch?v=uJTDWc6XWNI" },
+      { tag: "LWH Model", title: "Sapphire Model by LWH at Wild Blue", meta: "Waterside luxury model tour", url: "https://www.youtube.com/watch?v=ekJnXdmeXhg" }
+    ];
+
+    const FILTERS = [
+      { id: "all", label: "All Lots (17)" },
+      { id: "official", label: "Official LWH (2)" },
+      { id: "golf", label: "Founders Club (2)" },
+      { id: "acreage", label: "Acreage (2)" },
+      { id: "infill", label: "City / Infill (8)" },
+      { id: "coastal", label: "Siesta Key (3)" }
+    ];
+
+    const state = {
+      filter: "all",
+      query: "",
+      mediaFilter: "all",
+      sort: "order"
+    };
+
+    const filterBar = document.getElementById("filter-bar");
+    const grid = document.getElementById("lots-grid");
+    const resultsCount = document.getElementById("results-count");
+    const reelGrid = document.getElementById("video-reel-grid");
+
+    function fmtMoney(n) {
+      return "$" + n.toLocaleString("en-US");
+    }
+
+    function satUrl(lot) {
+      if (lot.lat !== null && lot.lon !== null) {
+        return `https://www.google.com/maps/@${lot.lat},${lot.lon},180m/data=!3m1!1e3`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lot.address)}`;
+    }
+
+    function earthUrl(lot) {
+      const target = (lot.lat !== null && lot.lon !== null) ? `${lot.lat},${lot.lon}` : lot.address;
+      return `https://earth.google.com/web/search/${encodeURIComponent(target)}`;
+    }
+
+    function streetUrl(lot) {
+      if (lot.lat !== null && lot.lon !== null) {
+        return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lot.lat},${lot.lon}`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lot.address)}`;
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = FILTERS.map(f => {
+        const active = state.filter === f.id;
+        return `<button data-filter="${f.id}" type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition border ${
+            active
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+              : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:opacity-80"
+          }">${f.label}</button>`;
+      }).join("");
+      filterBar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          render();
+        });
+      });
+    }
+
+    function getFilteredLots() {
+      const q = state.query.trim().toLowerCase();
+      let list = LOTS.filter(l => {
+        if (state.filter !== "all" && l.category !== state.filter) return false;
+        if (state.mediaFilter === "direct-tour" && !l.hasDirectTour) return false;
+        if (state.mediaFilter === "15plus" && l.photoCount < 15) return false;
+        if (state.mediaFilter === "gps" && l.lat === null) return false;
+        if (q) {
+          const hay = `${l.name} ${l.neighborhood} ${l.address} ${l.zip} ${l.mls} ${l.aerialNote}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (state.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+      if (state.sort === "photos-desc") list = [...list].sort((a, b) => b.photoCount - a.photoCount);
+      return list;
+    }
+
+    function render() {
+      renderFilters();
+      const visible = getFilteredLots();
+      resultsCount.textContent = `Showing ${visible.length} of ${LOTS.length} Sarasota lots`;
+
+      if (visible.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-8 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]">No lots match your current filter. Try clearing the search box or switching categories.</div>`;
+        return;
+      }
+
+      grid.innerHTML = visible.map(lot => {
+        const hasGps = lot.lat !== null && lot.lon !== null;
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3 min-w-0">
+            <!-- Top Badge Row -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium text-[var(--primary-foreground)]" style="background: var(${lot.colorVar})">
+                  #${lot.id} · ${lot.categoryLabel}
+                </span>
+                ${lot.hasDirectTour ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--primary)] text-[var(--foreground)] bg-[var(--content)]">Video/360°</span>` : ""}
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${lot.mls}</span>
+            </div>
+
+            <!-- Title & Key Stats -->
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)] leading-snug">${lot.name}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${lot.neighborhood} · ${lot.zip}</p>
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1.5">
+                <span class="text-base font-semibold text-[var(--foreground)] tabular-nums">${fmtMoney(lot.price)}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">· ${lot.size}</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${lot.aerialNote}</p>
+
+            <!-- Aerial One-Click Launchers -->
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
+              <a href="${satUrl(lot)}" target="_blank" rel="noopener noreferrer"
+                 class="px-2 py-2 rounded-lg font-semibold text-center bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+                Satellite ↗
+              </a>
+              <a href="${earthUrl(lot)}" target="_blank" rel="noopener noreferrer"
+                 class="px-2 py-2 rounded-lg font-medium text-center bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
+                3D Earth ↗
+              </a>
+              <a href="${streetUrl(lot)}" target="_blank" rel="noopener noreferrer"
+                 class="px-2 py-2 rounded-lg font-medium text-center bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
+                ${hasGps ? "Street ↗" : "Map ↗"}
+              </a>
+            </div>
+
+            <!-- Photos Section -->
+            <div class="space-y-1.5 pt-1 border-t border-[var(--card-border)]">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[var(--foreground)]">Photos &amp; Aerial Galleries</span>
+                ${lot.photoCount > 0 ? `<span class="text-[var(--muted-foreground)] tabular-nums">${lot.photoCount} imgs</span>` : ""}
+              </div>
+              <div class="space-y-1">
+                ${lot.photos.map(p => `
+                  <a href="${p.url}" target="_blank" rel="noopener noreferrer"
+                     class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs border border-[var(--card-border)] bg-[var(--background)] text-[var(--link)] hover:border-[var(--primary)] transition">
+                    <span class="truncate pr-2">${p.label}</span><span class="shrink-0">↗</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Videos Section -->
+            <div class="space-y-1.5 mt-auto pt-1 border-t border-[var(--card-border)]">
+              <div class="text-xs font-semibold text-[var(--foreground)]">Videos &amp; Aerial Context</div>
+              <div class="space-y-1">
+                ${lot.videos.map(v => `
+                  <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+                     class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs border border-[var(--card-border)] bg-[var(--background)] text-[var(--link)] hover:border-[var(--primary)] transition">
+                    <span class="truncate pr-2">▶ ${v.label}</span><span class="shrink-0">↗</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+
+            ${hasGps ? `<div class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">GPS: ${lot.lat.toFixed(4)}° N, ${Math.abs(lot.lon).toFixed(4)}° W</div>` : `<div class="text-xs font-mono text-[var(--muted-foreground)]">Address-verified (no raw lat/lon)</div>`}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderVideoReel() {
+      reelGrid.innerHTML = VIDEO_REEL.map(v => `
+        <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+           class="block p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition space-y-1">
+          <div class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">${v.tag}</div>
+          <div class="font-semibold text-[var(--foreground)] pt-0.5">▶ ${v.title}</div>
+          <div class="text-[var(--muted-foreground)]">${v.meta}</div>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.query = e.target.value;
+      render();
+    });
+    document.getElementById("media-filter").addEventListener("change", e => {
+      state.mediaFilter = e.target.value;
+      render();
+    });
+    document.getElementById("sort-select").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    renderVideoReel();
+    render();
+  </script>
+</body>
+</html>
