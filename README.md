@@ -1,6 +1,6 @@
-# Sarasota & Manatee Custom Home & Lots Portal (5 Luxury Builders)
+# Suncoast Property & Plan — Sarasota & Manatee Custom Home & Lots Portal
 
-Live bi-county custom home and buildable land intelligence portal for **Sarasota Build Inc.** (*Suncoast Custom Collective*), featuring **5 premier Southwest Florida luxury builders**, **35 tracked residential lots** (17 Sarasota County + 18 Manatee County) with **2 separate county switcher buttons on every web page**, interactive dual-county GPS maps, a 5-way live cost calculator, sponsored advertising windows with transparent fees, and automated weekly Saturday updates.
+Live bi-county custom home and buildable land intelligence portal for **Suncoast Property & Plan** (*Sarasota Build Inc.*), featuring premier Southwest Florida luxury builders, **35 tracked residential lots** (17 Sarasota County + 18 Manatee County) with **2 separate county switcher buttons on every web page**, interactive dual-county GPS maps, a live cost calculator, sponsored advertising windows with transparent fees, and automated weekly Saturday updates.
 
 ## Live Website Links (GitHub Pages)
 

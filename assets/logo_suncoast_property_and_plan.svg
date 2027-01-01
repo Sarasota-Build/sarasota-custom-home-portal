@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+  <rect width="360" height="220" fill="#0d1d26"/>
+  <g transform="translate(70, 12)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer architectural dimension & extension lines (fine hairline weight) -->
+      <g stroke="#d8b46c" stroke-width="0.9" opacity="0.55">
+        <path d="M52 22 L92 22 M60 14 L60 50"/>
+        <path d="M168 22 L128 22 M160 14 L160 50"/>
+        <path d="M52 100 L92 100 M60 108 L60 88"/>
+        <path d="M168 100 L128 100 M160 108 L160 88"/>
+        <!-- Subtle 45-degree architectural drafting ticks at crosshair intersections -->
+        <path d="M57.5 24.5 L62.5 19.5 M157.5 24.5 L162.5 19.5 M57.5 102.5 L62.5 97.5 M157.5 102.5 L162.5 97.5"/>
+      </g>
+      <!-- Inner architectural witness / offset dimension lines -->
+      <g stroke="#f1dab0" stroke-width="0.7" opacity="0.45">
+        <path d="M67 30 L88 30 M67 30 L67 48 M74 26 L74 37 L63 37"/>
+        <path d="M153 30 L132 30 M153 30 L153 48 M146 26 L146 37 L157 37"/>
+        <path d="M67 92 L88 92 M74 96 L74 88 L63 88"/>
+        <path d="M153 92 L132 92 M146 96 L146 88 L157 88"/>
+      </g>
+      <!-- Crisp 2-story coastal villa (bold focal linework) -->
+      <polygon points="88,47 110,34 132,47" stroke="#e2be76" stroke-width="2.4" fill="rgba(216,180,108,0.14)"/>
+      <rect x="92" y="47" width="36" height="14" stroke="#e2be76" stroke-width="2.1"/>
+      <line x1="104" y1="47" x2="104" y2="61" stroke="#f5e1bc" stroke-width="1.5"/>
+      <line x1="116" y1="47" x2="116" y2="61" stroke="#f5e1bc" stroke-width="1.5"/>
+      <!-- Lower wings -->
+      <polyline points="62,64 78,56 92,56" stroke="#e2be76" stroke-width="2.3"/>
+      <polyline points="128,56 142,56 158,64" stroke="#e2be76" stroke-width="2.3"/>
+      <rect x="65" y="64" width="90" height="20" stroke="#e2be76" stroke-width="2.3"/>
+      <!-- Entry bay & windows -->
+      <rect x="90" y="61" width="40" height="23" stroke="#e2be76" stroke-width="2.3"/>
+      <rect x="99" y="68" width="22" height="16" stroke="#f5e1bc" stroke-width="1.7"/>
+      <line x1="110" y1="68" x2="110" y2="84" stroke="#f5e1bc" stroke-width="1.4"/>
+      <rect x="72" y="69" width="12" height="10" stroke="#f5e1bc" stroke-width="1.6"/>
+      <rect x="136" y="69" width="12" height="15" stroke="#f5e1bc" stroke-width="1.6"/>
+      <line x1="56" y1="84" x2="164" y2="84" stroke="#e2be76" stroke-width="2.5"/>
+    </g>
+  </g>
+  <text x="180" y="156" text-anchor="middle" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="22" font-weight="700" letter-spacing="2" fill="#e8c888">SUNCOAST</text>
+  <text x="180" y="177" text-anchor="middle" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.4" fill="#e8c888">PROPERTY &amp; PLAN</text>
+  <text x="180" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" letter-spacing="2.5" fill="#c5a467">SARASOTA · MANATEE</text>
+</svg>
