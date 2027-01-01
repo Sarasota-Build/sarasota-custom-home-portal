@@ -3,179 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e2238'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23e0be85' text-anchor='middle'%3EWS%7CJC%3C/text%3E%3C/svg%3E">
-  <title>Sarasota Home Builders &amp; Buildable Lots Comparison — LWH vs. John Cannon</title>
-  <meta name="description" content="Side-by-side comparison of Lee Wetherington Homes (Wetherington Signature Homes) vs. John Cannon Homes across all 17 available Sarasota, FL lots (16 buildable), with interactive dual-builder cost calculator, awards, contracts, timelines, warranties, and best-fit decision guide.">
+  <title>5-Builder Head-to-Head Comparison × Sarasota &amp; Manatee Lots</title>
+  <meta name="description" content="Compare Lee Wetherington Homes, John Cannon Homes, Neal Signature Homes, AR Homes by Arthur Rutenberg, and Toll Brothers side-by-side with a live 5-way all-in cost calculator across all 17 Sarasota County and 18 Manatee County residential lots.">
   <style>
     :root {
-      --bg: #faf8f4;
-      --bg-alt: #f1ede5;
-      --surface: #ffffff;
-      --surface-soft: #f6f3ed;
-      --navy: #0e2238;
-      --lwh: #163a5f;
-      --lwh-bg: #ebf2f8;
-      --jch: #1d4e4f;
-      --jch-bg: #e7f3f2;
-      --gold: #9e7540;
-      --gold-dark: #7d5a2e;
-      --gold-soft: #f5ede0;
-      --ink: #1f2d38;
-      --muted: #586675;
-      --border: #dfd8ca;
-      --border-strong: #c8beac;
-      --ok: #1d6b47;
-      --ok-bg: #e8f4ee;
-      --warn: #a04917;
-      --warn-bg: #fdf1e8;
-      --bad: #991b1b;
-      --bad-bg: #fbecec;
-      --shadow-sm: 0 2px 8px rgba(14, 34, 56, 0.06);
-      --shadow-md: 0 10px 28px rgba(14, 34, 56, 0.09);
+      --bg: #faf9f6; --bg-alt: #f0ece4; --surface: #ffffff; --surface-soft: #f6f3ed;
+      --navy: #132229; --ink: #223036; --muted: #5a676e;
+      --gold: #a67c4e; --gold-dark: #825e36; --gold-soft: #f4ece0;
+      --border: #dfd8cb; --border-strong: #c8beac;
+      --ok: #1d6b47; --ok-bg: #e8f4ee; --warn: #a04917; --warn-bg: #fdf1e8; --bad: #991b1b; --bad-bg: #fbecec;
+      --info: #1f4f63; --info-bg: #e9f2f5;
       --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius: 10px;
-      --radius-sm: 6px;
-      --max: 1260px;
+      --radius: 10px; --radius-sm: 6px; --max: 1320px;
     }
     [data-theme="dark"] {
-      --bg: #0c1620;
-      --bg-alt: #11202c;
-      --surface: #162533;
-      --surface-soft: #1c2f40;
-      --navy: #eff4f8;
-      --lwh: #85bce9;
-      --lwh-bg: rgba(70, 140, 200, 0.16);
-      --jch: #72c9bd;
-      --jch-bg: rgba(65, 175, 162, 0.16);
-      --gold: #d5ab6d;
-      --gold-dark: #e6c38d;
-      --gold-soft: rgba(213, 171, 109, 0.15);
-      --ink: #dde6ee;
-      --muted: #98abc0;
-      --border: #283c4f;
-      --border-strong: #3c566e;
-      --ok: #6bd0a2;
-      --ok-bg: rgba(45, 168, 114, 0.16);
-      --warn: #f2a96b;
-      --warn-bg: rgba(217, 119, 36, 0.16);
-      --bad: #f28b8b;
-      --bad-bg: rgba(220, 68, 68, 0.16);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
+      --bg: #0c1418; --bg-alt: #111e24; --surface: #17262d; --surface-soft: #1d3039;
+      --navy: #eff4f6; --ink: #dce6ea; --muted: #98acb4;
+      --gold: #dcb376; --gold-dark: #ecc791; --gold-soft: rgba(220,179,118,0.16);
+      --border: #283f49; --border-strong: #3b5865;
+      --ok: #6bd0a2; --ok-bg: rgba(45,168,114,0.16); --warn: #f2a96b; --warn-bg: rgba(217,119,36,0.16);
+      --bad: #f28b8b; --bad-bg: rgba(220,68,68,0.16); --info: #85c5de; --info-bg: rgba(54,140,174,0.16);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14.5px; line-height: 1.54; -webkit-font-smoothing: antialiased; }
-    a { color: var(--lwh); text-decoration: none; }
-    a:hover { text-decoration: underline; color: var(--gold); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14.5px; line-height: 1.55; }
     h1, h2, h3, h4 { font-family: var(--serif); color: var(--navy); margin: 0; line-height: 1.18; }
-    .container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
-    .section { padding: 54px 0; border-bottom: 1px solid var(--border); }
+    a { color: var(--info); text-decoration: none; }
+    a:hover { color: var(--gold); text-decoration: underline; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
     .section.alt { background: var(--bg-alt); }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; display: block; }
-    .sec-head { margin-bottom: 22px; }
-    .sec-head h2 { font-size: clamp(24px, 3vw, 33px); margin-bottom: 6px; }
-    .sec-lead { color: var(--muted); max-width: 760px; margin: 0; font-size: 14.5px; }
+    .eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 
-    .site-header { position: sticky; top: 0; z-index: 90; background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    [data-theme="dark"] .site-header { background: rgba(12, 22, 32, 0.94); }
-    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 64px; flex-wrap: wrap; }
-    .brand { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 10px; }
-    .brand-mark { background: #0e2238; color: #e2be84; padding: 6px 9px; border-radius: 6px; font-size: 12px; letter-spacing: 0.06em; }
-    .nav-links { display: flex; gap: 14px; font-size: 13px; font-weight: 500; flex-wrap: wrap; }
-    .nav-links a { color: var(--ink); }
-    .nav-actions { display: flex; gap: 7px; align-items: center; }
-    .icon-btn { appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
-    .icon-btn:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    /* Top Bi-County Switcher Bar */
+    .county-strip { background: #132229; color: #e5edf0; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 12px; }
+    .county-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .county-btn-group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .county-btn {
+      appearance: none; cursor: pointer; border-radius: 999px; padding: 6px 16px; font-size: 12.5px; font-weight: 700;
+      border: 1.5px solid rgba(255,255,255,0.38); background: rgba(255,255,255,0.08); color: #fff; transition: all .15s;
+    }
+    .county-btn:hover { border-color: #ecc791; background: rgba(236,199,145,0.2); }
+    .county-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .county-btn-light {
+      appearance: none; cursor: pointer; border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 700;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--navy); transition: all .15s;
+    }
+    .county-btn-light.active { background: #132229; border-color: #132229; color: #fff; }
+    [data-theme="dark"] .county-btn-light.active { background: var(--gold); border-color: var(--gold); color: #132229; }
+    .builder-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; }
+    .builder-links a { color: #ecc791; font-weight: 600; }
 
-    .hero { background: linear-gradient(135deg, #0e2238 0%, #153447 55%, #1d4e4f 100%); color: #fff; padding: 54px 0 44px; }
-    .hero h1 { color: #fff; font-size: clamp(28px, 4vw, 44px); max-width: 820px; margin-bottom: 12px; }
-    .hero p { color: #dbe6ee; max-width: 740px; font-size: 15.5px; margin: 0 0 22px; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
-    .btn:hover { text-decoration: none; }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.4); }
+    .site-header { position: sticky; top: 0; z-index: 80; background: rgba(250,249,246,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    [data-theme="dark"] .site-header { background: rgba(12,20,24,0.94); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
+    .nav-links { display: flex; gap: 16px; font-size: 13px; font-weight: 600; }
+    .icon-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    .hero { background: linear-gradient(135deg, #0d1d26 0%, #193644 100%); color: #fff; padding: 44px 0 36px; border-bottom: 3px solid var(--gold); }
+    .hero h1 { color: #fff; font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; }
+    .hero p { color: #d4e2e8; max-width: 820px; margin: 0 0 18px; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
-    .builder-banner { border-top: 4px solid var(--lwh); }
-    .builder-banner.jch { border-top-color: var(--jch); }
-
-    .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
-    .tag-lwh { background: var(--lwh-bg); color: var(--lwh); }
-    .tag-jch { background: var(--jch-bg); color: var(--jch); }
-    .tag-gold { background: var(--gold-soft); color: var(--gold-dark); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-gold { background: var(--gold-soft); color: var(--gold-dark); }
     .tag-warn { background: var(--warn-bg); color: var(--warn); }
     .tag-bad { background: var(--bad-bg); color: var(--bad); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
 
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
-    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-    th { background: #0e2238; color: #fff; text-align: left; padding: 10px 11px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
-    th.col-lwh { background: #163a5f; }
-    th.col-jch { background: #1d4e4f; }
-    td { padding: 9.5px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:last-child td { border-bottom: 0; }
-    tbody tr:hover td { background: var(--surface-soft); }
-    .num { text-align: right; white-space: nowrap; }
-    .mono { font-family: var(--mono); font-size: 11.5px; }
+    /* 5-Builder Grid */
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    @media (max-width: 1180px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px) { .grid-5 { grid-template-columns: 1fr; } }
 
-    .calc-controls { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-    @media (max-width: 860px) { .calc-controls { grid-template-columns: 1fr; } }
-    .field label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy); margin-bottom: 5px; }
-    .select { width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 13.5px; }
-    input[type="range"] { width: 100%; accent-color: var(--gold); }
-    .allow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .allow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; font-size: 12px; cursor: pointer; }
-    .allow-pill input { accent-color: var(--gold); }
+    .b-card { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--gold); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .b-card.lwh { border-top-color: #1d4e63; }
+    .b-card.jch { border-top-color: #a67c4e; }
+    .b-card.nsh { border-top-color: #165c49; }
+    .b-card.arh { border-top-color: #2c3f7a; }
+    .b-card.tb  { border-top-color: #7c5222; }
+    .b-total { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--navy); }
+    .b-line { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); gap: 8px; }
 
-    .vs-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
-    .vs-card.lwh { border-top: 4px solid var(--lwh); }
-    .vs-card.jch { border-top: 4px solid var(--jch); }
-    .vs-total { font-family: var(--serif); font-size: clamp(24px, 3vw, 31px); font-weight: 700; color: var(--navy); margin: 4px 0 8px; }
-    .kv-line { display: flex; justify-content: space-between; font-size: 13px; padding: 5.5px 0; border-bottom: 1px solid var(--border); gap: 10px; }
-    .kv-line:last-child { border-bottom: 0; }
-    .bar-bg { height: 10px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin: 10px 0 4px; border: 1px solid var(--border); }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .bar-lwh { background: #163a5f; }
-    .bar-jch { background: #1d4e4f; }
+    .select, .input { background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .chip { border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: #132229; color: #fff; border-color: #132229; }
+    [data-theme="dark"] .chip.active { background: var(--gold); color: #132229; border-color: var(--gold); }
 
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
-    .chip { appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .chip.active { background: #0e2238; color: #fff; border-color: #0e2238; }
-    [data-theme="dark"] .chip.active { background: var(--gold); color: #0e2238; border-color: var(--gold); }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1020px; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-soft); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy); position: sticky; top: 0; }
+    tr:hover td { background: var(--surface-soft); }
+    .btn-sm { border: 1px solid var(--border-strong); background: var(--surface); color: var(--navy); border-radius: 5px; padding: 4px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-sm:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
 
-    .site-footer { background: #0e2238; color: #d5e1ec; padding: 34px 0; font-size: 12.5px; }
-    .site-footer a { color: #e2be84; }
-
-    @media print {
-      .site-header, .filter-row, .allow-row, .hero-links { display: none !important; }
-      .section { padding: 20px 0; }
-    }
+    @media print { .county-strip, .site-header, .controls, .filter-row { display: none !important; } }
   </style>
 </head>
 <body>
+  <!-- Top Bi-County Switcher Bar (2 Separate Buttons) -->
+  <div class="county-strip" role="region" aria-label="County selection">
+    <div class="container county-strip-inner">
+      <div class="county-btn-group">
+        <span style="font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ebc98e;font-size:10.5px;">Select County Lots:</span>
+        <button type="button" class="county-btn active" data-county-btn="sarasota">Sarasota County (17 Lots)</button>
+        <button type="button" class="county-btn" data-county-btn="manatee">Manatee County (18 Lots)</button>
+      </div>
+      <div class="builder-links">
+        <a class="county-carry-link" href="index.html">Portal Home</a> &middot;
+        <a class="county-carry-link" href="wetherington_signature_homes_website.html">Wetherington</a> &middot;
+        <a class="county-carry-link" href="john_cannon_homes_website.html">John Cannon</a> &middot;
+        <a class="county-carry-link" href="neal_signature_homes_website.html">Neal Signature</a> &middot;
+        <a class="county-carry-link" href="arthur_rutenberg_homes_website.html">AR Homes&reg;</a> &middot;
+        <a class="county-carry-link" href="toll_brothers_homes_website.html">Toll Brothers</a>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container nav-bar">
-      <div class="brand">
-        <span class="brand-mark">WS | JC</span>
-        <span>Sarasota Builder &amp; Lot Comparison</span>
-      </div>
+      <strong style="font-family:var(--serif);font-size:17px;color:var(--navy);">5-Builder Head-to-Head Comparison</strong>
       <nav class="nav-links">
-        <a href="#builders">Builder Comparison</a>
-        <a href="#dual-calc">Side-by-Side Calculator</a>
-        <a href="#lots-matrix">17-Lot Matrix</a>
-        <a href="#guide">Which Should You Pick?</a>
+        <a href="#builders">5 Builders</a>
+        <a href="#five-calc">5-Way Calculator</a>
+        <a href="#lots-matrix">Bi-County Lot Matrix</a>
+        <a class="county-carry-link" href="index.html#advertising">Ad Windows &amp; Fees</a>
       </nav>
-      <div class="nav-actions">
-        <a class="icon-btn" href="wetherington_signature_homes_website.html">LWH Site</a>
-        <a class="icon-btn" href="john_cannon_homes_website.html">JCH Site</a>
+      <div style="display:flex;gap:6px;">
         <button type="button" class="icon-btn" id="btn-theme">Dark</button>
         <button type="button" class="icon-btn" onclick="window.print()">Print</button>
       </div>
@@ -184,172 +143,145 @@
 
   <section class="hero">
     <div class="container">
-      <span class="eyebrow" style="color:#e6c592;">Sarasota, FL Custom Home Decision Matrix · Dec 30, 2026</span>
-      <h1>Lee Wetherington Homes vs. John Cannon Homes — Side-by-Side With All 16 Buildable Lots</h1>
-      <p>
-        Compare Sarasota&rsquo;s two premier legacy custom home builders across pricing, contract models, timelines, warranties,
-        awards, communities, and exact compatibility with every available buildable lot for sale in Sarasota, FL.
-      </p>
-      <div class="hero-links">
-        <a href="#dual-calc" class="btn btn-gold">Run Side-by-Side Calculator</a>
-        <a href="#lots-matrix" class="btn btn-ghost">Compare All 17 Lots</a>
-        <a href="sarasota_master_printable.html" class="btn btn-ghost">Printable PDF Dossier</a>
+      <span class="eyebrow" style="color:#ebc98e;">Sarasota Build Inc. &middot; 5 Luxury Builders &times; 35 Bi-County Lots</span>
+      <h1>Lee Wetherington vs. John Cannon vs. Neal Signature vs. AR Homes&reg; vs. Toll Brothers</h1>
+      <p>Side-by-side pricing, floor plan scale, Build-On-Your-Lot eligibility, and live all-in total estimates across every tracked <strong>Sarasota County (17 lots)</strong> and <strong>Manatee County (18 lots)</strong> residential parcel.</p>
+      <div class="county-btn-group">
+        <button type="button" class="county-btn active" data-county-btn="sarasota">Sarasota County (17 Lots)</button>
+        <button type="button" class="county-btn" data-county-btn="manatee">Manatee County (18 Lots)</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SECTION 1: BUILDER HEAD-TO-HEAD ==================== -->
+  <!-- SECTION 1: 5-BUILDER OVERVIEW MATRIX -->
   <section id="builders" class="section">
     <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">Head-to-Head Matrix</span>
-        <h2>Builder Comparison: Wetherington Signature Homes vs. John Cannon Homes</h2>
-        <p class="sec-lead">All facts compiled directly from <code>lwhomes.com</code> and <code>johncannonhomes.com</code> as of December 30, 2026.</p>
-      </div>
-
-      <div class="table-wrap">
+      <span class="eyebrow">Builder Capabilities &amp; Positioning</span>
+      <h2 style="font-size:28px;margin-bottom:16px;">All 5 Featured Luxury Home Builders Compared</h2>
+      <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width: 22%;">Criterion</th>
-              <th class="col-lwh" style="width: 39%;">Lee Wetherington Homes (Wetherington Signature / On Your Homesite)</th>
-              <th class="col-jch" style="width: 39%;">John Cannon Homes, Inc.</th>
+              <th>Attribute</th>
+              <th>Lee Wetherington Homes</th>
+              <th>John Cannon Homes</th>
+              <th>Neal Signature Homes</th>
+              <th>AR Homes&reg; (Nelson Homes)</th>
+              <th>Toll Brothers (NYSE: TOL)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Founded / Heritage</strong></td><td><strong>1981</strong> (first Gulf Gate home 1976; Signature custom division 2000, relaunched 2012) · <strong>45+ yrs</strong></td><td><strong>1987</strong> by John &amp; Phillipa Cannon (John: MSU 1979) · <strong>39+ yrs</strong></td></tr>
-            <tr><td><strong>FL Contractor License</strong></td><td><span class="mono">#CGC018525</span></td><td><span class="mono">#CGCA18551</span></td></tr>
-            <tr><td><strong>Homes Completed</strong></td><td>Thousands across Sarasota &amp; Manatee</td><td><strong>2,500+</strong> private residences completed</td></tr>
-            <tr><td><strong>Google Rating</strong></td><td><strong>4.8 / 5</strong> (78 reviews)</td><td><strong>4.9 / 5</strong> (136 reviews)</td></tr>
-            <tr><td><strong>Major Awards</strong></td><td><strong>400+ Parade of Homes</strong> (23 in 2024; 10 at 2026 Gala), <em>America&rsquo;s Best Builder</em> (2004), <em>Hearthstone Award</em> (2003), 2023 Aurora Best in Show, 2026 Seaglass</td><td><strong>35 consecutive yrs</strong> Herald-Tribune <em>Best Builder</em> (2026), <strong>150+ Parade awards</strong>, 6× 2026 <em>Best of Sarasota</em>, 2026 Grand Aurora (<em>Oulina</em>) &amp; 2 Silver (<em>Pindari II</em>)</td></tr>
-            <tr><td><strong>Published Build Rate</strong></td><td><strong>$500 – $1,000+ / living sq ft</strong> (excl. land &amp; site allowances)</td><td><strong>$600 – $1,000 / living sq ft</strong> (excl. land &amp; site allowances)</td></tr>
-            <tr><td><strong>Contract Pricing Model</strong></td><td><strong>Fixed base price</strong> at contract (non-negotiable); zero fee for layout edits before engineering</td><td><strong>Fixed-fee transparent contract</strong> (non-negotiable); &ldquo;numbers on paper are numbers you pay&rdquo;</td></tr>
-            <tr><td><strong>Typical Build Timeline</strong></td><td><strong>18–20 months</strong> start-to-finish (<strong>12–14 mo</strong> from permit)</td><td><strong>10–16 months</strong> design through walkthrough (some recent builds &lt;12 mo)</td></tr>
-            <tr><td><strong>Deposits / Financing</strong></td><td>~<strong>$100K home + $100K land</strong> (up to ~10% of home value) · C2P loan (doc stamps on land only)</td><td>~<strong>60% cash / 40% financed</strong> (C2P or construction-only) · <strong>2%–5% closing costs</strong> ($0 cash on owned lot)</td></tr>
-            <tr><td><strong>Pre-Purchase Site Check</strong></td><td>Homesite evaluation &amp; setback review via sales/architecture team</td><td><strong>Complimentary site evaluation</strong>, view study &amp; preliminary cost estimate before lot purchase</td></tr>
-            <tr><td><strong>Architectural Design</strong></td><td>In-house CAD &amp; architecture led by <strong>Steve Nelson</strong> (UF grad)</td><td>In-house team + <strong>2025 strategic alliance w/ Wayne Visbeen</strong> (Visbeen Architects — 49 states, 23+ countries)</td></tr>
-            <tr><td><strong>Catalog Size &amp; Range</strong></td><td><strong>25 published floor plans</strong> (2,380 – 4,078 sf living · 10 public PDFs w/ exact <code>W×D</code> footprints)</td><td><strong>20 verified models/plans</strong> (3,168 – 6,159 sf living · up to 8,659 sf under roof · exact sub-area breakdowns)</td></tr>
-            <tr><td><strong>Open Showcase Models</strong></td><td><em>Sand Dollar</em> (Shellstone, <strong>$3,349,900</strong>, 18-mo leaseback) &amp; <em>Solstice III</em> (Everly, <strong>$3,499,000</strong>) · Coming: <em>Hemingway</em> &amp; <em>Coquina</em></td><td><em>The Oulina</em> (Kingfisher Estates), <em>The Pindari II</em> (Wild Blue), <em>The Wellington</em> (Everly) · Coming: <em>Mallee</em>, <em>Sarina</em>, <em>Everly Showcase</em></td></tr>
-            <tr><td><strong>Warranty &amp; Storm Specs</strong></td><td><strong>2-yr home warranty</strong> (up to 5-yr appliances) · Reinforced slab, PGT WinGuard impact glazing, roof straps, steel garage doors</td><td>Builder warranty + dedicated Customer Service / spec-sheet archive · Multiple owners cite zero damage in Hurricane Milton &amp; 100+ mph winds</td></tr>
-            <tr><td><strong>Shared Communities</strong></td><td colspan="2" style="text-align:center;">Both build in <strong>The Forest at Hi Hat Ranch</strong>, <strong>Wild Blue at Waterside</strong>, <strong>Soleta</strong>, <strong>Everly at Wellen Park</strong>, <strong>The Founders Club</strong> (resale lots), <strong>The Islands</strong> &amp; private <strong>On-Your-Lot</strong> parcels.</td></tr>
-            <tr><td><strong>Unique Communities</strong></td><td><strong>Gracewater at Sarasota</strong> ($320K exclusive 12-lot Isla Emma Ct release), <em>Shellstone</em>, <em>Westlake</em>, <em>Sanctuary Cove</em></td><td><strong>Kingfisher Estates</strong> (13 lakefront lots), <strong>Monarch Acres</strong> (8 wooded ¾+ ac lots), <strong>Esplanade at Wellen Park</strong>, <em>Star Farms</em> (sold out)</td></tr>
-            <tr><td><strong>HQ, Hours &amp; Direct Phone</strong></td><td>7590 Fruitville Rd Suite 200, Sarasota · <a href="tel:9419223480">(941) 922-3480</a> · Mon–Thu 8–5, Fri 8–3 · Alyson Byrne (941-567-8144) / Debra Thomas (904-962-3568)</td><td>6710 Professional Pkwy Suite 100, Sarasota · <a href="tel:9419245935">(941) 924-5935</a> · Mon–Fri 8–5 · Mark Grigoli / Blaise Bright (941-320-3239) / Evan Grigoli (941-809-2612)</td></tr>
+            <tr><td><strong>FL License</strong></td><td><code>#CGC018525</code></td><td><code>#CGCA18551</code></td><td><code>#CBC1257901</code></td><td><code>#CRC1330225</code></td><td><code>#CBC1252212</code></td></tr>
+            <tr><td><strong>Build Type</strong></td><td>Semi-Custom &amp; Custom BOYL</td><td>100% Bespoke Custom (Visbeen)</td><td>Semi-Custom + BOYL + In-House Pool</td><td>100+ Custom Plans + BOYL</td><td>Gated Master-Plan Luxury Communities</td></tr>
+            <tr><td><strong>Est. Vertical $/SF</strong></td><td><strong>$400 – $650 / sf</strong> (mid $500)</td><td><strong>$600 – $1,000 / sf</strong> (mid $750)</td><td><strong>$375 – $550 / sf</strong> (mid $450)</td><td><strong>$475 – $750 / sf</strong> (mid $575)</td><td><strong>$325 – $550 / sf</strong> (base $265–$315)</td></tr>
+            <tr><td><strong>Portfolio Range</strong></td><td>20 plans (2,079–4,884 sf)</td><td>20 plans (3,168–6,159 sf)</td><td>18 plans (2,421–4,189 sf)</td><td>18 featured (2,265–5,237 sf)</td><td>22 models (1,886–5,779+ sf; Sandhill ~7K)</td></tr>
+            <tr><td><strong>Build Timeline</strong></td><td>10–14 months</td><td>14–22+ months</td><td>8–12 months</td><td>12–16 months</td><td>10–14 months (+ Quick Move-Ins)</td></tr>
+            <tr><td><strong>Flagship Communities</strong></td><td>Gracewater (exclusive), Wild Blue, Founders Club, Lake Club</td><td>Founders Club, Hi Hat Ranch, Wild Blue, Lake Club</td><td>Waterbury Park, Tideline, Riviera Dunes, Everly, Boca Royale</td><td>Wild Blue, Lake Club, Islands on Manatee River, Star Farms</td><td>Monterey at LWR (4 coll.), The Isles at LWR (Manatee), Oakbend Wellen Park</td></tr>
+            <tr><td><strong>Design Studio</strong></td><td>In-house Sarasota Design Studio</td><td>Visbeen Architects + JCH Studio</td><td>Charlene Neal PureStyle + Waterscapes Pools</td><td>AR Homes&reg; Merchant Ct Studio</td><td>Toll Brothers Regional Design Studio</td></tr>
+            <tr><td><strong>Portal Link</strong></td>
+              <td><a class="county-carry-link" href="wetherington_signature_homes_website.html"><strong>Open LWH &rarr;</strong></a></td>
+              <td><a class="county-carry-link" href="john_cannon_homes_website.html"><strong>Open JCH &rarr;</strong></a></td>
+              <td><a class="county-carry-link" href="neal_signature_homes_website.html"><strong>Open NSH &rarr;</strong></a></td>
+              <td><a class="county-carry-link" href="arthur_rutenberg_homes_website.html"><strong>Open AR Homes &rarr;</strong></a></td>
+              <td><a class="county-carry-link" href="toll_brothers_homes_website.html"><strong>Open Toll Bros &rarr;</strong></a></td>
+            </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SECTION 2: INTERACTIVE DUAL-BUILDER COST CALCULATOR ==================== -->
-  <section id="dual-calc" class="section alt">
+  <!-- SECTION 2: 5-WAY LIVE ALL-IN COST CALCULATOR -->
+  <section id="five-calc" class="section alt">
     <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">Live Head-to-Head Estimator</span>
-        <h2>Side-by-Side Cost Calculator (Same Lot, Same Living SF)</h2>
-        <p class="sec-lead">Select any Sarasota lot and target home size to compare Lee Wetherington Homes vs. John Cannon Homes apples-to-apples, plus see the closest matching floor plans from each builder.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:18px;">
+        <div>
+          <span class="eyebrow">Real-Time Side-by-Side Financial Modeler</span>
+          <h2 style="font-size:28px;">5-Builder Live All-In Cost Calculator</h2>
+        </div>
+        <div class="county-btn-group">
+          <button type="button" class="county-btn-light active" data-county-btn="sarasota">Sarasota County (17 Lots)</button>
+          <button type="button" class="county-btn-light" data-county-btn="manatee">Manatee County (18 Lots)</button>
+        </div>
       </div>
 
-      <div class="card" style="margin-bottom: 18px;">
-        <div class="calc-controls">
-          <div class="field">
-            <label for="cmp-lot">1. Sarasota Lot</label>
-            <select id="cmp-lot" class="select"></select>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="controls" style="margin-bottom:10px;">
+          <div style="flex:1 1 320px;">
+            <label for="calc-lot" id="calc-lot-lbl" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">1. Select Sarasota County Lot</label>
+            <select id="calc-lot" class="select" style="width:100%;"></select>
           </div>
-          <div class="field">
-            <label for="cmp-sf">2. Target Living Area: <span id="cmp-sf-lbl" style="color:var(--gold-dark);">3,500 sq ft</span></label>
-            <input type="range" id="cmp-sf" min="2400" max="6000" step="100" value="3500">
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>2,400 sf</span><span>4,200 sf</span><span>6,000 sf</span></div>
+          <div style="flex:0 1 240px;">
+            <label for="calc-sf" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">2. Home Living Size: <span id="calc-sf-lbl" style="color:var(--gold-dark);">3,500 sq ft</span></label>
+            <input type="range" id="calc-sf" min="2200" max="5800" step="100" value="3500" style="width:100%;accent-color:var(--gold);">
           </div>
-          <div class="field">
-            <label for="cmp-tier">3. Finish / Coastal Tier</label>
-            <select id="cmp-tier" class="select">
-              <option value="low">Entry Custom (LWH $500 / JCH $600 / sf)</option>
-              <option value="mid" selected>Mid-Luxury Custom (LWH $675 / JCH $775 / sf)</option>
-              <option value="high">High / Coastal Estate (LWH $850 / JCH $950 / sf)</option>
-              <option value="ultra">Ultra-Custom / Island (LWH $1,000 / JCH $1,000 / sf)</option>
+          <div style="flex:0 1 220px;">
+            <label for="calc-tier" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">3. Finish Tier</label>
+            <select id="calc-tier" class="select" style="width:100%;">
+              <option value="low">Value / Entry Luxury</option>
+              <option value="mid" selected>Typical Midpoint Luxury</option>
+              <option value="high">Coastal / Estate Spec</option>
             </select>
           </div>
         </div>
-        <div class="allow-row" style="margin-bottom:0;">
-          <label class="allow-pill"><input type="checkbox" id="a-pool" value="135000" checked> Pool &amp; Lanai (+$135K)</label>
-          <label class="allow-pill"><input type="checkbox" id="a-site" value="70000"> Site Prep &amp; Fill (+$70K)</label>
-          <label class="allow-pill"><input type="checkbox" id="a-well" value="49000"> Well &amp; Septic (+$49K)</label>
-          <label class="allow-pill"><input type="checkbox" id="a-demo" value="37500"> Demolition (+$37.5K)</label>
-          <label class="allow-pill"><input type="checkbox" id="a-pilings" value="165000"> Coastal Pilings (+$165K)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;">
+          <label><input type="checkbox" id="opt-pool" value="135000" checked> Pool &amp; Spa (+$135K)</label>
+          <label><input type="checkbox" id="opt-site" value="65000"> Site Prep / Fill (+$65K)</label>
+          <label><input type="checkbox" id="opt-well" value="45000"> Well &amp; Septic (+$45K)</label>
+          <label><input type="checkbox" id="opt-demo" value="40000"> Teardown Demo (+$40K)</label>
+          <label><input type="checkbox" id="opt-pilings" value="170000"> Coastal Pilings/Elev (+$170K)</label>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="vs-card lwh">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="tag tag-lwh">Lee Wetherington Homes</span>
-            <span id="lwh-elig-badge" class="tag tag-ok">Eligible</span>
-          </div>
-          <div class="vs-total" id="lwh-total">$0</div>
-          <div class="bar-bg"><div id="lwh-bar" class="bar-fill bar-lwh" style="width:80%;"></div></div>
-          <div class="kv-line"><span>Lot Price</span><strong id="lwh-lot">$0</strong></div>
-          <div class="kv-line"><span id="lwh-build-lbl">Vertical Build</span><strong id="lwh-build">$0</strong></div>
-          <div class="kv-line"><span>Allowances</span><strong id="lwh-allow">$0</strong></div>
-          <div class="kv-line"><span>Typical Deposits / Timeline</span><strong>~$100K land + ~$100K home · 18–20 mo</strong></div>
-          <div class="kv-line"><span>Closest Matching Plan</span><strong id="lwh-match" style="text-align:right;">—</strong></div>
-        </div>
-
-        <div class="vs-card jch">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="tag tag-jch">John Cannon Homes</span>
-            <span id="jch-elig-badge" class="tag tag-ok">Eligible</span>
-          </div>
-          <div class="vs-total" id="jch-total">$0</div>
-          <div class="bar-bg"><div id="jch-bar" class="bar-fill bar-jch" style="width:85%;"></div></div>
-          <div class="kv-line"><span>Lot Price</span><strong id="jch-lot">$0</strong></div>
-          <div class="kv-line"><span id="jch-build-lbl">Vertical Build</span><strong id="jch-build">$0</strong></div>
-          <div class="kv-line"><span>Allowances</span><strong id="jch-allow">$0</strong></div>
-          <div class="kv-line"><span>Closing / Timeline (Financed)</span><strong id="jch-close">2%–5% · 10–16 mo</strong></div>
-          <div class="kv-line"><span>Closest Matching Plan</span><strong id="jch-match" style="text-align:right;">—</strong></div>
-        </div>
-      </div>
-      <div id="cmp-delta" class="card" style="margin-top:14px;padding:12px 18px;font-size:13.5px;text-align:center;"></div>
+      <div class="grid-5" id="five-calc-cards"></div>
     </div>
   </section>
 
-  <!-- ==================== SECTION 3: ALL 17 SARASOTA LOTS DUAL-BUILDER MATRIX ==================== -->
+  <!-- SECTION 3: FILTERABLE BI-COUNTY LOT MATRIX -->
   <section id="lots-matrix" class="section">
     <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">Complete Inventory Matrix · Dec 30, 2026</span>
-        <h2>All 17 Available Sarasota Lots — Dual-Builder Fit &amp; All-In Comparison</h2>
-        <p class="sec-lead">Filter and sort all 16 buildable lots (+ 1 excluded 55+ RMH parcel) with direct side-by-side LWH vs. John Cannon recommendations and published alerts.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
+        <div>
+          <span class="eyebrow" id="matrix-eyebrow">Sarasota County · 17 Tracked Lots</span>
+          <h2 style="font-size:28px;" id="matrix-heading">All Sarasota County Lots × 5-Builder Fit Matrix</h2>
+        </div>
+        <div class="county-btn-group">
+          <button type="button" class="county-btn-light active" data-county-btn="sarasota">Sarasota County (17 Lots)</button>
+          <button type="button" class="county-btn-light" data-county-btn="manatee">Manatee County (18 Lots)</button>
+        </div>
       </div>
 
       <div class="filter-row" id="lot-filters">
-        <button type="button" class="chip active" data-f="buildable">Buildable Lots (16)</button>
-        <button type="button" class="chip" data-f="all">All Tracked (17)</button>
-        <button type="button" class="chip" data-f="both-official">Signature / Official Lots (4)</button>
-        <button type="button" class="chip" data-f="full-fit">Full-Fit Both Builders (10)</button>
-        <button type="button" class="chip" data-f="zonex">Flood Zone X (8)</button>
-        <button type="button" class="chip" data-f="nohoa">No HOA (8)</button>
-        <button type="button" class="chip" data-f="narrow">Narrow / Urban (3)</button>
+        <button type="button" class="chip active" data-lf="buildable" id="lf-buildable">Buildable</button>
+        <button type="button" class="chip" data-lf="all" id="lf-all">All Tracked</button>
+        <button type="button" class="chip" data-lf="zonex" id="lf-zonex">Flood Zone X</button>
+        <button type="button" class="chip" data-lf="nohoa" id="lf-nohoa">No HOA</button>
+        <button type="button" class="chip" data-lf="coastal" id="lf-coastal">Coastal / Waterfront</button>
       </div>
-      <div class="filter-row">
-        <input id="lot-q" class="select" style="max-width:340px;" type="search" placeholder="Search address, MLS#, alert, builder...">
-        <select id="lot-sort" class="select" style="max-width:220px;">
-          <option value="price-asc">Sort: Lot Price (Low → High)</option>
-          <option value="price-desc">Sort: Lot Price (High → Low)</option>
-          <option value="name">Sort: Address (A–Z)</option>
+
+      <div class="controls">
+        <input id="lot-q" class="input" style="flex:1 1 260px;max-width:360px;" type="search" placeholder="Search address, MLS#, zoning, alert...">
+        <select id="lot-sort" class="select">
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name">Address: A–Z</option>
         </select>
         <span id="lot-count" style="font-size:12.5px;color:var(--muted);"></span>
       </div>
 
-      <div class="table-wrap">
+      <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th>Lot / Address (MLS)</th>
-              <th class="num">Lot Price</th>
-              <th>Size / Dims · Zone / HOA</th>
-              <th class="col-lwh">LWH Fit &amp; All-In Est.</th>
-              <th class="col-jch">John Cannon Fit &amp; All-In Est.</th>
-              <th>Alerts / Best Builder</th>
+              <th>Lot / Address / MLS</th>
+              <th>Lot Price &amp; Size</th>
+              <th>Flood / HOA</th>
+              <th>Lee Wetherington</th>
+              <th>John Cannon</th>
+              <th>Neal Signature</th>
+              <th>AR Homes&reg;</th>
+              <th>Toll Brothers (Benchmark)</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="lots-tbody"></tbody>
@@ -358,173 +290,133 @@
     </div>
   </section>
 
-  <!-- ==================== SECTION 4: DECISION GUIDE ==================== -->
-  <section id="guide" class="section alt">
-    <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">Actionable Decision Guide</span>
-        <h2>Best Lot + Builder Pairing by Buyer Goal</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="tag tag-lwh">Lowest New-Community Entry</span>
-          <h3 style="margin:8px 0 6px;font-size:19px;">Gracewater + LWH</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted);">Exclusive 12-lot Isla Emma Ct release (<strong>$320K lot</strong>, HOA $185/mo, Pura Vida Club). Best with <em>Azure</em>–<em>Sand Dollar</em> (~<strong>$1.85M–$2.79M</strong>). <em>Check villa-side CDD.</em></p>
-        </div>
-        <div class="card">
-          <span class="tag tag-gold">Best Multi-Acre Value (Both!)</span>
-          <h3 style="margin:8px 0 6px;font-size:19px;">Hi Hat Ranch or Cassata L10</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted);"><strong>9255 Swaying Branch</strong> ($599K, 3.81 ac) is an approved lot for <strong>both LWH &amp; JCH</strong>; <strong>560 Cassata</strong> ($799K, 5.01 ac, Zone X) already includes permits, plans &amp; pad!</p>
-        </div>
-        <div class="card">
-          <span class="tag tag-jch">Signature Golf Estate</span>
-          <h3 style="margin:8px 0 6px;font-size:19px;">Founders Club + JCH or LWH</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted);"><strong>3101 Founders Club</strong> &amp; <strong>8266 Roseburn Ct</strong> ($1.35M each, Zone X). JCH built the community itself (<em>Adelaide</em> winner); LWH is also a historic builder here.</p>
-        </div>
-        <div class="card">
-          <span class="tag tag-ok">Best Value Infill (No HOA)</span>
-          <h3 style="margin:8px 0 6px;font-size:19px;">Groveland Double Lot + LWH</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted);"><strong>Groveland Ave Lots 21 &amp; 22</strong> ($260K, 109&times;144 ft, Zone X, No HOA). All 10 PDF-measured LWH plans fit on the combined lot (~<strong>$1.45M–$2.51M</strong>).</p>
-        </div>
-        <div class="card">
-          <span class="tag tag-gold">Ultra-Luxury Waterfront</span>
-          <h3 style="margin:8px 0 6px;font-size:19px;">1122 Crescent St + Visbeen/JCH or LWH</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted);"><strong>$4.9M cash</strong>, 158' lagoon front (Zone AE). Ideal for a one-of-one JCH &times; Visbeen custom design (<em>Oulina</em> scale) or LWH <em>Passerelle 2-St</em> (<strong>$8M–$9.6M+</strong>).</p>
-        </div>
-        <div class="card">
-          <span class="tag tag-lwh">Fastest Move-In / Least Wait</span>
-          <h3 style="margin:8px 0 6px;font-size:19px;">Open Model or JCH Build</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted);">Buy LWH turnkey models immediately (<em>Sand Dollar</em> $3.35M / <em>Solstice III</em> $3.50M w/ leaseback), or build custom faster with JCH&rsquo;s <strong>10–16 mo</strong> published schedule.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div><strong>Compiled December 30, 2026</strong> · Sources: <a href="https://lwhomes.com/" target="_blank" rel="noopener noreferrer">lwhomes.com</a> (#CGC018525), <a href="https://www.johncannonhomes.com/" target="_blank" rel="noopener noreferrer">johncannonhomes.com</a> (#CGCA18551), Stellar MLS &amp; Sarasota County GIS.</div>
-      <div><em>All prices, fees, statuses, easements &amp; build rates must be independently verified prior to contract.</em></div>
-    </div>
-  </footer>
-
   <script>
-    const LOTS = [{"id": 1, "name": "Gracewater — Isla Emma Ct", "short": "Gracewater", "address": "Isla Emma Ct (ref: 711 Maldives Trl), Sarasota, FL 34234", "mls": "Direct LWH", "price": 320000, "size": "70 ft+ wide (12 lots)", "dims": "70 ft+ wide · Pool-capable", "zoning": "Gated PUD", "flood": "Verify lot", "elev": "Inland / Lakes", "hoa": "$185/mo (maint.-assisted)", "taxes": "New parcel", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$1,853,500 – $2,786,750", "jchRange": "$2,220,800 – $3,488,000", "lwhPlan": "Sand Dollar", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 70, "depthFt": 135, "alert": "BUILDER EXCLUSIVITY NOTE: Gracewater's Isla Emma Ct release is marketed directly by Lee Wetherington Homes; confirm JCH eligibility before pursuing.", "agent": "Alyson Byrne, Lee Wetherington Homes · (941) 567-8144 · Info@LWHomes.com", "satUrl": "https://www.google.com/maps/@27.3731,-82.5167,180m/data=!3m1!1e3"}, {"id": 2, "name": "9255 Swaying Branch Rd (Lot 14)", "short": "Hi Hat Ranch", "address": "9255 Swaying Branch Rd, Sarasota, FL 34241", "mls": "A4555642", "price": 599000, "size": "3.81 ac (165,906 sf)", "dims": "Wooded estate w/ pond view", "zoning": "OUE", "flood": "Verify / Inland", "elev": "26 ft", "hoa": "$341/mo MLS* ($2,300/qtr FAQ)", "taxes": "$1,859 (2021 ref.)", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "jchEligible": true, "jchTier": "official", "lwhRange": "$2,199,000 – $3,391,250", "jchRange": "$3,231,800 – $4,987,000", "lwhPlan": "Haven", "jchPlan": "The Pindari II", "coastal": false, "widthFt": 250, "depthFt": 400, "alert": "FEATURED ON JOHNCANNONHOMES.COM: JCH lists this parcel as 'Lot 1' (MLS calls it Lot 14); verify HOA ($341/mo MLS vs. $2,300/qtr FAQ) & 1,452 CDOM.", "agent": "Rachel Pearson / Fine Properties (LWH contact: Debra Thomas, 904-962-3568)", "satUrl": "https://www.google.com/maps/@27.2547,-82.3693,180m/data=!3m1!1e3"}, {"id": 3, "name": "560 Cassata Rd (Lot 10)", "short": "Cassata L10", "address": "560 Cassata Rd, Sarasota, FL 34240", "mls": "A4714331", "price": 799000, "size": "5.01 ac (218,401 sf)", "dims": "674 × 322 × 674 × 315 ft", "zoning": "OUE1", "flood": "Zone X", "elev": "52 ft", "hoa": "$125/mo ($1,500/yr)", "taxes": "$4,157 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$2,549,000 – $3,591,250", "jchRange": "$3,635,200 – $5,526,000", "lwhPlan": "Solstice", "jchPlan": "The Oulina", "coastal": false, "widthFt": 322, "depthFt": 674, "alert": "Includes custom architectural drawings WITH issued Sarasota Bldg Dept permits, survey, soil testing & pad (land/plans/sitework ONLY). Walk 0 / Bike 25.", "agent": "SaraBay / NextHome · (941) 355-7696", "satUrl": "https://www.google.com/maps/@27.3295,-82.2912,180m/data=!3m1!1e3"}, {"id": 4, "name": "3101 Founders Club Dr (V-2)", "short": "3101 Founders", "address": "3101 Founders Club Dr, Sarasota, FL 34240", "mls": "N6146743", "price": 1350000, "size": "0.77 ac (33,681 sf)", "dims": "135 × 200 × 188 × 208 ft", "zoning": "OUE1", "flood": "Zone X", "elev": "34 ft", "hoa": "$655/mo ($3,930 semi-ann.)", "taxes": "$6,145 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "official", "lwhRange": "$3,211,500 – $4,408,500", "jchRange": "$4,472,400 – $6,554,000", "lwhPlan": "Haven", "jchPlan": "The Adelaide", "coastal": false, "widthFt": 135, "depthFt": 200, "alert": "SIGNATURE JCH COMMUNITY: The Founders Club is an iconic John Cannon community (developer lots sold out; V-2 is a rare resale lot). Subject to recorded easement.", "agent": "Kevin Hanley, Keller Williams Island Life · (941) 254-6467", "satUrl": "https://www.google.com/maps/@27.3342,-82.3894,180m/data=!3m1!1e3"}, {"id": 5, "name": "8266 Roseburn Ct (E-7)", "short": "8266 Roseburn", "address": "8266 Roseburn Ct, Sarasota, FL 34240", "mls": "N6146748", "price": 1350000, "size": "0.99 ac (43,039 sf)", "dims": "166 × 188 × 291 × 186 ft", "zoning": "OUE2", "flood": "Zone X", "elev": "33 ft", "hoa": "$655/mo ($3,930 semi-ann.)", "taxes": "$9,957 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "official", "lwhRange": "$3,350,000 – $4,408,500", "jchRange": "$4,186,200 – $6,077,000", "lwhPlan": "Hemingway", "jchPlan": "The Oulina", "coastal": false, "widthFt": 166, "depthFt": 188, "alert": "Rare 0.99-ac golf & lakefront cul-de-sac resale lot inside JCH's flagship Founders Club (developer inventory sold out).", "agent": "Keller Williams Island Life · (941) 254-6467", "satUrl": "https://www.google.com/maps/@27.333,-82.3995,180m/data=!3m1!1e3"}, {"id": 6, "name": "2155 Oriole Dr (Lot 27)", "short": "Oriole Dr", "address": "2155 Oriole Dr, Sarasota, FL 34239", "mls": "A4715357", "price": 1549000, "size": "0.33 ac (14,208 sf)", "dims": "120 × 120 ft", "zoning": "RSF1", "flood": "Verify / Inland", "elev": "8 ft", "hoa": "None ($0)", "taxes": "$15,103 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$2,896,000 – $4,550,500", "jchRange": "$3,650,800 – $5,052,000", "lwhPlan": "Mainstay II – 2 Story", "jchPlan": "The Wellington", "coastal": false, "widthFt": 120, "depthFt": 120, "alert": "Walkable West-of-Trail parcel (Southside Village & SMH). JCH offers complimentary site evaluation & Visbeen custom fit prior to contract.", "agent": "RE/MAX Alliance Group · (941) 954-5454", "satUrl": "https://www.google.com/maps/@27.3136,-82.5375,180m/data=!3m1!1e3"}, {"id": 7, "name": "734 Canal Rd (Lot 31)", "short": "Canal Rd", "address": "734 Canal Rd, Sarasota, FL 34242", "mls": "A4714936", "price": 949000, "size": "0.28 ac (12,229 sf)", "dims": "75 × 140 × 120 × 117 ft", "zoning": "RSF2", "flood": "Zone AE", "elev": "5 ft", "hoa": "$200/yr optional", "taxes": "$8,857 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$3,855,250 – $4,824,000 (coastal $750–$1,000/sf)", "jchRange": "$3,759,400 – $4,462,000 (excl. pilings/demo)", "lwhPlan": "Sapphire – 2 Story", "jchPlan": "The Kylie", "coastal": true, "widthFt": 75, "depthFt": 120, "alert": "Flood Zone AE (Elev. 5 ft) — coastal elevation/pilings & teardown demo excluded from base vertical cost.", "agent": "Judie Berger, Premier Sotheby's · (941) 364-4000", "satUrl": "https://www.google.com/maps/@27.2704,-82.5545,180m/data=!3m1!1e3"}, {"id": 8, "name": "1122 Crescent St (Lot 6)", "short": "Crescent St", "address": "1122 Crescent St, Sarasota, FL 34242", "mls": "A4715512", "price": 4900000, "size": "0.53 ac (23,206 sf)", "dims": "158 ft lagoon waterfront", "zoning": "RMF1", "flood": "Zone AE", "elev": "Lagoon", "hoa": "None ($0)", "taxes": "$20,680 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$7,952,500 – $8,970,000 (coastal $750–$1,000/sf)", "jchRange": "$8,681,600 – $9,627,000 (coastal $800–$1,000/sf)", "lwhPlan": "Passerelle – 2 Story", "jchPlan": "The Oulina", "coastal": true, "widthFt": 125, "depthFt": 180, "alert": "Cash terms; sold $1.7M Aug 2022 → listed $4.9M. Flood Zone AE. Apr 2026 site study explores SFR + duplex or boutique condo.", "agent": "Vlado Konatar, Kona Realty · (941) 718-8293", "satUrl": "https://www.google.com/maps/@27.2461,-82.5321,180m/data=!3m1!1e3"}, {"id": 9, "name": "Cassata Rd (Lot 16)", "short": "Cassata L16", "address": "Cassata Rd, Lot 16, Sarasota, FL 34240", "mls": "A4706423", "price": 500000, "size": "4.79 ac", "dims": "Estate equestrian tract", "zoning": "OUE", "flood": "Verify / High", "elev": "52 ft", "hoa": "Casa Di Compagni", "taxes": "$3,533 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$2,250,000 – $3,292,250", "jchRange": "$2,570,600 – $3,951,000", "lwhPlan": "Solstice", "jchPlan": "The Warrina", "coastal": false, "widthFt": 250, "depthFt": 500, "alert": "CONSERVATION EASEMENT: 27,159 sq ft (~0.62 ac) county conservation easement (ORI 2005058856). Verify exact buildable envelope w/ JCH complimentary site evaluation.", "agent": "Echo Belser PA, Coldwell Banker Realty · (941) 907-1033", "satUrl": "https://www.google.com/maps/@27.3344,-82.2918,180m/data=!3m1!1e3"}, {"id": 10, "name": "Groveland Ave (Lots 21 & 22)", "short": "Groveland", "address": "Groveland Ave, Sarasota, FL 34231", "mls": "A4716379", "price": 260000, "size": "0.36 ac (15,598 sf)", "dims": "109 × 144 ft", "zoning": "RSF3", "flood": "Zone X", "elev": "21 ft", "hoa": "None ($0)", "taxes": "$2,733 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$1,450,000 – $2,510,000", "jchRange": "$2,160,800 – $3,428,000", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 109, "depthFt": 144, "alert": "Lowest-cost full-width Zone X, No-HOA buildable double lot — request JCH complimentary site evaluation for footprint optimization.", "agent": "Jay Quigley, Florida Executive Realty · (813) 846-5672", "satUrl": "https://www.google.com/maps/@27.2987,-82.509,180m/data=!3m1!1e3"}, {"id": 11, "name": "2330 Dixie Ave", "short": "Dixie Ave", "address": "2330 Dixie Ave, Sarasota, FL 34234", "mls": "A4714591", "price": 590000, "size": "0.39 ac (16,800 sf)", "dims": "168 × 100 ft", "zoning": "RSF4", "flood": "Zone X", "elev": "28 ft", "hoa": "None ($0)", "taxes": "$1,053 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "jchEligible": true, "jchTier": "infill-tight", "lwhRange": "Verify 100' depth / 5-unit zoning", "jchRange": "Verify 100' depth / 5-unit zoning", "lwhPlan": "Galleon", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 168, "depthFt": 100, "alert": "Advertised w/ conceptual 5-unit apartment plans; verify RSF4 vs. multi-unit zoning before relying on apartment yield.", "agent": "Richard Ivan (941) 800-8891 & David Gustafson (941) 374-9482, Wagner Realty", "satUrl": "https://www.google.com/maps/@27.3581,-82.5321,180m/data=!3m1!1e3"}, {"id": 12, "name": "2530 Loma Linda St", "short": "Loma Linda", "address": "2530 Loma Linda St, Sarasota, FL 34239", "mls": "A4714227", "price": 350000, "size": "0.12 ac (5,325 sf)", "dims": "50 × 107 ft", "zoning": "RSF4", "flood": "Zone X", "elev": "28 ft", "hoa": "None ($0)", "taxes": "$4,768 (2025)", "buildable": true, "lwhEligible": false, "lwhFitTier": "custom-narrow", "jchEligible": false, "jchTier": "custom-narrow", "lwhRange": "Custom narrow build + demo", "jchRange": "Custom narrow build + demo", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 50, "depthFt": 107, "alert": "50 ft wide teardown — custom narrow/2-story design required (+ demo allowance). Confirm JCH minimum project scope.", "agent": "Rory McDonald, Preferred Shore LLC · (941) 999-1179", "satUrl": "https://www.google.com/maps/@27.3219,-82.5193,180m/data=!3m1!1e3"}, {"id": 13, "name": "1703 8th St", "short": "8th St DTN", "address": "1703 8th St, Sarasota, FL 34236", "mls": "A4716312", "price": 600000, "size": "0.18 ac (8,000 sf)", "dims": "80 × 100 ft", "zoning": "DTN (3-story)", "flood": "Zone X", "elev": "18 ft", "hoa": "None ($0)", "taxes": "$5,596 (2026)", "buildable": true, "lwhEligible": false, "lwhFitTier": "custom-narrow", "jchEligible": false, "jchTier": "custom-narrow", "lwhRange": "3-story DTN / assemblage", "jchRange": "3-story DTN / assemblage", "lwhPlan": "Cobalt", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 80, "depthFt": 100, "alert": "CASH ONLY & TENANT-OCCUPIED. DTN zoning allows 3-story urban development; 4 adjacent lots available for assemblage.", "agent": "Beverly Perez / Fine Properties · (941) 323-4600", "satUrl": "https://www.google.com/maps/@27.3433,-82.5363,180m/data=!3m1!1e3"}, {"id": 14, "name": "4806 Winged Foot Ave", "short": "Tri-Par 55+", "address": "4806 Winged Foot Ave, Sarasota, FL 34234", "mls": "N6146346", "price": 65000, "size": "0.08 ac (3,620 sf)", "dims": "Cleared pad", "zoning": "RMH (55+)", "flood": "Verify", "elev": "16 ft", "hoa": "Tri-Par Estates", "taxes": "$2,548 (2025)", "buildable": false, "lwhEligible": false, "lwhFitTier": "ineligible", "jchEligible": false, "jchTier": "ineligible", "lwhRange": "Not LWH-eligible", "jchRange": "Not JCH-eligible", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 40, "depthFt": 90, "alert": "EXCLUDED FROM CUSTOM HOME BUILDS: RMH 55+ manufactured-home park lot — NOT eligible for John Cannon Homes.", "agent": "Tri-Par Estates / MLS #N6146346", "satUrl": "https://www.google.com/maps/@27.3758,-82.5413,180m/data=!3m1!1e3"}, {"id": 15, "name": "1277 43rd St", "short": "43rd St", "address": "1277 43rd St, Sarasota, FL 34234", "mls": "A4715772", "price": 199900, "size": "0.28 ac (12,279 sf)", "dims": "139 × 90 ft", "zoning": "RSF2", "flood": "Zone AE", "elev": "Inland", "hoa": "None ($0)", "taxes": "$1,283 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "jchEligible": true, "jchTier": "infill-tight", "lwhRange": "Check 90' depth setbacks", "jchRange": "Check 90' depth setbacks", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 139, "depthFt": 90, "alert": "Flood Zone AE; shallow 90 ft depth requires custom layout review with JCH before offer.", "agent": "Coldwell Banker Realty", "satUrl": "https://www.google.com/maps/search/?api=1&query=1277+43rd+St,+Sarasota,+FL+34234"}, {"id": 16, "name": "1408 S Shade Ave", "short": "S Shade Ave", "address": "1408 S Shade Ave, Sarasota, FL 34239", "mls": "A4715360", "price": 375000, "size": "0.19 ac (8,094 sf)", "dims": "76 × 106.5 ft", "zoning": "RSF4", "flood": "Zone X", "elev": "Inland", "hoa": "None ($0)", "taxes": "$4,754 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "jchEligible": true, "jchTier": "infill-tight", "lwhRange": "Verify status + tight setbacks", "jchRange": "Verify status + tight setbacks", "lwhPlan": "Cobalt", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 76, "depthFt": 106.5, "alert": "STATUS WARNING: realnetflorida.com (Dec 21, 2026) flags SALE PENDING while other portals show Active — confirm before touring.", "agent": "Verify live listing agent (David Liberatore MLS mirror)", "satUrl": "https://www.google.com/maps/search/?api=1&query=1408+S+Shade+Ave,+Sarasota,+FL+34239"}, {"id": 17, "name": "8328 Midnight Pass Rd", "short": "Midnight Pass", "address": "8328 Midnight Pass Rd, Sarasota, FL 34242", "mls": "A4710652", "price": 675000, "size": "0.29 ac (12,795 sf)", "dims": "50 × 270 ft", "zoning": "RSF2", "flood": "Zone AE", "elev": "Lagoon", "hoa": "Verify", "taxes": "$7,282 (2025)", "buildable": true, "lwhEligible": false, "lwhFitTier": "custom-narrow", "jchEligible": false, "jchTier": "custom-narrow", "lwhRange": "Custom narrow coastal + demo", "jchRange": "Custom narrow coastal + demo", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": true, "widthFt": 50, "depthFt": 270, "alert": "Flood Zone AE · Two hurricane-damaged residences (demo required). ADU/guest potential; prelim concepts available. 50' wide coastal narrow lot.", "agent": "Yorkshire International Real Estate · (941) 366-0000", "satUrl": "https://www.google.com/maps/search/?api=1&query=8328+Midnight+Pass+Rd,+Sarasota,+FL+34242"}];
-    const LWH_PLANS = [{"name": "Azure", "living": 2380, "total": 3429, "beds": 3, "baths": "3", "fp": "48'0″ × 90'0″"}, {"name": "Cobalt", "living": 2694, "total": 3946, "beds": 3, "baths": "4", "fp": "50'0″ × 116'8″"}, {"name": "Cyan", "living": 2727, "total": 4014, "beds": 3, "baths": "3.5", "fp": "49'8″ × ~87'0″"}, {"name": "Galleon", "living": 2800, "total": 3691, "beds": 4, "baths": "3", "fp": "Ask LWH"}, {"name": "Coral", "living": 2896, "total": 4197, "beds": 3, "baths": "4", "fp": "Ask LWH"}, {"name": "Spinnaker", "living": 3000, "total": 4587, "beds": 3, "baths": "4", "fp": "Ask LWH"}, {"name": "Caravel", "living": 3067, "total": 4615, "beds": 3, "baths": "4", "fp": "63'8″ × 112'8″"}, {"name": "Barquentine", "living": 3104, "total": 4593, "beds": 4, "baths": "4", "fp": "Ask LWH"}, {"name": "Coquina", "living": 3107, "total": 4338, "beds": 3, "baths": "3.5", "fp": "Ask LWH"}, {"name": "Sapphire", "living": 3132, "total": 4281, "beds": 3, "baths": "3.5", "fp": "49'8″ × 113'8″"}, {"name": "Mainstay II", "living": 3200, "total": 4685, "beds": 3, "baths": "3.5", "fp": "Ask LWH"}, {"name": "Nautica II", "living": 3242, "total": 4807, "beds": 3, "baths": "4", "fp": "Ask LWH"}, {"name": "Sand Dollar", "living": 3289, "total": 4755, "beds": 3, "baths": "4", "fp": "52'8″ × 121'0″"}, {"name": "Starfish", "living": 3337, "total": 4481, "beds": 3, "baths": "4", "fp": "Ask LWH"}, {"name": "Turnberry III", "living": 3350, "total": 4702, "beds": 3, "baths": "4", "fp": "Ask LWH"}, {"name": "Passerelle", "living": 3360, "total": 4623, "beds": 3, "baths": "5", "fp": "Ask LWH"}, {"name": "Solstice", "living": 3500, "total": 5322, "beds": 3, "baths": "4", "fp": "74'8″ × 103'4″"}, {"name": "Solstice III", "living": 3600, "total": 5383, "beds": 3, "baths": "4", "fp": "78'8″ × 103'0″"}, {"name": "Windsong III", "living": 3638, "total": 5568, "beds": 3, "baths": "4", "fp": "Ask LWH"}, {"name": "Haven", "living": 3723, "total": 5506, "beds": 4, "baths": "4.5", "fp": "85 ft lot min."}, {"name": "Sapphire – 2 Story", "living": 3875, "total": 5210, "beds": 4, "baths": "4.5", "fp": "Ask LWH"}, {"name": "Turnberry II", "living": 4000, "total": 5545, "beds": 3, "baths": "4", "fp": "69'0″ × 115'4″"}, {"name": "Mainstay II – 2 Story", "living": 4002, "total": 5620, "beds": 4, "baths": "4.5", "fp": "Ask LWH"}, {"name": "Passerelle – 2 Story", "living": 4070, "total": 5333, "beds": 4, "baths": "5.5", "fp": "63'4″ × 100'0″"}, {"name": "Hemingway", "living": 4078, "total": 6167, "beds": 4, "baths": "4 full + 2 half", "fp": "Ask LWH"}];
-    const JCH_PLANS = [{"name": "The Everly Showcase", "living": 3168, "total": 5021, "beds": 3, "baths": "3.5", "status": "Showcase"}, {"name": "Baylee", "living": 3442, "total": 4934, "beds": 3, "baths": "3", "status": "Portfolio"}, {"name": "The Warrina", "living": 3451, "total": 5232, "beds": 3, "baths": "3", "status": "Former Model"}, {"name": "The Wellington", "living": 3503, "total": 5402, "beds": 3, "baths": "4", "status": "Open Model"}, {"name": "The Kylie", "living": 3513, "total": 4962, "beds": 3, "baths": "4", "status": "Former Model"}, {"name": "Akarra III", "living": 3631, "total": 5456, "beds": 3, "baths": "3.5", "status": "Portfolio"}, {"name": "Kiandra", "living": 3644, "total": 5419, "beds": 3, "baths": "3", "status": "Portfolio"}, {"name": "Milina", "living": 3744, "total": 5465, "beds": 4, "baths": "4", "status": "Portfolio"}, {"name": "The Bellara", "living": 3782, "total": 5285, "beds": 4, "baths": "5", "status": "Former Model"}, {"name": "Wild Blue 105", "living": 3782, "total": 5513, "beds": 3, "baths": "5", "status": "Former Model"}, {"name": "The Mallee", "living": 3827, "total": 5581, "beds": 4, "baths": "4", "status": "Coming Soon"}, {"name": "The Sarina", "living": 3845, "total": 6617, "beds": 4, "baths": "4.5", "status": "Coming Soon"}, {"name": "Allora VIII", "living": 4217, "total": 5597, "beds": 4, "baths": "4", "status": "Portfolio"}, {"name": "Newcastle", "living": 4329, "total": 7703, "beds": 3, "baths": "4", "status": "Portfolio"}, {"name": "The Pindari", "living": 4368, "total": 6485, "beds": 4, "baths": "5", "status": "Former Model"}, {"name": "The Pindari II", "living": 4388, "total": 6833, "beds": 4, "baths": "4.5", "status": "Open Model"}, {"name": "The Oulina", "living": 4727, "total": 7729, "beds": 4, "baths": "4.5", "status": "Open Model"}, {"name": "Victoria", "living": 5193, "total": 7825, "beds": 4, "baths": "4", "status": "Portfolio"}, {"name": "The Adelaide", "living": 5204, "total": 7368, "beds": 3, "baths": "3", "status": "Former Model"}, {"name": "Elanora", "living": 6159, "total": 8659, "beds": 4, "baths": "4", "status": "Portfolio"}];
-    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
-    const fmtK = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(2).replace(/\.00$/, "") + "M" : "$" + Math.round(n / 1000) + "K";
-    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const SARASOTA_LOTS = [{"id": 1, "name": "Gracewater — Isla Emma Ct", "short": "Gracewater", "address": "Isla Emma Ct (ref: 711 Maldives Trl), Sarasota, FL 34234", "mls": "Direct LWH", "price": 320000, "size": "70 ft+ wide (12 lots)", "dims": "70 ft+ wide · Pool-capable", "zoning": "Gated PUD", "flood": "Verify lot", "elev": "Inland / Lakes", "hoa": "$185/mo (maint.-assisted)", "taxes": "New parcel", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$1,853,500 – $2,786,750", "jchRange": "$2,220,800 – $3,488,000", "lwhPlan": "Sand Dollar", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 70, "depthFt": 135, "alert": "BUILDER EXCLUSIVITY NOTE: Gracewater's Isla Emma Ct release is marketed directly by Lee Wetherington Homes; confirm JCH eligibility before pursuing.", "agent": "Alyson Byrne, Lee Wetherington Homes · (941) 567-8144 · Info@LWHomes.com", "satUrl": "https://www.google.com/maps/@27.3731,-82.5167,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": false, "nshTier": "lwh-exclusive", "nshPlan": "Positano 2", "nshRange": "LWH Exclusive (Gracewater)", "arhEligible": false, "arhTier": "lwh-exclusive", "arhPlan": "Beechwood", "arhRange": "LWH Exclusive (Gracewater)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Dune", "tbRange": "$1,270K – $1,680K (Benchmark)"}, {"id": 2, "name": "9255 Swaying Branch Rd (Lot 14)", "short": "Hi Hat Ranch", "address": "9255 Swaying Branch Rd, Sarasota, FL 34241", "mls": "A4555642", "price": 599000, "size": "3.81 ac (165,906 sf)", "dims": "Wooded estate w/ pond view", "zoning": "OUE", "flood": "Verify / Inland", "elev": "26 ft", "hoa": "$341/mo MLS* ($2,300/qtr FAQ)", "taxes": "$1,859 (2021 ref.)", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "jchEligible": true, "jchTier": "official", "lwhRange": "$2,199,000 – $3,391,250", "jchRange": "$3,231,800 – $4,987,000", "lwhPlan": "Haven", "jchPlan": "The Pindari II", "coastal": false, "widthFt": 250, "depthFt": 400, "alert": "FEATURED ON JOHNCANNONHOMES.COM: JCH lists this parcel as 'Lot 1' (MLS calls it Lot 14); verify HOA ($341/mo MLS vs. $2,300/qtr FAQ) & 1,452 CDOM.", "agent": "Rachel Pearson / Fine Properties (LWH contact: Debra Thomas, 904-962-3568)", "satUrl": "https://www.google.com/maps/@27.2547,-82.3693,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Kingfisher 2", "nshRange": "$1,973,000 – $2,574,125", "arhEligible": true, "arhTier": "official", "arhPlan": "Andalucia II", "arhRange": "$2,547,950 – $3,689,400", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Cabris", "tbRange": "$2,060K – $2,950K (Benchmark)"}, {"id": 3, "name": "560 Cassata Rd (Lot 10)", "short": "Cassata L10", "address": "560 Cassata Rd, Sarasota, FL 34240", "mls": "A4714331", "price": 799000, "size": "5.01 ac (218,401 sf)", "dims": "674 × 322 × 674 × 315 ft", "zoning": "OUE1", "flood": "Zone X", "elev": "52 ft", "hoa": "$125/mo ($1,500/yr)", "taxes": "$4,157 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$2,549,000 – $3,591,250", "jchRange": "$3,635,200 – $5,526,000", "lwhPlan": "Solstice", "jchPlan": "The Oulina", "coastal": false, "widthFt": 322, "depthFt": 674, "alert": "Includes custom architectural drawings WITH issued Sarasota Bldg Dept permits, survey, soil testing & pad (land/plans/sitework ONLY). Walk 0 / Bike 25.", "agent": "SaraBay / NextHome · (941) 355-7696", "satUrl": "https://www.google.com/maps/@27.3295,-82.2912,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Seaside 2", "nshRange": "$2,312,200 – $2,974,225", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Andalucia II", "arhRange": "$2,756,500 – $3,897,000", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Corvella", "tbRange": "$2,380K – $3,350K (Benchmark)"}, {"id": 4, "name": "3101 Founders Club Dr (V-2)", "short": "3101 Founders", "address": "3101 Founders Club Dr, Sarasota, FL 34240", "mls": "N6146743", "price": 1350000, "size": "0.77 ac (33,681 sf)", "dims": "135 × 200 × 188 × 208 ft", "zoning": "OUE1", "flood": "Zone X", "elev": "34 ft", "hoa": "$655/mo ($3,930 semi-ann.)", "taxes": "$6,145 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "official", "lwhRange": "$3,211,500 – $4,408,500", "jchRange": "$4,472,400 – $6,554,000", "lwhPlan": "Haven", "jchPlan": "The Adelaide", "coastal": false, "widthFt": 135, "depthFt": 200, "alert": "SIGNATURE JCH COMMUNITY: The Founders Club is an iconic John Cannon community (developer lots sold out; V-2 is a rare resale lot). Subject to recorded easement.", "agent": "Kevin Hanley, Keller Williams Island Life · (941) 254-6467", "satUrl": "https://www.google.com/maps/@27.3342,-82.3894,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$3,025,600 – $3,758,675", "arhEligible": true, "arhTier": "official", "arhPlan": "Bermudian", "arhRange": "$3,702,000 – $4,934,000", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Varen", "tbRange": "$3,370K – $4,530K (Benchmark)"}, {"id": 5, "name": "8266 Roseburn Ct (E-7)", "short": "8266 Roseburn", "address": "8266 Roseburn Ct, Sarasota, FL 34240", "mls": "N6146748", "price": 1350000, "size": "0.99 ac (43,039 sf)", "dims": "166 × 188 × 291 × 186 ft", "zoning": "OUE2", "flood": "Zone X", "elev": "33 ft", "hoa": "$655/mo ($3,930 semi-ann.)", "taxes": "$9,957 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "official", "lwhRange": "$3,350,000 – $4,408,500", "jchRange": "$4,186,200 – $6,077,000", "lwhPlan": "Hemingway", "jchPlan": "The Oulina", "coastal": false, "widthFt": 166, "depthFt": 188, "alert": "Rare 0.99-ac golf & lakefront cul-de-sac resale lot inside JCH's flagship Founders Club (developer inventory sold out).", "agent": "Keller Williams Island Life · (941) 254-6467", "satUrl": "https://www.google.com/maps/@27.333,-82.3995,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$3,025,600 – $3,758,675", "arhEligible": true, "arhTier": "official", "arhPlan": "Monte Carlo", "arhRange": "$3,864,750 – $5,182,000", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Varen", "tbRange": "$3,370K – $4,530K (Benchmark)"}, {"id": 6, "name": "2155 Oriole Dr (Lot 27)", "short": "Oriole Dr", "address": "2155 Oriole Dr, Sarasota, FL 34239", "mls": "A4715357", "price": 1549000, "size": "0.33 ac (14,208 sf)", "dims": "120 × 120 ft", "zoning": "RSF1", "flood": "Verify / Inland", "elev": "8 ft", "hoa": "None ($0)", "taxes": "$15,103 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$2,896,000 – $4,550,500", "jchRange": "$3,650,800 – $5,052,000", "lwhPlan": "Mainstay II – 2 Story", "jchPlan": "The Wellington", "coastal": false, "widthFt": 120, "depthFt": 120, "alert": "Walkable West-of-Trail parcel (Southside Village & SMH). JCH offers complimentary site evaluation & Visbeen custom fit prior to contract.", "agent": "RE/MAX Alliance Group · (941) 954-5454", "satUrl": "https://www.google.com/maps/@27.3136,-82.5375,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Palm Bay 2", "nshRange": "$2,804,200 – $3,353,350", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Atwater", "arhRange": "$3,505,150 – $4,529,800", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Caladesi", "tbRange": "$2,770K – $3,470K (Benchmark)"}, {"id": 7, "name": "734 Canal Rd (Lot 31)", "short": "Canal Rd", "address": "734 Canal Rd, Sarasota, FL 34242", "mls": "A4714936", "price": 949000, "size": "0.28 ac (12,229 sf)", "dims": "75 × 140 × 120 × 117 ft", "zoning": "RSF2", "flood": "Zone AE", "elev": "5 ft", "hoa": "$200/yr optional", "taxes": "$8,857 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$3,855,250 – $4,824,000 (coastal $750–$1,000/sf)", "jchRange": "$3,759,400 – $4,462,000 (excl. pilings/demo)", "lwhPlan": "Sapphire – 2 Story", "jchPlan": "The Kylie", "coastal": true, "widthFt": 75, "depthFt": 120, "alert": "Flood Zone AE (Elev. 5 ft) — coastal elevation/pilings & teardown demo excluded from base vertical cost.", "agent": "Judie Berger, Premier Sotheby's · (941) 364-4000", "satUrl": "https://www.google.com/maps/@27.2704,-82.5545,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Capri", "nshRange": "$2,949,400 – $3,782,900 (coastal)", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Sanibel", "arhRange": "$3,542,500 – $4,407,000 (coastal)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Selby", "tbRange": "$1,940K – $2,500K (Benchmark)"}, {"id": 8, "name": "1122 Crescent St (Lot 6)", "short": "Crescent St", "address": "1122 Crescent St, Sarasota, FL 34242", "mls": "A4715512", "price": 4900000, "size": "0.53 ac (23,206 sf)", "dims": "158 ft lagoon waterfront", "zoning": "RMF1", "flood": "Zone AE", "elev": "Lagoon", "hoa": "None ($0)", "taxes": "$20,680 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$7,952,500 – $8,970,000 (coastal $750–$1,000/sf)", "jchRange": "$8,681,600 – $9,627,000 (coastal $800–$1,000/sf)", "lwhPlan": "Passerelle – 2 Story", "jchPlan": "The Oulina", "coastal": true, "widthFt": 125, "depthFt": 180, "alert": "Cash terms; sold $1.7M Aug 2022 → listed $4.9M. Flood Zone AE. Apr 2026 site study explores SFR + duplex or boutique condo.", "agent": "Vlado Konatar, Kona Realty · (941) 718-8293", "satUrl": "https://www.google.com/maps/@27.2461,-82.5321,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$7,413,400 – $8,460,650 (coastal)", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Islander", "arhRange": "$8,165,500 – $9,254,000 (coastal)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Varen", "tbRange": "$6,920K – $8,080K (Benchmark)"}, {"id": 9, "name": "Cassata Rd (Lot 16)", "short": "Cassata L16", "address": "Cassata Rd, Lot 16, Sarasota, FL 34240", "mls": "A4706423", "price": 500000, "size": "4.79 ac", "dims": "Estate equestrian tract", "zoning": "OUE", "flood": "Verify / High", "elev": "52 ft", "hoa": "Casa Di Compagni", "taxes": "$3,533 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$2,250,000 – $3,292,250", "jchRange": "$2,570,600 – $3,951,000", "lwhPlan": "Solstice", "jchPlan": "The Warrina", "coastal": false, "widthFt": 250, "depthFt": 500, "alert": "CONSERVATION EASEMENT: 27,159 sq ft (~0.62 ac) county conservation easement (ORI 2005058856). Verify exact buildable envelope w/ JCH complimentary site evaluation.", "agent": "Echo Belser PA, Coldwell Banker Realty · (941) 907-1033", "satUrl": "https://www.google.com/maps/@27.3344,-82.2918,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Kingfisher 2", "nshRange": "$1,874,000 – $2,475,125", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Atwater", "arhRange": "$2,456,150 – $3,480,800", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Ballast", "tbRange": "$1,650K – $2,310K (Benchmark)"}, {"id": 10, "name": "Groveland Ave (Lots 21 & 22)", "short": "Groveland", "address": "Groveland Ave, Sarasota, FL 34231", "mls": "A4716379", "price": 260000, "size": "0.36 ac (15,598 sf)", "dims": "109 × 144 ft", "zoning": "RSF3", "flood": "Zone X", "elev": "21 ft", "hoa": "None ($0)", "taxes": "$2,733 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "jchEligible": true, "jchTier": "jch-ready", "lwhRange": "$1,450,000 – $2,510,000", "jchRange": "$2,160,800 – $3,428,000", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 109, "depthFt": 144, "alert": "Lowest-cost full-width Zone X, No-HOA buildable double lot — request JCH complimentary site evaluation for footprint optimization.", "agent": "Jay Quigley, Florida Executive Realty · (813) 846-5672", "satUrl": "https://www.google.com/maps/@27.2987,-82.509,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Positano 2", "nshRange": "$1,284,800 – $1,733,150", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Beechwood", "arhRange": "$1,970,450 – $2,866,400", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Cove", "tbRange": "$1,050K – $1,500K (Benchmark)"}, {"id": 11, "name": "2330 Dixie Ave", "short": "Dixie Ave", "address": "2330 Dixie Ave, Sarasota, FL 34234", "mls": "A4714591", "price": 590000, "size": "0.39 ac (16,800 sf)", "dims": "168 × 100 ft", "zoning": "RSF4", "flood": "Zone X", "elev": "28 ft", "hoa": "None ($0)", "taxes": "$1,053 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "jchEligible": true, "jchTier": "infill-tight", "lwhRange": "Verify 100' depth / 5-unit zoning", "jchRange": "Verify 100' depth / 5-unit zoning", "lwhPlan": "Galleon", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 168, "depthFt": 100, "alert": "Advertised w/ conceptual 5-unit apartment plans; verify RSF4 vs. multi-unit zoning before relying on apartment yield.", "agent": "Richard Ivan (941) 800-8891 & David Gustafson (941) 374-9482, Wagner Realty", "satUrl": "https://www.google.com/maps/@27.3581,-82.5321,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": true, "nshTier": "infill-tight", "nshPlan": "Montecito 2", "nshRange": "Verify 100' depth / 5-unit zoning", "arhEligible": true, "arhTier": "infill-tight", "arhPlan": "Marquesa", "arhRange": "Verify 100' depth / 5-unit zoning", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Schooner", "tbRange": "$1,340K – $1,770K (Benchmark)"}, {"id": 12, "name": "2530 Loma Linda St", "short": "Loma Linda", "address": "2530 Loma Linda St, Sarasota, FL 34239", "mls": "A4714227", "price": 350000, "size": "0.12 ac (5,325 sf)", "dims": "50 × 107 ft", "zoning": "RSF4", "flood": "Zone X", "elev": "28 ft", "hoa": "None ($0)", "taxes": "$4,768 (2025)", "buildable": true, "lwhEligible": false, "lwhFitTier": "custom-narrow", "jchEligible": false, "jchTier": "custom-narrow", "lwhRange": "Custom narrow build + demo", "jchRange": "Custom narrow build + demo", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 50, "depthFt": 107, "alert": "50 ft wide teardown — custom narrow/2-story design required (+ demo allowance). Confirm JCH minimum project scope.", "agent": "Rory McDonald, Preferred Shore LLC · (941) 999-1179", "satUrl": "https://www.google.com/maps/@27.3219,-82.5193,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": false, "nshTier": "custom-narrow", "nshPlan": "Montecito 2", "nshRange": "Custom narrow build + demo", "arhEligible": false, "arhTier": "custom-narrow", "arhPlan": "Marquesa", "arhRange": "Custom narrow build + demo", "tbEligible": false, "tbTier": "ineligible", "tbPlan": "Sawgrass", "tbRange": "Private infill teardown (BOYL)"}, {"id": 13, "name": "1703 8th St", "short": "8th St DTN", "address": "1703 8th St, Sarasota, FL 34236", "mls": "A4716312", "price": 600000, "size": "0.18 ac (8,000 sf)", "dims": "80 × 100 ft", "zoning": "DTN (3-story)", "flood": "Zone X", "elev": "18 ft", "hoa": "None ($0)", "taxes": "$5,596 (2026)", "buildable": true, "lwhEligible": false, "lwhFitTier": "custom-narrow", "jchEligible": false, "jchTier": "custom-narrow", "lwhRange": "3-story DTN / assemblage", "jchRange": "3-story DTN / assemblage", "lwhPlan": "Cobalt", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 80, "depthFt": 100, "alert": "CASH ONLY & TENANT-OCCUPIED. DTN zoning allows 3-story urban development; 4 adjacent lots available for assemblage.", "agent": "Beverly Perez / Fine Properties · (941) 323-4600", "satUrl": "https://www.google.com/maps/@27.3433,-82.5363,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": false, "nshTier": "custom-narrow", "nshPlan": "Capri", "nshRange": "3-story DTN / assemblage", "arhEligible": false, "arhTier": "custom-narrow", "arhPlan": "Anna Maria", "arhRange": "3-story DTN / assemblage", "tbEligible": false, "tbTier": "ineligible", "tbPlan": "Sawgrass", "tbRange": "DTN urban assemblage"}, {"id": 14, "name": "4806 Winged Foot Ave", "short": "Tri-Par 55+", "address": "4806 Winged Foot Ave, Sarasota, FL 34234", "mls": "N6146346", "price": 65000, "size": "0.08 ac (3,620 sf)", "dims": "Cleared pad", "zoning": "RMH (55+)", "flood": "Verify", "elev": "16 ft", "hoa": "Tri-Par Estates", "taxes": "$2,548 (2025)", "buildable": false, "lwhEligible": false, "lwhFitTier": "ineligible", "jchEligible": false, "jchTier": "ineligible", "lwhRange": "Not LWH-eligible", "jchRange": "Not JCH-eligible", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 40, "depthFt": 90, "alert": "EXCLUDED FROM CUSTOM HOME BUILDS: RMH 55+ manufactured-home park lot — NOT eligible for John Cannon Homes.", "agent": "Tri-Par Estates / MLS #N6146346", "satUrl": "https://www.google.com/maps/@27.3758,-82.5413,180m/data=!3m1!1e3", "county": "sarasota", "nshEligible": false, "nshTier": "ineligible", "nshPlan": "Positano 2", "nshRange": "Not NSH-eligible", "arhEligible": false, "arhTier": "ineligible", "arhPlan": "Marquesa", "arhRange": "Not ARH-eligible", "tbEligible": false, "tbTier": "ineligible", "tbPlan": "Sawgrass", "tbRange": "Not eligible (55+ RMH)"}, {"id": 15, "name": "1277 43rd St", "short": "43rd St", "address": "1277 43rd St, Sarasota, FL 34234", "mls": "A4715772", "price": 199900, "size": "0.28 ac (12,279 sf)", "dims": "139 × 90 ft", "zoning": "RSF2", "flood": "Zone AE", "elev": "Inland", "hoa": "None ($0)", "taxes": "$1,283 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "jchEligible": true, "jchTier": "infill-tight", "lwhRange": "Check 90' depth setbacks", "jchRange": "Check 90' depth setbacks", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 139, "depthFt": 90, "alert": "Flood Zone AE; shallow 90 ft depth requires custom layout review with JCH before offer.", "agent": "Coldwell Banker Realty", "satUrl": "https://www.google.com/maps/search/?api=1&query=1277+43rd+St,+Sarasota,+FL+34234", "county": "sarasota", "nshEligible": true, "nshTier": "infill-tight", "nshPlan": "Montecito 2", "nshRange": "Check 90' depth setbacks (AE)", "arhEligible": true, "arhTier": "infill-tight", "arhPlan": "Marquesa", "arhRange": "Check 90' depth setbacks (AE)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Sawgrass", "tbRange": "$860K – $1,240K (Benchmark)"}, {"id": 16, "name": "1408 S Shade Ave", "short": "S Shade Ave", "address": "1408 S Shade Ave, Sarasota, FL 34239", "mls": "A4715360", "price": 375000, "size": "0.19 ac (8,094 sf)", "dims": "76 × 106.5 ft", "zoning": "RSF4", "flood": "Zone X", "elev": "Inland", "hoa": "None ($0)", "taxes": "$4,754 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "jchEligible": true, "jchTier": "infill-tight", "lwhRange": "Verify status + tight setbacks", "jchRange": "Verify status + tight setbacks", "lwhPlan": "Cobalt", "jchPlan": "The Everly Showcase", "coastal": false, "widthFt": 76, "depthFt": 106.5, "alert": "STATUS WARNING: realnetflorida.com (Dec 21, 2026) flags SALE PENDING while other portals show Active — confirm before touring.", "agent": "Verify live listing agent (David Liberatore MLS mirror)", "satUrl": "https://www.google.com/maps/search/?api=1&query=1408+S+Shade+Ave,+Sarasota,+FL+34239", "county": "sarasota", "nshEligible": true, "nshTier": "infill-tight", "nshPlan": "Positano 2", "nshRange": "Verify status + tight setbacks", "arhEligible": true, "arhTier": "infill-tight", "arhPlan": "Marquesa", "arhRange": "Verify status + tight setbacks", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Cove", "tbRange": "$1,165K – $1,615K (Benchmark)"}, {"id": 17, "name": "8328 Midnight Pass Rd", "short": "Midnight Pass", "address": "8328 Midnight Pass Rd, Sarasota, FL 34242", "mls": "A4710652", "price": 675000, "size": "0.29 ac (12,795 sf)", "dims": "50 × 270 ft", "zoning": "RSF2", "flood": "Zone AE", "elev": "Lagoon", "hoa": "Verify", "taxes": "$7,282 (2025)", "buildable": true, "lwhEligible": false, "lwhFitTier": "custom-narrow", "jchEligible": false, "jchTier": "custom-narrow", "lwhRange": "Custom narrow coastal + demo", "jchRange": "Custom narrow coastal + demo", "lwhPlan": "Azure", "jchPlan": "The Everly Showcase", "coastal": true, "widthFt": 50, "depthFt": 270, "alert": "Flood Zone AE · Two hurricane-damaged residences (demo required). ADU/guest potential; prelim concepts available. 50' wide coastal narrow lot.", "agent": "Yorkshire International Real Estate · (941) 366-0000", "satUrl": "https://www.google.com/maps/search/?api=1&query=8328+Midnight+Pass+Rd,+Sarasota,+FL+34242", "county": "sarasota", "nshEligible": false, "nshTier": "custom-narrow", "nshPlan": "Capri", "nshRange": "Custom narrow coastal + demo", "arhEligible": false, "arhTier": "custom-narrow", "arhPlan": "Sanibel", "arhRange": "Custom narrow coastal + demo", "tbEligible": false, "tbTier": "ineligible", "tbPlan": "Cove", "tbRange": "50' coastal narrow (BOYL)"}];
+    const MANATEE_LOTS = [{"id": 101, "county": "manatee", "name": "Waterbury Park — Signature Pl", "short": "Waterbury Park", "address": "17809 Signature Pl (off The Masters Ave E of Lorraine Rd), Lakewood Ranch, FL 34202", "mls": "Direct NSH", "price": 450000, "size": "Estate homesite (21-home gated enclave)", "dims": "80–90 ft+ wide · Lake & preserve views", "zoning": "PDMU (Gated)", "flood": "Zone X", "elev": "30 ft", "hoa": "Maint.-included (verify HOA/CDD)", "taxes": "New parcel", "buildable": true, "lwhEligible": false, "lwhFitTier": "nsh-exclusive", "lwhPlan": "Sand Dollar", "lwhRange": "NSH Exclusive Community", "jchEligible": false, "jchTier": "nsh-exclusive", "jchPlan": "The Wellington", "jchRange": "NSH Exclusive Community", "nshEligible": true, "nshTier": "official", "nshPlan": "Seaside 2", "nshRange": "$1,399,990 – $2,150,000+", "arhEligible": false, "arhTier": "nsh-exclusive", "arhPlan": "Lago", "arhRange": "NSH Exclusive (Waterbury Park)", "tbEligible": true, "tbTier": "official", "tbPlan": "Bianca Elite", "tbRange": "$1,817K – $2,599K (Benchmark)", "coastal": false, "widthFt": 85, "depthFt": 140, "alert": "DIRECT NEAL SIGNATURE ENCLAVE: Boutique 21-home gated community — lot allocation estimated; verify live homesite premium & spec availability with NSH.", "agent": "Neal Signature Homes Sales · (941) 254-2585 · nealsignaturehomes.com", "satUrl": "https://www.google.com/maps/@27.3965,-82.3885,180m/data=!3m1!1e3"}, {"id": 102, "county": "manatee", "name": "Tideline — Tideline Cove", "short": "Tideline NW", "address": "1008 Tideline Cove (off 9th Ave NW near Palma Sola Bay), Bradenton, FL 34209", "mls": "Direct NSH", "price": 350000, "size": "Coastal enclave homesites (65–75 ft+ wide)", "dims": "Near Palma Sola Bay & Robinson Preserve", "zoning": "PDR (Coastal Enclave)", "flood": "Verify lot (X/AE)", "elev": "10 ft", "hoa": "Verify HOA (No CDD)", "taxes": "New parcel", "buildable": true, "lwhEligible": false, "lwhFitTier": "nsh-exclusive", "lwhPlan": "Sand Dollar", "lwhRange": "NSH Exclusive Community", "jchEligible": false, "jchTier": "nsh-exclusive", "jchPlan": "The Everly Showcase", "jchRange": "NSH Exclusive Community", "nshEligible": true, "nshTier": "official", "nshPlan": "Ravenna", "nshRange": "$988,990 – $1,680,000+", "arhEligible": false, "arhTier": "nsh-exclusive", "arhPlan": "Beechwood", "arhRange": "NSH Exclusive (Tideline)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Caladesi", "tbRange": "$1,569K – $2,266K (Benchmark)", "coastal": true, "widthFt": 70, "depthFt": 130, "alert": "DIRECT NEAL SIGNATURE ENCLAVE: Lot allocation estimated; verify current homesite premiums & quick-move-in Ravenna/Pebble Beach pricing.", "agent": "Neal Signature Homes Sales · (941) 254-2585 · nealsignaturehomes.com/tideline/", "satUrl": "https://www.google.com/maps/@27.5038,-82.6512,180m/data=!3m1!1e3"}, {"id": 103, "county": "manatee", "name": "15908 Baycross Dr (Lot 105)", "short": "The Lake Club", "address": "15908 Baycross Dr, Lakewood Ranch, FL 34202", "mls": "A4713762", "price": 1395000, "size": "0.99 ac (43,246 sf)", "dims": "266 × 248 ft · Cleared corner estate", "zoning": "PDMU", "flood": "Zone X", "elev": "32 ft", "hoa": "$643/mo ($7,713/yr + $3,329 CDD)", "taxes": "$8,323 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "lwhPlan": "Hemingway", "lwhRange": "$3,434,000 – $4,453,500", "jchEligible": true, "jchTier": "official", "jchPlan": "The Oulina", "jchRange": "$4,231,200 – $6,122,000", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$3,070,600 – $3,803,675", "arhEligible": true, "arhTier": "official", "arhPlan": "Andalucia II", "arhRange": "$4,144,425 – $5,584,600", "tbEligible": true, "tbTier": "official", "tbPlan": "Fullerton", "tbRange": "$2,890K – $3,744K (Benchmark)", "coastal": false, "widthFt": 248, "depthFt": 266, "alert": "RARE 0.99-AC CORNER LOT IN THE LAKE CLUB (Zone X): Approved community for BOTH Lee Wetherington & John Cannon. Verify Lake Club PRC builder roster & $3,329/yr CDD.", "agent": "Michael Saunders & Company · (941) 907-9595", "satUrl": "https://www.google.com/maps/@27.4021,-82.3976,180m/data=!3m1!1e3"}, {"id": 104, "county": "manatee", "name": "18341 Briar Ridge Pl (Lot 7)", "short": "Monarch Acres", "address": "18341 Briar Ridge Pl, Bradenton, FL 34202", "mls": "A4605092", "price": 998000, "size": "0.90 ac (39,204 sf)", "dims": "Flat 0.90-ac estate homesite · Gated", "zoning": "RESI", "flood": "Zone X", "elev": "38 ft", "hoa": "$867/mo ($2,600/qtr)", "taxes": "$1,699 (2023 ref.)", "buildable": true, "lwhEligible": false, "lwhFitTier": "jch-exclusive", "lwhPlan": "Haven", "lwhRange": "Seller-Must-Build w/ JCH", "jchEligible": true, "jchTier": "official", "jchPlan": "The Pindari II", "jchRange": "$3,630,800 – $5,386,000", "nshEligible": false, "nshTier": "jch-exclusive", "nshPlan": "Seaside 2", "nshRange": "Seller-Must-Build w/ JCH", "arhEligible": false, "arhTier": "jch-exclusive", "arhPlan": "Atwater", "arhRange": "Seller-Must-Build w/ JCH", "tbEligible": true, "tbTier": "official", "tbPlan": "Fullerton", "tbRange": "$2,493K – $3,347K (Benchmark)", "coastal": false, "widthFt": 150, "depthFt": 260, "alert": "SELLER-MUST-BUILD / JOHN CANNON EXCLUSIVE: MLS #A4605092 specifically markets this 0.90-ac Monarch Acres homesite for custom construction with John Cannon Homes.", "agent": "Mark Grigoli, Elite Properties LLC / John Cannon Homes · (941) 924-5935", "satUrl": "https://www.google.com/maps/@27.3916,-82.3532,180m/data=!3m1!1e3"}, {"id": 105, "county": "manatee", "name": "11815 River Shores Trl (Lot 102)", "short": "Islands L102", "address": "11815 River Shores Trl, Parrish, FL 34219", "mls": "A4670744", "price": 560000, "size": "0.43 ac (18,731 sf)", "dims": "100 × 187 × 102 ft · Guard-gated river community", "zoning": "PDR", "flood": "Verify / X500-AE", "elev": "14 ft", "hoa": "$602/mo ($4,890 + $2,336/yr)", "taxes": "$3,768 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "lwhPlan": "Solstice III", "lwhRange": "$2,360,000 – $3,260,000", "jchEligible": true, "jchTier": "official", "jchPlan": "The Wellington", "jchRange": "$2,661,800 – $4,063,000", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Kingfisher 2", "nshRange": "$1,934,000 – $2,535,125", "arhEligible": true, "arhTier": "official", "arhPlan": "Novara", "arhRange": "$2,667,875 – $3,772,000", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Selby", "tbRange": "$1,549K – $2,115K (Benchmark)", "coastal": false, "widthFt": 100, "depthFt": 187, "alert": "OFFICIAL LWH & JCH RIVER COMMUNITY: Guard-gated 225-acre private island community with River Lodge & boat ramp. Confirm combined HOA dues ($7,226/yr) & lot flood zone.", "agent": "Fine Properties / The Islands Sales · (941) 776-1729", "satUrl": "https://www.google.com/maps/@27.5262,-82.4316,180m/data=!3m1!1e3"}, {"id": 106, "county": "manatee", "name": "11704 River Shores Trl (Lot 160)", "short": "Islands Waterfront", "address": "11704 River Shores Trl, Parrish, FL 34219", "mls": "A4705146", "price": 1975000, "size": "0.57 ac (24,794 sf)", "dims": "51 × 180 × 103 ft · Waterfront island cul-de-sac", "zoning": "PDR/CH", "flood": "Zone X500", "elev": "12 ft", "hoa": "$595/mo ($7,136/yr)", "taxes": "$3,345 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "official", "lwhPlan": "Turnberry II", "lwhRange": "$3,975,000 – $4,975,000", "jchEligible": true, "jchTier": "official", "jchPlan": "The Pindari II", "jchRange": "$4,607,800 – $6,363,000", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$3,650,600 – $4,383,675", "arhEligible": true, "arhTier": "official", "arhPlan": "Novara", "arhRange": "$4,082,875 – $5,187,000", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Centennial", "tbRange": "$3,396K – $4,208K (Benchmark)", "coastal": true, "widthFt": 103, "depthFt": 180, "alert": "CASH TERMS · DEEP-WATER MANATEE RIVERFRONT (Zone X500): Pie-shaped lot (51' street widening to 103' rear water). Confirm dock permit & guild builder approval.", "agent": "The Islands on the Manatee River / MLS #A4705146 · (941) 776-1729", "satUrl": "https://www.google.com/maps/@27.529,-82.4358,180m/data=!3m1!1e3"}, {"id": 107, "county": "manatee", "name": "7407 226th St E (Lot 81)", "short": "Panther Ridge", "address": "7407 226th St E, Bradenton, FL 34211", "mls": "A4706320", "price": 449900, "size": "1.57 ac (68,389 sf)", "dims": "1.57-ac wooded Grand Oaks estate backing to creek", "zoning": "PDR / Estate", "flood": "Zone X", "elev": "56 ft", "hoa": "$83/mo ($1,000/yr)", "taxes": "$2,160 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Solstice", "lwhRange": "$2,199,900 – $3,074,900", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Warrina", "jchRange": "$2,520,500 – $3,900,900", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Kingfisher 2", "nshRange": "$1,823,900 – $2,425,025", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Atwater", "arhRange": "$2,406,050 – $3,430,700", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Ballast", "tbRange": "$1,601K – $2,259K (Benchmark)", "coastal": false, "widthFt": 200, "depthFt": 340, "alert": "LAST GRAND OAKS HOMESITE IN PANTHER RIDGE (Zone X, Elev. 56 ft, No CDD): Well & septic + tree-clearing allowance needed; FDOT SR-70 widening underway nearby.", "agent": "Coldwell Banker Realty · (941) 739-6670", "satUrl": "https://www.google.com/maps/@27.4368,-82.3095,180m/data=!3m1!1e3"}, {"id": 108, "county": "manatee", "name": "4125 Butte Trl (Lot 290)", "short": "Star Farms LWR", "address": "4125 Butte Trl, Bradenton, FL 34211", "mls": "A4606202", "price": 449900, "size": "0.41 ac (17,908 sf)", "dims": "119.3 × 150 × 54.2 × 150 ft · 119 ft pondfront", "zoning": "RESI", "flood": "Zone X", "elev": "44 ft", "hoa": "$266/mo ($3,186/yr + $3,045 CDD)", "taxes": "$8,151 (2023 ref.)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Sand Dollar", "lwhRange": "$2,094,400 – $2,916,650", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Everly Showcase", "jchRange": "$2,350,700 – $3,617,900", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Palm Bay 2", "nshRange": "$1,705,100 – $2,254,250", "arhEligible": true, "arhTier": "official", "arhPlan": "Grandview", "arhRange": "$2,624,450 – $3,763,500", "tbEligible": true, "tbTier": "official", "tbPlan": "Bianca Elite", "tbRange": "$1,817K – $2,599K (Benchmark)", "coastal": false, "widthFt": 85, "depthFt": 150, "alert": "VERIFY COMMUNITY BUILDER ROSTER: Star Farms is a master-planned LWR village with resort amenities & $3,045/yr CDD — confirm outside custom-builder eligibility prior to offer.", "agent": "Elite Properties LLC / MLS #A4606202", "satUrl": "https://www.google.com/maps/@27.4562,-82.3455,180m/data=!3m1!1e3"}, {"id": 109, "county": "manatee", "name": "7505 274th St E (5-Ac Estate)", "short": "Myakka 5-Ac", "address": "7505 274th St E, Myakka City, FL 34251", "mls": "A4694031", "price": 535000, "size": "5.00 ac (217,800 sf)", "dims": "743.7 × 317.5 ft · Cleared pasture w/ pond access", "zoning": "A (Ag / Res)", "flood": "Zone X", "elev": "62 ft", "hoa": "None ($0 · No CDD)", "taxes": "$3,826 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Haven", "lwhRange": "$2,396,500 – $3,327,250", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Oulina", "jchRange": "$3,371,200 – $5,262,000", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Seaside 2", "nshRange": "$2,048,200 – $2,710,225", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Andalucia II", "arhRange": "$2,491,150 – $3,515,800", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Cabris", "tbRange": "$2,047K – $2,911K (Benchmark)", "coastal": false, "widthFt": 317, "depthFt": 743, "alert": "OLDER AS-IS MOBILE HOME ON SITE (budget ~$15K–$25K removal): Includes mineral rights, pond access, well & septic, NO HOA, NO CDD.", "agent": "Ashley Battle, EXIT King Realty · (941) 497-6060", "satUrl": "https://www.google.com/maps/@27.4235,-82.2265,180m/data=!3m1!1e3"}, {"id": 110, "county": "manatee", "name": "659 Key Royale Dr (Lot 4)", "short": "Key Royale", "address": "659 Key Royale Dr, Holmes Beach, FL 34217", "mls": "A4663623", "price": 3300000, "size": "0.34 ac (15,002 sf)", "dims": "100 × 150 ft · 200 ft waterfront (100' bay + 100' bayou)", "zoning": "R1AA", "flood": "Zone AE", "elev": "5 ft", "hoa": "None ($0)", "taxes": "$31,373 (2024 ref.)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Passerelle – 2 Story", "lwhRange": "$6,352,500 – $7,370,000 (coastal $750–$1,000/sf)", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Oulina", "jchRange": "$7,081,600 – $8,027,000 (coastal)", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$5,813,400 – $6,860,650 (coastal)", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Islander", "arhRange": "$6,565,500 – $7,654,000 (coastal)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Centennial", "tbRange": "$4,721K – $5,533K (Benchmark)", "coastal": true, "widthFt": 100, "depthFt": 150, "alert": "REDUCED $900K · FLOOD ZONE AE (200 FT DEEP WATER): Elevated coastal piling construction & seawall/dock inspection required; verify Holmes Beach R1AA setbacks & height limits.", "agent": "Sato Real Estate · (941) 778-7200", "satUrl": "https://www.google.com/maps/@27.515,-82.7072,180m/data=!3m1!1e3"}, {"id": 111, "county": "manatee", "name": "608 North Shore Dr (Corner)", "short": "608 N Shore", "address": "608 North Shore Dr, Anna Maria, FL 34216", "mls": "A4716836", "price": 1795000, "size": "0.18 ac (~7,840 sf)", "dims": "Corner beach-block lot · Steps to Bean Point", "zoning": "R1 (1–7 Day Rental)", "flood": "Zone AE", "elev": "5 ft", "hoa": "None ($0)", "taxes": "$14,800 est.", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "lwhPlan": "Sapphire – 2 Story", "lwhRange": "$4,701,250 – $5,670,000 (elev. coastal)", "jchEligible": true, "jchTier": "infill-tight", "jchPlan": "The Kylie", "jchRange": "$4,605,400 – $5,308,000 (elev. coastal)", "nshEligible": true, "nshTier": "infill-tight", "nshPlan": "Capri", "nshRange": "$3,795,400 – $4,628,900 (elev. coastal)", "arhEligible": true, "arhTier": "infill-tight", "arhPlan": "Anna Maria", "arhRange": "$4,308,250 – $5,146,000 (coastal)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Centennial", "tbRange": "$3,216K – $4,028K (Benchmark)", "coastal": true, "widthFt": 75, "depthFt": 105, "alert": "NEW LISTING · FLOOD ZONE AE · 1–7 DAY RENTAL ZONE: Elevated coastal piling construction required; verify City of Anna Maria R1 height, setback & impervious limits.", "agent": "Sato Real Estate Inc. · (941) 778-7200", "satUrl": "https://www.google.com/maps/@27.5345,-82.7422,180m/data=!3m1!1e3"}, {"id": 112, "county": "manatee", "name": "250 Gladiolus St (Lot 4)", "short": "Gladiolus AMI", "address": "250 Gladiolus St, Anna Maria, FL 34216", "mls": "A4716001", "price": 1499000, "size": "0.20 ac (8,586 sf)", "dims": "85 × 100 ft · Cleared island homesite", "zoning": "R1", "flood": "Zone AE", "elev": "5 ft", "hoa": "None ($0)", "taxes": "$14,068 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "infill-tight", "lwhPlan": "Sapphire – 2 Story", "lwhRange": "$4,405,250 – $5,374,000 (elev. coastal)", "jchEligible": true, "jchTier": "infill-tight", "jchPlan": "The Kylie", "jchRange": "$4,309,400 – $5,012,000 (elev. coastal)", "nshEligible": true, "nshTier": "infill-tight", "nshPlan": "Capri", "nshRange": "$3,499,400 – $4,332,900 (elev. coastal)", "arhEligible": true, "arhTier": "infill-tight", "arhPlan": "Anna Maria", "arhRange": "$4,012,250 – $4,850,000 (coastal)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Centennial", "tbRange": "$2,920K – $3,732K (Benchmark)", "coastal": true, "widthFt": 85, "depthFt": 100, "alert": "FLOOD ZONE AE · 85×100 FT ISLAND PARCEL: Elevated pilings & FEMA Base Flood Elevation compliance required; verify City of Anna Maria lot-coverage rules.", "agent": "MLS #A4716001 · White Whale / Turner Group feed", "satUrl": "https://www.google.com/maps/@27.5268,-82.7355,180m/data=!3m1!1e3"}, {"id": 113, "county": "manatee", "name": "2807 Avenue C (Ilexhurst)", "short": "Holmes Beach", "address": "2807 Avenue C, Holmes Beach, FL 34217", "mls": "A4712807", "price": 850000, "size": "0.37 ac (15,960 sf)", "dims": "Oversized 0.37-ac island parcel (15,960 sf)", "zoning": "R1 / Island Res.", "flood": "Zone AE", "elev": "5 ft", "hoa": "None ($0)", "taxes": "$9,200 est.", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Sapphire – 2 Story", "lwhRange": "$3,756,250 – $4,725,000 (elev. coastal)", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Kylie", "jchRange": "$3,660,400 – $4,363,000 (elev. coastal)", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Ravello", "nshRange": "$3,058,600 – $3,978,850 (elev. coastal)", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Sanibel", "arhRange": "$3,443,500 – $4,308,000 (coastal)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Centennial", "tbRange": "$2,271K – $3,083K (Benchmark)", "coastal": true, "widthFt": 105, "depthFt": 152, "alert": "FLOOD ZONE AE · VERIFY WETLAND / BUILDABLE FOOTPRINT: Rare oversized 15,960 sf Holmes Beach parcel at $850K — obtain survey & City of Holmes Beach zoning verification first.", "agent": "Wagner Realty / Corcoran MLS #A4712807 · (941) 761-3100", "satUrl": "https://www.google.com/maps/@27.4955,-82.7128,180m/data=!3m1!1e3"}, {"id": 114, "county": "manatee", "name": "408 31st St NW (Lot 2)", "short": "Manatee Riverfront", "address": "408 31st St NW, Bradenton, FL 34205", "mls": "A4691000", "price": 1875000, "size": "0.91 ac (39,600 sf)", "dims": "120 × 330 ft · Direct Manatee Riverfront w/ concrete seawall", "zoning": "R1", "flood": "Zone AE", "elev": "6 ft", "hoa": "None ($0)", "taxes": "$16,200 est.", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Hemingway", "lwhRange": "$4,933,500 – $5,953,000 (riverfront)", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Oulina", "jchRange": "$5,656,600 – $6,602,000 (riverfront)", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Monterey 2", "nshRange": "$4,388,400 – $5,435,650 (riverfront)", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Novara", "arhRange": "$4,886,250 – $5,890,000 (riverfront)", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Centennial", "tbRange": "$3,296K – $4,108K (Benchmark)", "coastal": true, "widthFt": 120, "depthFt": 330, "alert": "FLOOD ZONE AE · CONCRETE SEAWALL IN PLACE: Verify teardown/demo cost if existing structure remains & confirm seawall/dock permitting with City of Bradenton.", "agent": "Starz Real Estate / Compass MLS #A4691000", "satUrl": "https://www.google.com/maps/@27.5015,-82.593,180m/data=!3m1!1e3"}, {"id": 115, "county": "manatee", "name": "6915 9th Ave NW (Lot 4)", "short": "Bonaire Bayou", "address": "6915 9th Ave NW, Bradenton, FL 34209", "mls": "A4712945", "price": 599900, "size": "0.24 ac (10,454 sf)", "dims": "87 × 120 ft · Saltwater canal w/ wood dock", "zoning": "RSF4.5/C", "flood": "Zone AE", "elev": "5 ft", "hoa": "None ($0)", "taxes": "$2,671 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Sapphire", "lwhRange": "$2,165,900 – $2,948,900", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Everly Showcase", "jchRange": "$2,500,700 – $3,767,900", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Ravenna", "nshRange": "$1,801,500 – $2,327,200", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Beechwood", "arhRange": "$2,310,350 – $3,206,300", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Caladesi", "tbRange": "$1,819K – $2,516K (Benchmark)", "coastal": true, "widthFt": 87, "depthFt": 120, "alert": "FLOOD ZONE AE · OWNER FINANCING AVAILABLE: Saltwater canal with existing wood dock & NO HOA. Verify bridge clearance to Manatee River & FEMA elevation specs.", "agent": "Keller Williams On the Water · (941) 729-7400", "satUrl": "https://www.google.com/maps/@27.505,-82.6305,180m/data=!3m1!1e3"}, {"id": 116, "county": "manatee", "name": "7812 20th Pl W (Lot 13)", "short": "Palma Sola Grande", "address": "7812 20th Pl W, Bradenton, FL 34209", "mls": "A4715557", "price": 332500, "size": "0.20 ac (8,835 sf)", "dims": "80.3 × 110 ft · Gated enclave, OUT OF FLOOD PLAIN", "zoning": "RSF-4.5", "flood": "Zone X", "elev": "16 ft", "hoa": "$407/mo (No CDD)", "taxes": "$4,400 (2025)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Azure", "lwhRange": "$1,522,500 – $2,117,500", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Everly Showcase", "jchRange": "$2,233,300 – $3,500,500", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Positano 2", "nshRange": "$1,357,300 – $1,805,650", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Easton III", "arhRange": "$1,811,950 – $2,586,900", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Selby", "tbRange": "$1,322K – $1,887K (Benchmark)", "coastal": false, "widthFt": 80, "depthFt": 110, "alert": "FLOOD ZONE X (OUT OF FLOOD PLAIN) · NO CDD · DEVELOPER APPROVAL: Bring your own approved builder (subject to developer ARC approval). Additional lots available on 20th Pl W ($325K–$399K).", "agent": "Coldwell Banker Realty · (941) 366-8070", "satUrl": "https://www.google.com/maps/@27.4795,-82.6392,180m/data=!3m1!1e3"}, {"id": 117, "county": "manatee", "name": "4308 14th Ave E (Braden River)", "short": "Braden River", "address": "4308 14th Ave E, Bradenton, FL 34208", "mls": "A4716787", "price": 295000, "size": "0.29 ac (12,632 sf)", "dims": "170 ft brackish Braden River frontage · Dock permit pulled", "zoning": "R1B (City)", "flood": "Zone AE / X", "elev": "10 ft", "hoa": "$39/mo ($467/yr)", "taxes": "$2,808 (2026)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Azure", "lwhRange": "$1,485,000 – $2,080,000", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Everly Showcase", "jchRange": "$2,195,800 – $3,463,000", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Positano 2", "nshRange": "$1,319,800 – $1,768,150", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Easton III", "arhRange": "$1,774,450 – $2,549,400", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Caladesi", "tbRange": "$1,514K – $2,211K (Benchmark)", "coastal": true, "widthFt": 95, "depthFt": 135, "alert": "NEW LISTING · CASH TERMS · SPLIT ZONE AE / X: Dock permitting already pulled; City of Bradenton confirmed buildability — verify exact BFE & dock transferability.", "agent": "Coldwell Banker / KW Coastal Living · (941) 248-2083", "satUrl": "https://www.google.com/maps/@27.4848,-82.5178,180m/data=!3m1!1e3"}, {"id": 118, "county": "manatee", "name": "107 Tillett Pl (Lot 10)", "short": "Terra Ceia Island", "address": "107 Tillett Pl, Terra Ceia, FL 34250", "mls": "TB8395873", "price": 529000, "size": "2.89 ac (125,910 sf)", "dims": "520 × 243 × 513 × 240 ft · Pond + private HOA boat ramp/dock", "zoning": "PD-R", "flood": "Zone AE", "elev": "6 ft", "hoa": "$42/mo ($500/yr incl. boat ramp)", "taxes": "$2,834 (2024 ref.)", "buildable": true, "lwhEligible": true, "lwhFitTier": "lwh-ready", "lwhPlan": "Haven", "lwhRange": "$2,390,500 – $3,321,250", "jchEligible": true, "jchTier": "jch-ready", "jchPlan": "The Pindari II", "jchRange": "$3,161,800 – $4,917,000", "nshEligible": true, "nshTier": "nsh-ready", "nshPlan": "Seaside 2", "nshRange": "$2,042,200 – $2,704,225", "arhEligible": true, "arhTier": "arh-ready", "arhPlan": "Islander", "arhRange": "$2,485,150 – $3,509,800", "tbEligible": false, "tbTier": "community-alt", "tbPlan": "Caladesi", "tbRange": "$1,748K – $2,445K (Benchmark)", "coastal": true, "widthFt": 240, "depthFt": 513, "alert": "FLOOD ZONE AE · PRIVATE BOAT RAMP & DOCK ($500/YR HOA): Elevated construction recommended (Zone AE); right-of-first-refusal & deeded private gravel road easement — verify HOA docs.", "agent": "Stofel & Associates Realty · (727) 350-0373", "satUrl": "https://www.google.com/maps/@27.5815,-82.575,180m/data=!3m1!1e3"}];
+    let activeCounty = "sarasota";
+    let lotFilter = "buildable";
+    const getLots = () => activeCounty === "manatee" ? MANATEE_LOTS : SARASOTA_LOTS;
     const $ = id => document.getElementById(id);
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-    const themeBtn = $("btn-theme");
-    function setTheme(t) { document.documentElement.setAttribute("data-theme", t); themeBtn.textContent = t === "dark" ? "Light" : "Dark"; try { localStorage.setItem("cmp_theme", t); } catch(e) {} }
-    try { const s = localStorage.getItem("cmp_theme"); if (s) setTheme(s); } catch(e) {}
-    themeBtn.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+    // Dark mode
+    const tBtn = $("btn-theme");
+    function setTheme(t) { document.documentElement.setAttribute("data-theme", t); tBtn.textContent = t === "dark" ? "Light" : "Dark"; try { localStorage.setItem("cmp_theme", t); } catch(e) {} }
+    try { const s = localStorage.getItem("cmp_theme"); if (s === "dark" || s === "light") setTheme(s); } catch(e) {}
+    tBtn.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    const TIERS = {
-      low:   { lwh: 500,  jch: 600  },
-      mid:   { lwh: 675,  jch: 775  },
-      high:  { lwh: 850,  jch: 950  },
-      ultra: { lwh: 1000, jch: 1000 }
+    const RATES = {
+      lwh: { name: "Lee Wetherington", cls: "lwh", low: 400, mid: 500, high: 650, href: "wetherington_signature_homes_website.html", time: "10–14 mo", note: "BOYL + Gracewater/Wild Blue" },
+      jch: { name: "John Cannon", cls: "jch", low: 600, mid: 750, high: 1000, href: "john_cannon_homes_website.html", time: "14–22 mo", note: "100% Custom × Visbeen" },
+      nsh: { name: "Neal Signature", cls: "nsh", low: 375, mid: 450, high: 550, href: "neal_signature_homes_website.html", time: "8–12 mo", note: "PureStyle + Waterscapes Pool" },
+      arh: { name: "AR Homes®", cls: "arh", low: 475, mid: 575, high: 750, href: "arthur_rutenberg_homes_website.html", time: "12–16 mo", note: "Nelson Homes (5× Nat. Winner)" },
+      tb:  { name: "Toll Brothers", cls: "tb", low: 325, mid: 425, high: 550, href: "toll_brothers_homes_website.html", time: "10–14 mo", note: "Gated Community Benchmark*" }
     };
 
-    $("cmp-lot").innerHTML = LOTS.map(l => `<option value="${l.id}">${esc(l.name)} — ${fmt(l.price)} (${l.buildable ? "Buildable" : "55+ Excl."})</option>`).join("");
-    $("cmp-lot").value = "2"; // Hi Hat Ranch — official approved for BOTH builders!
-
-    function closestPlan(arr, targetSf) {
-      return arr.reduce((best, p) => Math.abs(p.living - targetSf) < Math.abs(best.living - targetSf) ? p : best, arr[0]);
+    function populateCalcSelect() {
+      const lots = getLots();
+      $("calc-lot-lbl").textContent = activeCounty === "manatee" ? "1. Select Manatee County Lot (18)" : "1. Select Sarasota County Lot (17)";
+      $("calc-lot").innerHTML = lots.map(l => `<option value="${l.id}">${esc(l.name)} — ${fmt(l.price)} (${esc(l.size)})</option>`).join("");
+      $("calc-lot").value = activeCounty === "manatee" ? String(lots[0].id) : "2";
     }
 
-    function updateCmp() {
-      const lot = LOTS.find(l => l.id === Number($("cmp-lot").value)) || LOTS[0];
-      const sf = Number($("cmp-sf").value);
-      const t = TIERS[$("cmp-tier").value];
-      const allow = ["a-pool","a-site","a-well","a-demo","a-pilings"].reduce((a, id) => a + ($(id).checked ? Number($(id).value) : 0), 0);
-      $("cmp-sf-lbl").textContent = sf.toLocaleString() + " sq ft";
+    function updateCalc() {
+      const lots = getLots();
+      const lot = lots.find(l => l.id === Number($("calc-lot").value)) || lots[0];
+      const sf = Number($("calc-sf").value);
+      $("calc-sf-lbl").textContent = sf.toLocaleString() + " sq ft";
+      const tier = $("calc-tier").value;
+      const allow = ["opt-pool","opt-site","opt-well","opt-demo","opt-pilings"].reduce((a,id) => a + ($(id).checked ? Number($(id).value) : 0), 0);
 
-      const lwhBuild = sf * t.lwh, jchBuild = sf * t.jch;
-      const lwhTot = lot.price + lwhBuild + allow, jchTot = lot.price + jchBuild + allow;
-      const maxTot = Math.max(lwhTot, jchTot, 1);
-
-      $("lwh-total").textContent = fmt(lwhTot);
-      $("lwh-lot").textContent = fmt(lot.price);
-      $("lwh-build-lbl").textContent = `Vertical Build (${sf.toLocaleString()} sf × $${t.lwh})`;
-      $("lwh-build").textContent = fmt(lwhBuild);
-      $("lwh-allow").textContent = fmt(allow);
-      $("lwh-bar").style.width = ((lwhTot / maxTot) * 100).toFixed(1) + "%";
-      const lp = closestPlan(LWH_PLANS, sf);
-      $("lwh-match").textContent = `${lp.name} (${lp.living.toLocaleString()} sf · ${lp.beds} bd / ${lp.baths} ba)`;
-
-      $("jch-total").textContent = fmt(jchTot);
-      $("jch-lot").textContent = fmt(lot.price);
-      $("jch-build-lbl").textContent = `Vertical Build (${sf.toLocaleString()} sf × $${t.jch})`;
-      $("jch-build").textContent = fmt(jchBuild);
-      $("jch-allow").textContent = fmt(allow);
-      $("jch-bar").style.width = ((jchTot / maxTot) * 100).toFixed(1) + "%";
-      $("jch-close").textContent = `${fmt(jchTot*0.02)}–${fmt(jchTot*0.05)} (2%–5%) · 10–16 mo`;
-      const jp = closestPlan(JCH_PLANS, sf);
-      $("jch-match").textContent = `${jp.name} (${jp.living.toLocaleString()} sf · ${jp.beds} bd / ${jp.baths} ba)`;
-
-      const setBadge = (el, ok, tier) => {
-        if (!lot.buildable) { el.className = "tag tag-bad"; el.textContent = "55+ Excl."; }
-        else if (tier === "official") { el.className = "tag tag-gold"; el.textContent = "Official / Signature"; }
-        else if (ok) { el.className = "tag tag-ok"; el.textContent = "Eligible"; }
-        else { el.className = "tag tag-warn"; el.textContent = "Narrow / Urban"; }
-      };
-      setBadge($("lwh-elig-badge"), lot.lwhEligible, lot.lwhFitTier);
-      setBadge($("jch-elig-badge"), lot.jchEligible, lot.jchTier);
-
-      const diff = jchTot - lwhTot;
-      $("cmp-delta").innerHTML = !lot.buildable
-        ? `<strong style="color:var(--bad);">Note:</strong> ${esc(lot.name)} is RMH (55+ manufactured-home park) — neither LWH nor JCH builds here.`
-        : diff === 0
-          ? `<strong>Tie on Estimated Total (${fmt(lwhTot)}):</strong> At this ultra-custom $1,000/sf tier, compare JCH&rsquo;s <strong>10–16 mo</strong> timeline &amp; Visbeen alliance vs. LWH&rsquo;s <strong>2-yr warranty</strong> &amp; zero layout-edit fees.`
-          : `<strong>Estimated Spread:</strong> Lee Wetherington Homes projects <strong>${fmt(Math.abs(diff))} lower</strong> on base vertical build at this tier (<strong>$${t.lwh}/sf</strong> vs. <strong>$${t.jch}/sf</strong>), while John Cannon Homes publishes a faster <strong>10–16 mo</strong> schedule vs. <strong>18–20 mo</strong>.`;
+      $("five-calc-cards").innerHTML = Object.entries(RATES).map(([k, b]) => {
+        const rate = b[tier];
+        const build = sf * rate;
+        const total = lot.price + build + allow;
+        const plan = lot[k + "Plan"] || "Custom Plan";
+        const elig = lot[k + "Eligible"];
+        const badge = !lot.buildable ? '<span class="tag tag-bad">55+ Excl.</span>'
+          : (k === "tb" ? '<span class="tag tag-info">Community Benchmark</span>'
+          : (elig ? '<span class="tag tag-ok">Eligible</span>' : '<span class="tag tag-warn">Custom Review</span>'));
+        return `<article class="b-card ${b.cls}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-family:var(--serif);font-size:16px;color:var(--navy);">${esc(b.name)}</strong>
+            ${badge}
+          </div>
+          <div class="b-total">${fmt(total)}</div>
+          <div style="font-size:11.5px;color:var(--muted);">${esc(b.note)}</div>
+          <div class="b-line"><span>Lot Price</span><strong>${fmt(lot.price)}</strong></div>
+          <div class="b-line"><span>Build (${sf.toLocaleString()} sf × $${rate})</span><strong>${fmt(build)}</strong></div>
+          <div class="b-line"><span>Allowances</span><strong>${fmt(allow)}</strong></div>
+          <div class="b-line"><span>Matched Plan</span><strong style="text-align:right;">${esc(plan)}</strong></div>
+          <div class="b-line" style="border:0;"><span>Est. Timeline</span><strong>${esc(b.time)}</strong></div>
+          <a class="btn-sm btn-gold county-carry-link" style="text-align:center;margin-top:auto;" href="${b.href}?county=${activeCounty}">Open ${esc(b.name)} &rarr;</a>
+        </article>`;
+      }).join("");
     }
-    ["cmp-lot","cmp-sf","cmp-tier","a-pool","a-site","a-well","a-demo","a-pilings"].forEach(id => $(id).addEventListener("input", updateCmp));
 
-    let lf = "buildable";
     function renderLots() {
+      const lots = getLots();
       const q = $("lot-q").value.trim().toLowerCase();
       const sort = $("lot-sort").value;
-      let list = LOTS.filter(l => {
-        if (lf === "buildable" && !l.buildable) return false;
-        if (lf === "both-official" && !(l.lwhFitTier === "official" || l.jchTier === "official")) return false;
-        if (lf === "full-fit" && !(l.lwhFitTier === "official" || l.lwhFitTier === "lwh-ready")) return false;
-        if (lf === "zonex" && !String(l.flood).toLowerCase().includes("zone x")) return false;
-        if (lf === "nohoa" && !String(l.hoa).toLowerCase().startsWith("none")) return false;
-        if (lf === "narrow" && l.lwhFitTier !== "custom-narrow") return false;
-        if (q && !(l.name + " " + l.mls + " " + l.alert + " " + l.lwhPlan + " " + l.jchPlan + " " + l.zoning + " " + l.hoa).toLowerCase().includes(q)) return false;
+      $("lf-buildable").textContent = `Buildable (${lots.filter(l=>l.buildable).length})`;
+      $("lf-all").textContent = `All Tracked (${lots.length})`;
+      $("lf-zonex").textContent = `Flood Zone X (${lots.filter(l=>String(l.flood).toLowerCase().includes("zone x")).length})`;
+      $("lf-nohoa").textContent = `No HOA (${lots.filter(l=>String(l.hoa).toLowerCase().startsWith("none")).length})`;
+      $("lf-coastal").textContent = `Coastal / Waterfront (${lots.filter(l=>l.coastal).length})`;
+
+      let list = lots.filter(l => {
+        if (lotFilter === "buildable" && !l.buildable) return false;
+        if (lotFilter === "zonex" && !String(l.flood).toLowerCase().includes("zone x")) return false;
+        if (lotFilter === "nohoa" && !String(l.hoa).toLowerCase().startsWith("none")) return false;
+        if (lotFilter === "coastal" && !l.coastal) return false;
+        if (q && !(l.name + " " + l.address + " " + l.mls + " " + l.zoning + " " + (l.alert||"")).toLowerCase().includes(q)) return false;
         return true;
       });
       list.sort((a,b) => sort === "price-asc" ? a.price - b.price : (sort === "price-desc" ? b.price - a.price : a.name.localeCompare(b.name)));
-      $("lot-count").textContent = `Showing ${list.length} of ${LOTS.length} Sarasota parcels`;
-      $("lots-tbody").innerHTML = list.map(l => {
-        const pick = !l.buildable ? '<span class="tag tag-bad">Excluded</span>'
-          : (l.id === 1 ? '<span class="tag tag-lwh">LWH Exclusive</span>'
-          : (l.id === 2 ? '<span class="tag tag-gold">Tie — Both Official</span>'
-          : (l.id === 4 || l.id === 5 ? '<span class="tag tag-jch">JCH Heritage (Both OK)</span>'
-          : (l.id === 8 ? '<span class="tag tag-gold">Custom Coastal (Both)</span>'
-          : (l.lwhEligible ? '<span class="tag tag-ok">Both Eligible</span>' : '<span class="tag tag-warn">Custom Narrow</span>')))));
-        return `<tr>
-          <td><strong>${esc(l.name)}</strong><br><span class="mono" style="color:var(--muted);">${esc(l.mls)}</span> · <a href="${esc(l.satUrl)}" target="_blank" rel="noopener noreferrer">Map &nearr;</a></td>
-          <td class="num"><strong>${fmt(l.price)}</strong></td>
-          <td>${esc(l.size)}<br><span style="color:var(--muted);font-size:11.5px;">${esc(l.dims)} · ${esc(l.zoning)} / ${esc(l.flood)}<br>HOA: ${esc(l.hoa)}</span></td>
-          <td><span class="tag ${l.lwhFitTier==='official'?'tag-gold':(l.lwhEligible?'tag-lwh':'tag-warn')}">${esc(l.lwhFitTier)}</span><br><strong>${esc(l.lwhPlan)}</strong><br><span style="font-size:11.5px;color:var(--muted);">${esc(l.lwhRange)}</span></td>
-          <td><span class="tag ${l.jchTier==='official'?'tag-gold':(l.jchEligible?'tag-jch':'tag-warn')}">${esc(l.jchTier)}</span><br><strong>${esc(l.jchPlan)}</strong><br><span style="font-size:11.5px;color:var(--muted);">${esc(l.jchRange)}</span></td>
-          <td>${pick}${l.alert ? `<div style="font-size:11.2px;color:var(--muted);margin-top:4px;">${esc(l.alert)}</div>` : ""}</td>
-        </tr>`;
-      }).join("");
-    }
-    $("lot-filters").addEventListener("click", e => {
-      const b = e.target.closest("[data-f]"); if (!b) return;
-      lf = b.dataset.f;
-      $("lot-filters").querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
-      renderLots();
-    });
-    ["lot-q","lot-sort"].forEach(id => $(id).addEventListener("input", renderLots));
+      $("lot-count").textContent = `Showing ${list.length} of ${lots.length} ${activeCounty === "manatee" ? "Manatee County" : "Sarasota County"} lots`;
 
-    updateCmp(); renderLots();
+      $("lots-tbody").innerHTML = list.map(l => `
+        <tr>
+          <td><strong>${esc(l.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(l.address)} &middot; ${esc(l.mls)}</div>${l.alert ? `<div style="font-size:11px;color:var(--warn);margin-top:3px;">${esc(l.alert)}</div>` : ""}</td>
+          <td><strong>${fmt(l.price)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(l.size)} (${esc(l.dims)})</div></td>
+          <td><span class="tag ${String(l.flood).includes('Zone X') ? 'tag-ok' : 'tag-warn'}">${esc(l.flood)}</span><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">HOA: ${esc(l.hoa)}</div></td>
+          <td><strong>${esc(l.lwhPlan)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.lwhRange)}</div></td>
+          <td><strong>${esc(l.jchPlan)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.jchRange)}</div></td>
+          <td><strong>${esc(l.nshPlan)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.nshRange)}</div></td>
+          <td><strong>${esc(l.arhPlan)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.arhRange)}</div></td>
+          <td><strong>${esc(l.tbPlan)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.tbRange)}</div></td>
+          <td><button type="button" class="btn-sm btn-gold" data-pick-lot="${l.id}">Compare 5-Way</button></td>
+        </tr>`).join("");
+    }
+
+    function setCounty(c, skipHistory) {
+      activeCounty = c === "manatee" ? "manatee" : "sarasota";
+      try { localStorage.setItem("sb_county", activeCounty); } catch(e) {}
+      if (!skipHistory) {
+        try { const u = new URL(window.location.href); u.searchParams.set("county", activeCounty); history.replaceState(null, "", u.toString()); } catch(e) {}
+      }
+      document.querySelectorAll("[data-county-btn]").forEach(b => b.classList.toggle("active", b.dataset.countyBtn === activeCounty));
+      document.querySelectorAll(".county-carry-link").forEach(a => {
+        const parts = a.getAttribute("href").split("#");
+        const base = parts[0].split("?")[0];
+        a.setAttribute("href", `${base}?county=${activeCounty}${parts[1] ? "#" + parts[1] : ""}`);
+      });
+      $("matrix-eyebrow").textContent = activeCounty === "manatee" ? "Manatee County · 18 Active Buildable Lots" : "Sarasota County · 17 Tracked Lots (16 Buildable)";
+      $("matrix-heading").textContent = activeCounty === "manatee" ? "All 18 Manatee County Lots × 5-Builder Fit Matrix" : "All 17 Sarasota County Lots × 5-Builder Fit Matrix";
+      populateCalcSelect();
+      updateCalc();
+      renderLots();
+    }
+
+    document.querySelectorAll("[data-county-btn]").forEach(b => b.addEventListener("click", () => setCounty(b.dataset.countyBtn)));
+    ["calc-lot","calc-sf","calc-tier","opt-pool","opt-site","opt-well","opt-demo","opt-pilings"].forEach(id => $(id).addEventListener("input", updateCalc));
+    $("lot-filters").addEventListener("click", e => { const b = e.target.closest("[data-lf]"); if (!b) return; lotFilter = b.dataset.lf; $("lot-filters").querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b)); renderLots(); });
+    ["lot-q","lot-sort"].forEach(id => $(id).addEventListener("input", renderLots));
+    $("lots-tbody").addEventListener("click", e => { const b = e.target.closest("[data-pick-lot]"); if (!b) return; $("calc-lot").value = b.dataset.pickLot; updateCalc(); $("five-calc").scrollIntoView({ behavior: "smooth" }); });
+
+    const initC = new URLSearchParams(window.location.search).get("county") || (function(){ try { return localStorage.getItem("sb_county"); } catch(e){ return null; } })() || "sarasota";
+    setCounty(initC, true);
   </script>
 </body>
 </html>

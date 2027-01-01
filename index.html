@@ -1,85 +1,523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e2238'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23e0be85' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
-  <title>Sarasota Custom Home &amp; Buildable Lots Portal — Sarasota Build Inc.</title>
-  <meta name="description" content="Complete Sarasota, FL vacant buildable lots portal paired with Lee Wetherington Homes (Wetherington Signature Homes) and John Cannon Homes — interactive maps, floor plans, cost calculators, and side-by-side comparisons.">
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20' fill='%230d1d26' stroke='%23c49a52' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23e8c68e' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarasota &amp; Manatee Custom Home &amp; Lots Portal — 5 Luxury Builders</title>
+  <meta name="description" content="Bi-county Sarasota &amp; Manatee custom home and land intelligence portal featuring Lee Wetherington Homes, John Cannon Homes, Neal Signature Homes, AR Homes by Arthur Rutenberg, and Toll Brothers, plus 35 live residential lots, 5-builder calculator, GPS maps, and category-exclusive advertising windows." />
   <style>
-    :root { --bg:#faf8f4; --surface:#fff; --navy:#0e2238; --gold:#9e7540; --ink:#22303e; --muted:#5a6878; --border:#e0d8cb; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
-    header { background:linear-gradient(135deg,#0e2238 0%,#153447 55%,#1d4e4f 100%); color:#fff; padding:56px 22px 46px; }
-    .wrap { max-width:1100px; margin:0 auto; }
-    .kicker { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#e6c592; font-weight:700; margin-bottom:10px; }
-    h1 { font-family:Georgia,"Palatino Linotype",serif; font-size:clamp(28px,4.2vw,44px); margin:0 0 12px; line-height:1.12; }
-    header p { max-width:720px; color:#dce6ef; margin:0; font-size:16px; }
-    main { padding:42px 22px 64px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
-    .card { display:flex; flex-direction:column; gap:8px; background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:10px; padding:22px; text-decoration:none; color:inherit; box-shadow:0 2px 10px rgba(14,34,56,.06); transition:transform .15s,box-shadow .15s; }
-    .card:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(14,34,56,.11); }
-    .card.gold { border-top-color:var(--gold); }
-    .card.jch { border-top-color:#1d4e4f; }
-    .tag { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); }
-    .card h2 { font-family:Georgia,serif; font-size:21px; color:var(--navy); margin:0; }
-    .card p { font-size:13.5px; color:var(--muted); margin:0; flex:1; }
-    .go { font-size:13px; font-weight:700; color:var(--navy); margin-top:6px; }
-    footer { border-top:1px solid var(--border); padding:24px 22px; font-size:12px; color:var(--muted); text-align:center; }
+    :root {
+      --bg: #faf9f6; --surface: #ffffff; --surface-soft: #f4f1ea;
+      --ink: #132229; --muted: #55656d; --border: #dfd8cb;
+      --gold: #a67c4e; --gold-dark: #825e36; --gold-soft: #f4ece0;
+      --ok: #1d6b47; --ok-bg: #e8f4ee;
+      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .hero {
+      background: linear-gradient(135deg, #0d1d26 0%, #173441 55%, #1d3c47 100%);
+      color: #fff; padding: 38px 20px 36px; border-bottom: 3px solid var(--gold);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
+    .brand-svg { width: 52px; height: 52px; flex-shrink: 0; }
+    .kicker { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #e8c68e; font-weight: 700; margin-bottom: 4px; }
+    h1 { font-family: var(--serif); font-size: clamp(26px, 4vw, 40px); margin: 0 0 8px; line-height: 1.12; }
+    .lead { max-width: 800px; color: #d5e2e8; margin: 0 0 20px; font-size: 15px; }
+
+    /* 2 Separate County Buttons */
+    .county-box {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;
+    }
+    .county-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ebc98e; }
+    .county-btn {
+      appearance: none; cursor: pointer; border-radius: 999px;
+      padding: 9px 20px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em;
+      border: 1.5px solid rgba(255,255,255,0.42); background: rgba(255,255,255,0.08); color: #fff;
+      transition: all 0.15s ease;
+    }
+    .county-btn:hover { border-color: #ebc98e; background: rgba(235, 201, 142, 0.2); transform: translateY(-1px); }
+    .county-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.28); }
+    .county-status { font-size: 12.5px; color: #d5e2e8; margin-left: auto; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 10px 13px; }
+    .kpi-v { font-family: var(--serif); font-size: 20px; font-weight: 700; color: #fff; }
+    .kpi-l { font-size: 11px; color: #c4d6de; }
+
+    main { padding: 34px 20px 60px; }
+    .sec-title { font-family: var(--serif); font-size: 24px; margin: 0 0 6px; color: var(--ink); }
+    .sec-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 38px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 9px;
+      box-shadow: 0 4px 16px rgba(19,34,41,0.05); transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 26px rgba(19,34,41,0.1); }
+    .card.featured { border-top: 3px solid var(--gold); }
+    .badge { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-dark); }
+    .badge.green { background: var(--ok-bg); color: var(--ok); }
+    .badge.dark { background: #132229; color: #ecc791; }
+    h2 { font-family: var(--serif); font-size: 19px; margin: 0; color: var(--ink); }
+    .card p { margin: 0; font-size: 13.2px; color: var(--muted); flex: 1; }
+    .cta { font-size: 13px; font-weight: 700; color: var(--gold-dark); margin-top: 4px; }
+
+    /* Advertising Windows Showcase & Fees */
+    .ad-section {
+      background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--gold);
+      border-radius: 12px; padding: 26px; margin-bottom: 38px; box-shadow: 0 8px 28px rgba(19,34,41,0.06);
+    }
+    .ad-leaderboard {
+      background: linear-gradient(90deg, #132229 0%, #1f3c48 100%); color: #fff;
+      border: 2px dashed #c49a52; border-radius: 10px; padding: 18px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 18px;
+    }
+    .ad-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+    @media (max-width: 860px) { .ad-grid-3 { grid-template-columns: 1fr; } }
+    .ad-window {
+      background: var(--surface-soft); border: 1.5px dashed #b9ab94; border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ad-window:hover { border-style: solid; border-color: var(--gold); background: #fff; }
+    .ad-price-tag { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); }
+    .ad-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0 20px; }
+    .ad-table th, .ad-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .ad-table th { background: var(--surface-soft); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+    .ad-calc-box {
+      background: #132229; color: #eef4f6; border-radius: 10px; padding: 18px 20px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: center;
+    }
+    @media (max-width: 760px) { .ad-calc-box { grid-template-columns: 1fr; } }
+    .ad-calc-box select, .ad-calc-box input { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; font-size: 13px; }
+    .ad-calc-box select option { color: #132229; background: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; border: 0; text-decoration: none; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+    /* Brand Identity Preview */
+    .brand-showcase {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; margin-bottom: 30px;
+    }
+    .logo-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 20px; align-items: center; }
+    @media (max-width: 820px) { .logo-grid { grid-template-columns: 1fr; } }
+    .logo-grid img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+
+    footer { text-align: center; padding: 24px 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
-  <header>
+  <header class="hero">
     <div class="wrap">
-      <div class="kicker">Sarasota Build Inc. · Compiled December 30–31, 2026</div>
-      <h1>Sarasota Custom Home &amp; Buildable Lots Portal</h1>
-      <p>Complete Sarasota, FL vacant buildable lots inventory (16 buildable / 17 tracked) matched side-by-side with <strong>Lee Wetherington Homes</strong> (<em>Wetherington Signature Homes</em>) and <strong>John Cannon Homes</strong>.</p>
-    </div>
-  </header>
-  <main>
-    <div class="wrap">
-      <div class="grid">
-        <a class="card gold" href="sarasota_builders_lots_comparison.html">
-          <span class="tag">Start Here · Head-to-Head</span>
-          <h2>LWH vs. John Cannon Comparison</h2>
-          <p>Side-by-side builder matrix, live dual-builder cost calculator, all 17 lots matched to both builders, and decision guide.</p>
-          <span class="go">Open Comparison &rarr;</span>
-        </a>
-        <a class="card" href="wetherington_signature_homes_website.html">
-          <span class="tag">FL #CGC018525 · 25 Plans</span>
-          <h2>Wetherington Signature Homes</h2>
-          <p>45+ yr legacy, 400+ awards, 16-member team, Wetherington Way, 25 floor plans (10 PDFs), interactive GPS map &amp; cost calculator.</p>
-          <span class="go">Open LWH Portal &rarr;</span>
-        </a>
-        <a class="card jch" href="john_cannon_homes_website.html">
-          <span class="tag">FL #CGCA18551 · 20 Models</span>
-          <h2>John Cannon Homes</h2>
-          <p>2,500+ homes, 35 straight Best Builder wins, Visbeen Architects alliance, 20 models, GPS map &amp; fixed-fee cost calculator.</p>
-          <span class="go">Open John Cannon Portal &rarr;</span>
-        </a>
-        <a class="card" href="sarasota_master_printable.html">
-          <span class="tag">Print / Save as PDF</span>
-          <h2>Master Printable Dossier</h2>
-          <p>Clean print-optimized edition uniting builder guide, all 25 LWH plans, all 17 lot records, 4K drone videos &amp; county GIS tools.</p>
-          <span class="go">Open Printable Edition &rarr;</span>
-        </a>
-        <a class="card" href="sarasota_aerial_media.html">
-          <span class="tag">Photos, 3D &amp; 4K Drone</span>
-          <h2>Combined Aerial Media Hub</h2>
-          <p>Google Satellite, Earth 3D, Street View, 12 verified 4K drone &amp; model videos, and 4 Sarasota County GIS parcel tools.</p>
-          <span class="go">Open Aerial Hub &rarr;</span>
-        </a>
-        <a class="card" href="sarasota_lots_map.html">
-          <span class="tag">True-Scale GPS</span>
-          <h2>Interactive Sarasota Lots Map</h2>
-          <p>Standalone zoom/pan GPS map with 14 pinned parcels, price/all-in labels, filters, and 3 pending-pin cards.</p>
-          <span class="go">Open Interactive Map &rarr;</span>
-        </a>
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <svg class="brand-svg" viewBox="0 0 64 64" role="img" aria-label="Suncoast Custom Collective Logo">
+            <polygon points="20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20" fill="#0d1d26" stroke="#c49a52" stroke-width="2.5"/>
+            <polyline points="16,32 32,17 48,32" fill="none" stroke="#c49a52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="36" x2="50" y2="36" stroke="#c49a52" stroke-width="1.6"/>
+            <path d="M16 44 Q24 38 32 44 T48 44" fill="none" stroke="#e8c68e" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="kicker">Sarasota Build Inc. &middot; Suncoast Custom Collective &middot; Bi-County Portal</div>
+            <h1>Sarasota &amp; Manatee Custom Home &amp; Lots Portal</h1>
+          </div>
+        </div>
+        <a href="#advertising" class="btn btn-gold">Lease an Ad Window ($350–$2,400/mo)</a>
+      </div>
+
+      <p class="lead">
+        Compare <strong>5 premier Southwest Florida luxury builders</strong> (Lee Wetherington Homes, John Cannon Homes, Neal Signature Homes, AR Homes&reg; by Arthur Rutenberg &amp; Toll Brothers) paired live with all <strong>35 tracked residential lots</strong> across Sarasota County &amp; Manatee County — updated automatically every Saturday.
+      </p>
+
+      <!-- 2 Separate County Buttons -->
+      <div class="county-box" role="region" aria-label="County selection">
+        <span class="county-label">Choose County Inventory:</span>
+        <button type="button" class="county-btn active" data-county-btn="sarasota">Sarasota County (17 Lots)</button>
+        <button type="button" class="county-btn" data-county-btn="manatee">Manatee County (18 Lots)</button>
+        <span class="county-status" id="hero-county-status">Active: Sarasota County · 16 buildable lots + 1 excluded 55+ RMH · $199.9K–$4.90M</span>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi"><div class="kpi-v">5 Builders</div><div class="kpi-l">Wetherington · Cannon · Neal · AR · Toll</div></div>
+        <div class="kpi"><div class="kpi-v">98+ Plans</div><div class="kpi-l">Verified Floor Plans &amp; Models</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpi-lots">17 Lots</div><div class="kpi-l" id="kpi-lots-sub">Sarasota County Active Feed</div></div>
+        <div class="kpi"><div class="kpi-v" id="kpi-range">$199.9K–$4.9M</div><div class="kpi-l">Active Buildable Land Range</div></div>
+        <div class="kpi"><div class="kpi-v">Weekly Sat.</div><div class="kpi-l">Automated Lots &amp; Pricing Sync</div></div>
       </div>
     </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== 5 CUSTOM BUILDER PORTALS ==================== -->
+    <h2 class="sec-title">1. Dedicated Luxury Builder Portals (All 5 Builders)</h2>
+    <p class="sec-sub">Each builder portal includes verified floor plans, active communities, build process, leadership, FAQs, live cost calculator, interactive Sarasota + Manatee GPS maps, and county GIS tools.</p>
+    <div class="grid">
+      <a class="card featured county-carry-link" href="sarasota_builders_lots_comparison.html">
+        <span class="badge dark">Start Here &middot; 5-Way Live Compare</span>
+        <h2>5-Builder Head-to-Head Comparison</h2>
+        <p>Compare Lee Wetherington, John Cannon, Neal Signature, AR Homes&reg; &amp; Toll Brothers side-by-side with a live 5-way all-in calculator and filterable Sarasota + Manatee lot matrix.</p>
+        <span class="cta">Open 5-Builder Comparison &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="wetherington_signature_homes_website.html">
+        <span class="badge">FL #CGC018525 &middot; $400–$650/sf</span>
+        <h2>Lee Wetherington Homes Portal</h2>
+        <p>20 models &amp; plans (2,079–4,884 sf), 45+ years heritage, Gracewater &amp; Wild Blue communities, Design Studio, live calculator, Sarasota &amp; Manatee GPS map + 35 lots.</p>
+        <span class="cta">Open Lee Wetherington Portal &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="john_cannon_homes_website.html">
+        <span class="badge">FL #CGCA18551 &middot; $600–$1,000/sf</span>
+        <h2>John Cannon Homes Portal</h2>
+        <p>20 luxury custom plans (3,168–6,159 sf), Visbeen Architects design partnership, Founders Club &amp; Hi Hat Ranch, live calculator, Sarasota &amp; Manatee GPS map + 35 lots.</p>
+        <span class="cta">Open John Cannon Portal &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="neal_signature_homes_website.html">
+        <span class="badge green">New &middot; FL #CBC1257901 &middot; $375–$550/sf</span>
+        <h2>Neal Signature Homes Portal</h2>
+        <p>18 semi-custom plans (2,421–4,189 sf), Charlene Neal PureStyle Design Studio, in-house Waterscapes Pools, Waterbury Park / Tideline / Riviera Dunes + Sarasota &amp; Manatee lots.</p>
+        <span class="cta">Open Neal Signature Portal &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="arthur_rutenberg_homes_website.html">
+        <span class="badge green">New &middot; FL #CRC1330225 &middot; $475–$750/sf</span>
+        <h2>AR Homes&reg; by Arthur Rutenberg</h2>
+        <p>Nelson Homes, Inc. (5&times; National Builder of the Year) &middot; 18 customizable plans (2,265–5,237 sf), Wild Blue, Lake Club &amp; The Islands on the Manatee River + 35 bi-county lots.</p>
+        <span class="cta">Open AR Homes&reg; Portal &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="toll_brothers_homes_website.html">
+        <span class="badge green">New &middot; FL #CBC1252212 &middot; NYSE: TOL</span>
+        <h2>Toll Brothers Luxury Portal</h2>
+        <p>22 verified models (1,886–5,779+ sf) across Monterey at Lakewood Ranch (Ardenna, Shearwater, Egret &amp; Sandhill), The Isles at Lakewood Ranch (Manatee) &amp; Oakbend Wellen Park.</p>
+        <span class="cta">Open Toll Brothers Portal &rarr;</span>
+      </a>
+    </div>
+
+    <!-- ==================== LAND, MAPS & PRINTABLE TOOLS ==================== -->
+    <h2 class="sec-title">2. Bi-County Land Maps, Aerial Media &amp; Printable Dossier</h2>
+    <p class="sec-sub">Every map, aerial gallery, and printable report switches seamlessly between Sarasota County (17 lots) and Manatee County (18 lots).</p>
+    <div class="grid">
+      <a class="card county-carry-link" href="sarasota_lots_map.html">
+        <span class="badge">Interactive Dual-County GPS</span>
+        <h2>Standalone Sarasota &amp; Manatee GPS Map</h2>
+        <p>True-scale coastline, Siesta Key, Anna Maria Island, Manatee River, I-75/SR-64/SR-70 roads, category filters, zoom/pan controls, and instant parcel inspector.</p>
+        <span class="cta">Launch Dual-County Map &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="sarasota_aerial_media.html">
+        <span class="badge">Photos &amp; 4K Drone</span>
+        <h2>Aerial Photography &amp; 4K Video Hub</h2>
+        <p>All 17 Sarasota &amp; 18 Manatee lot photo feeds, 4K drone neighborhood flyovers, and official Sarasota County &amp; Manatee County GIS parcel viewers.</p>
+        <span class="cta">Open Aerial Media Hub &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="sarasota_master_printable.html">
+        <span class="badge">Print / Save PDF</span>
+        <h2>Master Bi-County &amp; 5-Builder Dossier</h2>
+        <p>Print-ready briefing book covering all 5 builders' floor plans + full Sarasota County &amp; Manatee County lot dossiers, alerts, HOA/CDD tables &amp; GIS checklists.</p>
+        <span class="cta">Open Printable Dossier &rarr;</span>
+      </a>
+
+      <a class="card county-carry-link" href="sarasota_lots_website.html">
+        <span class="badge">All-In-One Classic</span>
+        <h2>Classic Sarasota &amp; Manatee Lots Portal</h2>
+        <p>Streamlined single-page land research hub with dual-county switcher, embedded GPS map, aerial cards, cost calculator, and 5-builder directory.</p>
+        <span class="cta">Open Classic Lots Portal &rarr;</span>
+      </a>
+    </div>
+
+    <!-- ==================== SPONSORED ADVERTISING WINDOWS & FEES ==================== -->
+    <section id="advertising" class="ad-section" aria-label="Advertising Windows and Rate Card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px;">Direct Sponsorships &middot; High-Net-Worth Custom Home Audience</div>
+          <h2 class="sec-title" style="margin:0;">Sponsored Advertising Windows &amp; Advertising Fees</h2>
+          <p class="sec-sub" style="margin:4px 0 0;">Reach active Sarasota &amp; Manatee County land buyers and $1M–$8M+ custom-home clients directly on our home page, 5 builder portals, calculators &amp; GPS maps. <strong>Category-Exclusive slots available.</strong></p>
+        </div>
+        <span class="badge dark">2027 Launch Rate Card &middot; No Middleman</span>
+      </div>
+
+      <!-- LIVE AD WINDOW 1: HERO LEADERBOARD -->
+      <div class="ad-leaderboard">
+        <div>
+          <span class="badge" style="background:rgba(196,154,82,0.22);color:#f0cf93;margin-bottom:6px;">Window 1 &middot; Top Home Page Leaderboard (728&times;90 / Full-Width Spotlight) &middot; AVAILABLE</span>
+          <h3 style="font-family:var(--serif);font-size:21px;margin:4px 0;color:#fff;">Your Luxury Brand Here — Exclusive Premier Home Page Sponsor</h3>
+          <p style="margin:0;font-size:13px;color:#cddce3;">Prime above-the-fold banner across the Portal Home Page &amp; 5-Builder Comparison. Ideal for Private Banks, Jumbo Construction Lenders, Coastal Insurance Brokers, or Luxury Pool Builders.</p>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:var(--serif);font-size:26px;font-weight:700;color:#f0cf93;">$1,500<span style="font-size:13px;font-weight:400;color:#d5e2e8;">/mo</span></div>
+          <div style="font-size:11.5px;color:#b8cdd6;margin-bottom:8px;">$4,050/qtr (10% off) &middot; $14,400/yr (20% off)</div>
+          <button type="button" class="btn btn-gold" onclick="selectAdTier('leaderboard')">Lease Window 1 &darr;</button>
+        </div>
+      </div>
+
+      <!-- LIVE AD WINDOWS 2, 3, 4 -->
+      <div class="ad-grid-3">
+        <div class="ad-window">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge">Window 2 &middot; Featured Partner Card</span>
+            <span style="font-size:11px;font-weight:700;color:var(--ok);">3 Slots Open</span>
+          </div>
+          <div class="ad-price-tag">$850 / month</div>
+          <h3 style="font-family:var(--serif);font-size:16.5px;margin:0;">Custom Pool, Marine Seawall or Architectural Showroom</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);flex:1;">Displayed in the partner showcase across the Home Page + all 5 Builder Portals (Wetherington, Cannon, Neal, AR Homes, Toll Brothers). Includes logo, 40-word pitch, phone &amp; direct link.</p>
+          <div style="font-size:11.5px;color:var(--muted);">Quarterly: <strong>$2,295</strong> &middot; Annual: <strong>$8,160</strong></div>
+          <button type="button" class="btn btn-outline" onclick="selectAdTier('featured')">Select Window 2</button>
+        </div>
+
+        <div class="ad-window">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge">Window 3 &middot; Calculator &amp; Lot Sponsor</span>
+            <span style="font-size:11px;font-weight:700;color:var(--ok);">2 Slots Open</span>
+          </div>
+          <div class="ad-price-tag">$650 / month</div>
+          <h3 style="font-family:var(--serif);font-size:16.5px;margin:0;">Construction-to-Perm Lender, Flood Insurance or Title Attorney</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);flex:1;">High-intent placement positioned next to our All-In Cost Calculators &amp; FEMA Flood Zone badges right when buyers calculate financing, insurance &amp; closing costs.</p>
+          <div style="font-size:11.5px;color:var(--muted);">Quarterly: <strong>$1,755</strong> &middot; Annual: <strong>$6,240</strong></div>
+          <button type="button" class="btn btn-outline" onclick="selectAdTier('calculator')">Select Window 3</button>
+        </div>
+
+        <div class="ad-window">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge">Window 4 &middot; County Map &amp; Directory</span>
+            <span style="font-size:11px;font-weight:700;color:var(--ok);">6 Slots Open</span>
+          </div>
+          <div class="ad-price-tag">$350 / mo <span style="font-size:12px;font-weight:500;color:var(--muted);">(1 County)</span></div>
+          <h3 style="font-family:var(--serif);font-size:16.5px;margin:0;">Surveyor, Impact Windows, Smart-Home AV, Solar or Landscaping</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);flex:1;">Geo-targeted placement in either Sarasota County or Manatee County map &amp; aerial pages — upgrade to Bi-County Bundle for <strong>$550/mo</strong> (saves $150/mo).</p>
+          <div style="font-size:11.5px;color:var(--muted);">Bi-County Bundle: <strong>$550/mo</strong> &middot; Annual: <strong>$5,280</strong></div>
+          <button type="button" class="btn btn-outline" onclick="selectAdTier('county')">Select Window 4</button>
+        </div>
+      </div>
+
+      <!-- FULL ADVERTISING FEE SCHEDULE TABLE -->
+      <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px;">Published 2027 Advertising Window Fee Schedule</h3>
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Advertising Window Tier</th>
+              <th>Placements Included</th>
+              <th>Monthly Fee</th>
+              <th>Quarterly (-10%)</th>
+              <th>Annual (-20%)</th>
+              <th>Category Exclusivity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Window 1: Hero Leaderboard Spotlight</strong></td>
+              <td>Home Page top banner + 5-Builder Compare header</td>
+              <td><strong>$1,500 / mo</strong></td>
+              <td>$4,050 / qtr</td>
+              <td>$14,400 / yr</td>
+              <td>Included (100% Exclusive)</td>
+            </tr>
+            <tr>
+              <td><strong>Window 2: Featured Partner Card</strong></td>
+              <td>Home Page + all 5 Builder Portal partner strips</td>
+              <td><strong>$850 / mo</strong></td>
+              <td>$2,295 / qtr</td>
+              <td>$8,160 / yr</td>
+              <td>+$250/mo add-on</td>
+            </tr>
+            <tr>
+              <td><strong>Window 3: Calculator &amp; Lot Sponsor</strong></td>
+              <td>Next to Cost Calculators &amp; FEMA Flood/Loan lines</td>
+              <td><strong>$650 / mo</strong></td>
+              <td>$1,755 / qtr</td>
+              <td>$6,240 / yr</td>
+              <td>+$200/mo add-on</td>
+            </tr>
+            <tr>
+              <td><strong>Window 4A: Single-County Directory Tile</strong></td>
+              <td>Sarasota OR Manatee Map &amp; Aerial Media pages</td>
+              <td><strong>$350 / mo</strong></td>
+              <td>$945 / qtr</td>
+              <td>$3,360 / yr</td>
+              <td>+$150/mo add-on</td>
+            </tr>
+            <tr>
+              <td><strong>Window 4B: Bi-County Directory Bundle</strong></td>
+              <td>BOTH Sarasota &amp; Manatee Map &amp; Aerial pages</td>
+              <td><strong>$550 / mo</strong></td>
+              <td>$1,485 / qtr</td>
+              <td>$5,280 / yr</td>
+              <td>+$200/mo add-on</td>
+            </tr>
+            <tr style="background:var(--gold-soft);">
+              <td><strong>Tier 5: Bi-County Category Takeover</strong></td>
+              <td>ALL 11 Portal Pages + Printable PDF Dossier footer</td>
+              <td><strong>$2,400 / mo</strong></td>
+              <td>$6,480 / qtr</td>
+              <td>$22,800 / yr</td>
+              <td>100% Category Lockout</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:-10px 0 18px;">
+        <strong>Founding Advertiser Launch Offer:</strong> First 5 founding partners receive <strong>25% off their first 90 days</strong> plus complimentary custom banner design ($250 value) when executing a 6-month or 12-month Advertising Window Lease Agreement. All sponsored placements display a clear FTC-compliant "Sponsored Partner" label.
+      </p>
+
+      <!-- INTERACTIVE AD LEASE CALCULATOR & INQUIRY GENERATOR -->
+      <div class="ad-calc-box">
+        <div style="display:grid;gap:10px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#ebc98e;">Instant Ad Window Lease Quote &amp; Reservation</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label for="ad-tier" style="display:block;font-size:11px;color:#c9dbe2;margin-bottom:4px;">Select Ad Window Tier</label>
+              <select id="ad-tier">
+                <option value="leaderboard" data-mo="1500" data-ex="0">Window 1: Hero Leaderboard ($1,500/mo)</option>
+                <option value="featured" data-mo="850" data-ex="250" selected>Window 2: Featured Partner ($850/mo)</option>
+                <option value="calculator" data-mo="650" data-ex="200">Window 3: Calculator Sponsor ($650/mo)</option>
+                <option value="county" data-mo="350" data-ex="150">Window 4A: Single-County Tile ($350/mo)</option>
+                <option value="bicounty" data-mo="550" data-ex="200">Window 4B: Bi-County Bundle ($550/mo)</option>
+                <option value="takeover" data-mo="2400" data-ex="0">Tier 5: Bi-County Takeover ($2,400/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="ad-term" style="display:block;font-size:11px;color:#c9dbe2;margin-bottom:4px;">Lease Term</label>
+              <select id="ad-term">
+                <option value="1" data-disc="0">Month-to-Month (Standard)</option>
+                <option value="3" data-disc="0.10" selected>Quarterly — 3 Months (Save 10%)</option>
+                <option value="12" data-disc="0.20">Annual — 12 Months (Save 20%)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="ad-excl" style="width:auto;"> Add Category Exclusivity Lockout</label>
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="ad-founder" style="width:auto;"> Apply Founding Partner 25% First-Quarter Promo</label>
+          </div>
+          <input id="ad-company" type="text" placeholder="Your Company Name &amp; Business Category (e.g., Gulfside Pools — Pool Builder)" />
+        </div>
+        <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(235,201,142,0.35);border-radius:8px;padding:15px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#ebc98e;font-weight:700;">Estimated Lease Fee</div>
+          <div id="ad-quote-mo" style="font-family:var(--serif);font-size:28px;font-weight:700;color:#fff;margin:2px 0;">$765 / mo</div>
+          <div id="ad-quote-total" style="font-size:12.5px;color:#d2e2e8;margin-bottom:12px;">Term Total (3 months): $2,295</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="btn-copy-ad-io">Copy Insertion Order Draft</button>
+          </div>
+          <div id="ad-copy-status" style="font-size:11.5px;color:#7ee2b0;min-height:16px;margin-top:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALTERNATE BRAND NAMES & LOGO CONCEPTS ==================== -->
+    <section class="brand-showcase" aria-label="Alternate Project Brand Names and Logos">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px;">Bi-County Brand Identity Options</div>
+      <h2 class="sec-title" style="margin:0 0 6px;">Alternate Project Names &amp; Custom Logo Designs</h2>
+      <p class="sec-sub">Because the portal now covers both <strong>Sarasota County</strong> and <strong>Manatee County</strong> across 5 luxury builders, here are top rebrand concepts — led by <strong>Suncoast Custom Collective</strong>:</p>
+      <div class="logo-grid">
+        <img src="assets/logo_suncoast_custom_collective.jpg" alt="Suncoast Custom Collective Flagship Emblem Logo" />
+        <img src="assets/logo_concepts_sheet.jpg" alt="Four Alternate Brand Names and Logos: Suncoast Lot & Build, Gulfcoast Custom Collective, Bay & Key Build Studio, Sarasota-Manatee Estates Hub" />
+      </div>
+    </section>
   </main>
+
   <footer>
-    Data compiled from Stellar MLS / brokerage feeds, Sarasota County GIS, lwhomes.com, and johncannonhomes.com. Verify all pricing, statuses, easements, taxes, HOAs, and specs independently prior to contract.
+    Sarasota Build Inc. &middot; Suncoast Custom Collective &middot; Sarasota &amp; Manatee County Custom Home &amp; Lots Portal.<br/>
+    All prices, lot statuses, builder incentives, taxes, HOAs, CDDs &amp; plans must be independently verified prior to contract.
   </footer>
+
+  <script>
+    const COUNTY_META = {
+      sarasota: {
+        status: "Active: Sarasota County · 16 buildable lots + 1 excluded 55+ RMH · $199.9K–$4.90M",
+        lots: "17 Lots",
+        sub: "Sarasota County Active Feed",
+        range: "$199.9K–$4.9M"
+      },
+      manatee: {
+        status: "Active: Manatee County · 18 buildable GPS-pinned lots (Bradenton, LWR, Parrish, AMI, Terra Ceia) · $139K–$2.99M",
+        lots: "18 Lots",
+        sub: "Manatee County Active Feed",
+        range: "$139K–$2.99M"
+      }
+    };
+
+    function setCounty(c, skipHistory) {
+      const county = c === "manatee" ? "manatee" : "sarasota";
+      try { localStorage.setItem("sb_county", county); } catch(e) {}
+      if (!skipHistory) {
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("county", county);
+          history.replaceState(null, "", u.toString());
+        } catch(e) {}
+      }
+      document.querySelectorAll("[data-county-btn]").forEach(b => b.classList.toggle("active", b.dataset.countyBtn === county));
+      const m = COUNTY_META[county];
+      document.getElementById("hero-county-status").textContent = m.status;
+      document.getElementById("kpi-lots").textContent = m.lots;
+      document.getElementById("kpi-lots-sub").textContent = m.sub;
+      document.getElementById("kpi-range").textContent = m.range;
+      document.querySelectorAll(".county-carry-link").forEach(a => {
+        const raw = a.getAttribute("href");
+        const parts = raw.split("#");
+        const base = parts[0].split("?")[0];
+        const hash = parts[1] ? "#" + parts[1] : "";
+        a.setAttribute("href", `${base}?county=${county}${hash}`);
+      });
+    }
+
+    document.querySelectorAll("[data-county-btn]").forEach(btn => {
+      btn.addEventListener("click", () => setCounty(btn.dataset.countyBtn));
+    });
+
+    function selectAdTier(val) {
+      document.getElementById("ad-tier").value = val;
+      updateAdCalc();
+      document.getElementById("ad-tier").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function updateAdCalc() {
+      const tierEl = document.getElementById("ad-tier");
+      const opt = tierEl.options[tierEl.selectedIndex];
+      const baseMo = Number(opt.dataset.mo);
+      const exFee = document.getElementById("ad-excl").checked ? Number(opt.dataset.ex) : 0;
+      const termEl = document.getElementById("ad-term");
+      const months = Number(termEl.value);
+      const disc = Number(termEl.options[termEl.selectedIndex].dataset.disc);
+      const founder = document.getElementById("ad-founder").checked;
+      let effMo = (baseMo + exFee) * (1 - disc);
+      let total = effMo * months;
+      if (founder) {
+        const promoMonths = Math.min(3, months);
+        total = (effMo * 0.75 * promoMonths) + (effMo * (months - promoMonths));
+        effMo = total / months;
+      }
+      document.getElementById("ad-quote-mo").textContent = "$" + Math.round(effMo).toLocaleString("en-US") + " / mo";
+      document.getElementById("ad-quote-total").textContent = `Term Total (${months} ${months===1?"month":"months"}): $${Math.round(total).toLocaleString("en-US")}` + (exFee ? ` (incl. $${exFee}/mo exclusivity)` : "");
+      return { tierText: opt.text, months, effMo: Math.round(effMo), total: Math.round(total) };
+    }
+
+    ["ad-tier","ad-term","ad-excl","ad-founder"].forEach(id => document.getElementById(id).addEventListener("input", updateAdCalc));
+    document.getElementById("btn-copy-ad-io").addEventListener("click", () => {
+      const q = updateAdCalc();
+      const co = document.getElementById("ad-company").value.trim() || "[Company Name & Category]";
+      const txt = `SARASOTA BUILD INC. — ADVERTISING WINDOW INSERTION ORDER INQUIRY\nCompany / Category: ${co}\nSelected Placement: ${q.tierText}\nLease Term: ${q.months} month(s)\nCategory Exclusivity: ${document.getElementById("ad-excl").checked ? "Yes" : "Standard"}\nFounding Partner Promo: ${document.getElementById("ad-founder").checked ? "Yes (25% off first 90 days)" : "No"}\nEstimated Effective Rate: $${q.effMo.toLocaleString()}/mo ($${q.total.toLocaleString()} term total)\n\nPlease send the formal Website Advertising Window Lease Agreement & creative upload specs.`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => {
+        document.getElementById("ad-copy-status").textContent = "Insertion Order inquiry copied to clipboard!";
+        setTimeout(() => document.getElementById("ad-copy-status").textContent = "", 3500);
+      });
+    });
+
+    const initCounty = new URLSearchParams(window.location.search).get("county") || (function(){ try { return localStorage.getItem("sb_county"); } catch(e){ return null; } })() || "sarasota";
+    setCounty(initCounty, true);
+    updateAdCalc();
+  </script>
 </body>
 </html>
