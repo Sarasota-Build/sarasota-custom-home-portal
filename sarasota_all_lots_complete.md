@@ -1,10 +1,10 @@
 # Complete MLS & Public-Record Inventory — All 17 Available Sarasota, FL Building Lots
 
-*Compiled December 30, 2026 from Stellar MLS / brokerage feeds, Sarasota County GIS, and [lwhomes.com](https://lwhomes.com/). Prices, status, and fees change daily—confirm directly with each listing agent before touring or submitting an offer.*
+*Compiled January 2, 2027 from Stellar MLS / brokerage feeds, Sarasota County GIS, and [lwhomes.com](https://lwhomes.com/). Prices, status, and fees change daily—confirm directly with each listing agent before touring or submitting an offer.*
 
 > [!WARNING]
 > **Key Status, Easement & Discrepancy Alerts**
-> - **1408 S Shade Ave (`#A4715360`):** One feed (`realnetflorida.com`, Dec 21, 2026) flags **Sale Pending** while other portals show Active — confirm status first.
+> - **1408 S Shade Ave (`#A4715360`):** Status is **Sale Pending** (*Under contract - accepting backup offers*, \$375,000 listed Dec 7, 2026).
 > - **Cassata Rd, Lot 16 (`#A4706423`):** Subject to a **27,159 sq ft (~0.62 ac) county conservation easement** (`ORI 2005058856`).
 > - **9255 Swaying Branch Rd (`#A4555642`):** Marketed as **"Lot 1"** by one builder vs. **Lot 14** on MLS/Zillow/LandSearch; HOA **\$341/mo** on MLS vs. **\$2,300/qtr** (~\$767/mo) in LWH FAQ; CDOM **1,452 days**.
 > - **1703 8th St (`#A4716312`):** **Cash only** · **Tenant-occupied** (*Do Not Contact Tenants; Listing Agent Must Accompany*).
@@ -28,7 +28,7 @@
 | 10 | **8328 Midnight Pass Rd, Lot 22** (34242) | `#A4710652` | **\$675,000** | 0.29 ac (`50×270`, 50 ft lag.) | `RSF2` · **Zone AE** | None · \$7,282 ('25) | Yorkshire Intl. `(941) 366-0000` |
 | 11 | **Groveland Ave, Lots 21 & 22** (34231) | `#A4716379` | **\$260,000** | 0.36 ac (`109×144`) | `RSF3` · **Zone X** | None · \$2,733 ('25) | Jay Quigley / FL Exec. `(813) 846-5672` |
 | 12 | **1277 43rd St** (34234) | `#A4715772` | **\$199,900** | 0.28 ac (`139×90`) | `RSF2` · **Zone AE** | None · \$1,283 ('26) | Coldwell Banker Realty |
-| 13 | **1408 S Shade Ave, Lot 95** (34239) | `#A4715360` | **\$375,000** | 0.19 ac (`76×106.5`) | `RSF4` · **Zone X** | None · \$4,754 ('26) | Verify live status (Pending flag) |
+| 13 | **1408 S Shade Ave, Lot 95** (34239) | `#A4715360` | **\$375,000** | 0.19 ac (`76×106.5`) | `RSF4` · **Zone X** | None · \$4,754 ('26) | **Sale Pending** (Accepting Backup Offers) |
 | 14 | **2530 Loma Linda St, Lot 7** (34239) | `#A4714227` | **\$350,000** | 0.12 ac (`50×107`) | `RSF4` · **Zone X** | None · \$4,768 ('25) | Rory McDonald, Pref. Shore `(941) 999-1179` |
 | 15 | **2330 Dixie Ave, Lot 1** (34234) | `#A4714591` | **\$590,000** | 0.39 ac (`168×100`) | `RSF4` · **Zone X** | None · \$1,053 ('25) | Richard Ivan / David Gustafson, Wagner `(941) 800-8891` |
 | 16 | **1703 8th St, Lot 3** (34236) | `#A4716312` | **\$600,000** | 0.18 ac (`80×100`) | `DTN` · **Zone X** | None · \$5,596 ('26) | Beverly Perez, Fine Prop. `(941) 323-4600` |
@@ -152,7 +152,7 @@
 - **Listing Office:** Coldwell Banker Realty · [Zillow (9 photos)](https://www.zillow.com/homedetails/1277-43rd-St-Sarasota-FL-34234/99845279_zpid/) · [Coldwell Banker](https://www.coldwellbankerhomes.com/fl/sarasota/1277-43rd-st/pid_75059650/) · [Google Maps](https://www.google.com/maps/search/?api=1&query=1277+43rd+St+Sarasota+FL+34234)
 
 ### 13. 1408 S Shade Ave, Lot 95 (Sarasota, FL 34239) — MLS `#A4715360`
-- **Price / Status:** **\$375,000** (`\$46/sf`) · Listed `12/07/2026` · **⚠️ Check Status** (one feed flags *Sale Pending*, Dec 21) · Cross-listed 1951 SFR `#A4715048`
+- **Price / Status:** **\$375,000** (`\$46/sf`) · Listed `12/07/2026` · **Status: Sale Pending** (*Under contract - accepting backup offers*) · Cross-listed 1951 SFR `#A4715048`
 - **Size / Zoning / Subdiv.:** **0.19 ac (8,094 sf, `76 × 106.5 ft`)** · Tax Lot 95, Loma Linda Park · `RSF4` · **Flood Zone X**
 - **Utilities / Pets / HOA / Taxes:** Public water & sewer **connected**, cable, BB/HS internet · Pets Allowed (verify city rules) · **No HOA (\$0)** · **Taxes: \$4,754.18 (2026)**
 - **Schools:** Alta Vista Elementary · Brookside Middle · Sarasota High
@@ -214,3 +214,16 @@
 | 16 | **7812 20th Pl W (Lot 13)** — 7812 20th Pl W, Bradenton, FL 34209 | A4715557 | $332,500 | 0.20 ac (8,835 sf) (80.3 × 110 ft · Gated enclave, OUT OF FLOOD PLAIN) | RSF-4.5 · Zone X | $407/mo (No CDD) · $4,400 (2025) | LWH Azure / JCH The Everly Showcase / NSH Positano 2 / ARH Easton III / Toll Selby |
 | 17 | **4308 14th Ave E (Braden River)** — 4308 14th Ave E, Bradenton, FL 34208 | A4716787 | $295,000 | 0.29 ac (12,632 sf) (170 ft brackish Braden River frontage · Dock permit pulled) | R1B (City) · Zone AE / X | $39/mo ($467/yr) · $2,808 (2026) | LWH Azure / JCH The Everly Showcase / NSH Positano 2 / ARH Easton III / Toll Caladesi |
 | 18 | **107 Tillett Pl (Lot 10)** — 107 Tillett Pl, Terra Ceia, FL 34250 | TB8395873 | $529,000 | 2.89 ac (125,910 sf) (520 × 243 × 513 × 240 ft · Pond + private HOA boat ramp/dock) | PD-R · Zone AE | $42/mo ($500/yr incl. boat ramp) · $2,834 (2024 ref.) | LWH Haven / JCH The Pindari II / NSH Seaside 2 / ARH Islander / Toll Caladesi |
+
+---
+
+### Weekly MLS Inventory Audit Notes (January 2, 2027)
+- **Sarasota County Status Audit:** Lot 13 (**1408 S Shade Ave**, MLS `#A4715360`, $375,000) is confirmed **Sale Pending** (*Under contract - accepting backup offers*). Lot 17 (**4806 Winged Foot Ave**, MLS `#N6146346`, $65,000) remains excluded from custom home build calculations due to RMH 55+ mobile home park restrictions. All other 15 Sarasota residential lots remain active.
+- **Manatee County Status Audit:** All 18 tracked buildable lots across Lakewood Ranch, Bradenton, Parrish, Anna Maria Island, and Terra Ceia remain verified active.
+- **New Manatee Listing Under Monitoring:** **7336 Phillips St, Sarasota, FL 34243** (Whitfield Estates in southern Manatee County) — MLS `#A4717222`, **$249,000**, 0.22 ac (9,740 sf, 150×65 ft), RSF-3/WR zoning, Zone AE, public water & sewer connected, no mandatory HOA.
+- **Builder Pricing Review:** All 5 builders' pricing verified for January 2027:
+  - **Lee Wetherington Homes (`#CGC018525`):** $400–$650/sf (mid $500/sf); 20 plans (2,079–4,884 sf).
+  - **John Cannon Homes (`#CGCA18551`):** $600–$1,000/sf (mid $750/sf); 20 plans (3,168–6,159 sf).
+  - **Neal Signature Homes (`#CBC1257901`):** $375–$550/sf (mid $450/sf); 18 plans (2,421–4,189 sf).
+  - **AR Homes® / Nelson Homes (`#CRC1330225`):** $475–$750/sf (mid $575/sf); 18 plans (2,265–5,237 sf).
+  - **Toll Brothers (`#CBC1252212`):** $325–$550/sf (mid $425/sf); 22 area models (1,886–5,779+ sf).

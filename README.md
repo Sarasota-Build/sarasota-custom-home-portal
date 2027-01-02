@@ -15,3 +15,6 @@ Live bi-county custom home and buildable land intelligence portal for **Suncoast
 - **Aerial Photography & 4K Drone Hub:** https://sarasota-build.github.io/sarasota-custom-home-portal/sarasota_aerial_media.html
 - **Master Printable 5-Builder & Bi-County Dossier:** https://sarasota-build.github.io/sarasota-custom-home-portal/sarasota_master_printable.html
 - **Classic Sarasota & Manatee Lots Portal:** https://sarasota-build.github.io/sarasota-custom-home-portal/sarasota_lots_website.html
+
+---
+*Weekly Saturday inventory & builder sync: January 2, 2027 (verified active MLS lots, 1408 S Shade Ave pending status, and synchronized pricing across all 5 luxury custom builders).*

@@ -1,6 +1,6 @@
 # Sarasota, FL Building Lots — Combined Advertised Literature & All 25 Lee Wetherington Homes Floor Plans
 
-*Compiled December 30, 2026 from Stellar MLS / brokerage listing remarks, Sarasota County GIS, and official [lwhomes.com](https://lwhomes.com/) pages and PDF brochures.*
+*Compiled January 2, 2027 from Stellar MLS / brokerage listing remarks, Sarasota County GIS, and official [lwhomes.com](https://lwhomes.com/) pages and PDF brochures.*
 
 > [!IMPORTANT]
 > **Builder Licensing & Process Benchmarks (`lwhomes.com`)**
