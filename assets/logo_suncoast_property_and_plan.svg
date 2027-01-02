@@ -17,7 +17,7 @@
     <path d="M78 81.8 Q94 76 110 81.8 T142 81.8" stroke="#f1dab0" stroke-width="0.82"/>
     <path d="M80 84.4 Q95 78.8 110 84.4 T140 84.4" stroke="#f1dab0" stroke-width="0.72" opacity="0.82"/>
   </g>
-  <text x="180" y="154" text-anchor="middle" font-family="Baskerville, Garamond, Hoefler Text, Georgia, serif" font-size="23" font-weight="600" font-style="normal" letter-spacing="2.8" fill="#e8c888">SUNCOAST</text>
-  <text x="180" y="175" text-anchor="middle" font-family="Baskerville, Garamond, Hoefler Text, Georgia, serif" font-size="13.5" font-weight="400" font-style="normal" letter-spacing="2.6" fill="#e8c888">PROPERTY &amp; PLAN</text>
-  <text x="180" y="196" text-anchor="middle" font-family="Baskerville, Garamond, Georgia, serif" font-size="10.5" font-weight="400" font-style="normal" letter-spacing="1.8" fill="#c5a467">SARASOTA &amp; MANATEE COUNTIES</text>
+  <text x="180" y="152" text-anchor="middle" font-family="Baskerville, Garamond, Hoefler Text, Georgia, serif" font-size="23" font-weight="600" font-style="normal" letter-spacing="2.8" fill="#e8c888">SUNCOAST</text>
+  <text x="180" y="176" text-anchor="middle" font-family="'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', 'Segoe Script', 'URW Chancery L', 'Lucida Handwriting', cursive" font-size="20" font-weight="400" font-style="italic" letter-spacing="0.8" fill="#f1dab0">Property &amp; Plan</text>
+  <text x="180" y="198" text-anchor="middle" font-family="Baskerville, Garamond, Georgia, serif" font-size="10.5" font-weight="400" font-style="normal" letter-spacing="1.8" fill="#c5a467">SARASOTA &amp; MANATEE COUNTIES</text>
 </svg>
