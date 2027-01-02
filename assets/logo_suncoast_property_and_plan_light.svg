@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
   <rect width="360" height="220" fill="#faf9f6"/>
   <g transform="translate(4, -18) scale(1.6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Small sky wave (2 thin parallel lines) -->
     <path d="M80 29.2 Q84.25 26.8 88.5 28.8 T97 27.8" stroke="#b38746" stroke-width="0.72"/>
     <path d="M81 31.3 Q85 28.9 89 30.9 T96.5 29.9" stroke="#b38746" stroke-width="0.65" opacity="0.82"/>
-    <!-- Custom estate elevation -->
     <polyline points="75,60 98,38 118,58" stroke="#10232e" stroke-width="2"/>
     <polyline points="103,45 117,33 145,58" stroke="#10232e" stroke-width="2"/>
     <rect x="128" y="34" width="6" height="11" stroke="#b38746" stroke-width="1.45"/>
@@ -12,12 +10,13 @@
     <line x1="98" y1="44" x2="98" y2="70" stroke="#b38746" stroke-width="1.35"/>
     <line x1="138" y1="53" x2="138" y2="70" stroke="#10232e" stroke-width="1.65"/>
     <line x1="126" y1="58" x2="126" y2="70" stroke="#b38746" stroke-width="1.35"/>
-    <!-- Horizon & bottom wave (2 thin parallel lines) -->
     <line x1="65" y1="70" x2="155" y2="70" stroke="#10232e" stroke-width="1.75"/>
     <path d="M78 81.8 Q94 76 110 81.8 T142 81.8" stroke="#b38746" stroke-width="0.82"/>
     <path d="M80 84.4 Q95 78.8 110 84.4 T140 84.4" stroke="#b38746" stroke-width="0.72" opacity="0.82"/>
   </g>
-  <text x="180" y="152" text-anchor="middle" font-family="Baskerville, Garamond, Hoefler Text, Georgia, serif" font-size="23" font-weight="600" font-style="normal" letter-spacing="2.8" fill="#10232e">SUNCOAST</text>
-  <text x="180" y="176" text-anchor="middle" font-family="'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', 'Segoe Script', 'URW Chancery L', 'Lucida Handwriting', cursive" font-size="20" font-weight="400" font-style="italic" letter-spacing="0.8" fill="#9a7238">Property &amp; Plan</text>
-  <text x="180" y="198" text-anchor="middle" font-family="Baskerville, Garamond, Georgia, serif" font-size="10.5" font-weight="400" font-style="normal" letter-spacing="1.8" fill="#10232e">SARASOTA &amp; MANATEE COUNTIES</text>
+  <text x="180" y="152" text-anchor="middle" font-family="Baskerville, Garamond, Hoefler Text, Georgia, serif" font-size="23" font-weight="600" letter-spacing="2.8" fill="#10232e">SUNCOAST</text>
+  <line x1="72" y1="171" x2="108" y2="171" stroke="rgba(154,114,56,0.55)" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="252" y1="171" x2="288" y2="171" stroke="rgba(154,114,56,0.55)" stroke-width="0.9" stroke-linecap="round"/>
+  <text x="180" y="176" text-anchor="middle" font-family="'Snell Roundhand', 'Apple Chancery', 'Segoe Script', 'Palatino Linotype', Georgia, cursive" font-size="19" font-weight="400" font-style="italic" letter-spacing="0.8" fill="#9a7238">Property &amp; Plan</text>
+  <text x="180" y="198" text-anchor="middle" font-family="Baskerville, Garamond, Georgia, serif" font-size="10.5" font-weight="400" letter-spacing="1.8" fill="#10232e">SARASOTA &amp; MANATEE COUNTIES</text>
 </svg>
