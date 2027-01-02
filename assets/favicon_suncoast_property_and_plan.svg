@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="58 18 104 82">
-  <rect x="58" y="18" width="104" height="82" rx="14" fill="#0d1d26"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="58 18 104 80">
+  <rect x="58" y="18" width="104" height="80" rx="14" fill="#0d1d26"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M80 30 Q84.25 27.5 88.5 29.5 T97 28.5" stroke="#f1dab0" stroke-width="1.7"/>
+    <path d="M80 29.2 Q84.25 26.8 88.5 28.8 T97 27.8" stroke="#f1dab0" stroke-width="1.05"/>
+    <path d="M81 31.3 Q85 28.9 89 30.9 T96.5 29.9" stroke="#f1dab0" stroke-width="0.95" opacity="0.82"/>
     <polyline points="75,60 98,38 118,58" stroke="#d8b46c" stroke-width="2.8"/>
     <polyline points="103,45 117,33 145,58" stroke="#d8b46c" stroke-width="2.8"/>
     <rect x="128" y="34" width="6" height="11" stroke="#f1dab0" stroke-width="2"/>
@@ -10,6 +11,7 @@
     <line x1="138" y1="53" x2="138" y2="70" stroke="#d8b46c" stroke-width="2.3"/>
     <line x1="126" y1="58" x2="126" y2="70" stroke="#f1dab0" stroke-width="1.9"/>
     <line x1="65" y1="70" x2="155" y2="70" stroke="#d8b46c" stroke-width="2.4"/>
-    <path d="M78 86 Q94 80 110 86 T142 86" stroke="#f1dab0" stroke-width="2.2"/>
+    <path d="M78 81.8 Q94 76 110 81.8 T142 81.8" stroke="#f1dab0" stroke-width="1.2"/>
+    <path d="M80 84.4 Q95 78.8 110 84.4 T140 84.4" stroke="#f1dab0" stroke-width="1.05" opacity="0.82"/>
   </g>
 </svg>
